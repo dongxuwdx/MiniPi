@@ -720,65 +720,196 @@ def write_file(path, content, authorized_roots, overwrite=False):
     }
 
 
-test_path = "/Users/luke/Code/MiniPi/practice/write_test.txt"
+# test_path = "/Users/luke/Code/MiniPi/practice/write_test.txt"
 
-print("write new file:")
+# print("write new file:")
+# print(
+#     write_file(
+#         test_path,
+#         "alpha\nbeta\n",
+#         authorized_roots,
+#     )
+# )
+
+# print("write existing file without overwrite:")
+# print(
+#     write_file(
+#         test_path,
+#         "new content\n",
+#         authorized_roots,
+#     )
+# )
+
+# print("read written file:")
+# print(read_file(test_path, authorized_roots))
+
+# print("search written file:")
+# print(
+#     search_content(
+#         test_path,
+#         "beta",
+#         authorized_roots,
+#     )
+# )
+
+# print("edit written file:")
+# print(
+#     edit_file(
+#         test_path,
+#         "alpha",
+#         "ALPHA",
+#         authorized_roots,
+#     )
+# )
+
+# print("read edited file:")
+# print(read_file(test_path, authorized_roots))
+
+# print("overwrite written file:")
+# print(
+#     write_file(
+#         test_path,
+#         "replaced\n",
+#         authorized_roots,
+#         overwrite=True,
+#     )
+# )
+
+# print("list practice directory:")
+# print(
+#     list_directory(
+#         "/Users/luke/Code/MiniPi/practice",
+#         authorized_roots,
+#     )
+# )
+
+
+def dispatch_tool(name, arguments, authorized_roots):
+    if not isinstance(arguments, dict):
+        return {
+            "ok": False,
+            "error": {
+                "code": "invalid_arguments",
+                "message": "Tool arguments must be an object.",
+            },
+        }
+
+    required_arguments = {
+        "read_file": ["path"],
+        "list_directory": ["path"],
+        "search_content": ["path", "query"],
+        "edit_file": ["path", "old_text", "new_text"],
+        "write_file": ["path", "content"],
+    }
+
+    if name == "read_file":
+        if not all(arg in arguments for arg in required_arguments["read_file"]):
+            return {
+                "ok": False,
+                "error": {
+                    "code": "missing_arguments",
+                    "message": f"Missing required arguments for {name}.",
+                },
+            }
+        return read_file(arguments.get("path"), authorized_roots)
+    elif name == "list_directory":
+        if not all(arg in arguments for arg in required_arguments["list_directory"]):
+            return {
+                "ok": False,
+                "error": {
+                    "code": "missing_arguments",
+                    "message": f"Missing required arguments for {name}.",
+                },
+            }
+        return list_directory(arguments.get("path"), authorized_roots)
+    elif name == "search_content":
+        if not all(arg in arguments for arg in required_arguments["search_content"]):
+            return {
+                "ok": False,
+                "error": {
+                    "code": "missing_arguments",
+                    "message": f"Missing required arguments for {name}.",
+                },
+            }
+        return search_content(
+            arguments.get("path"), arguments.get("query"), authorized_roots
+        )
+    elif name == "edit_file":
+        if not all(arg in arguments for arg in required_arguments["edit_file"]):
+            return {
+                "ok": False,
+                "error": {
+                    "code": "missing_arguments",
+                    "message": f"Missing required arguments for {name}.",
+                },
+            }
+        return edit_file(
+            arguments.get("path"),
+            arguments.get("old_text"),
+            arguments.get("new_text"),
+            authorized_roots,
+        )
+    elif name == "write_file":
+        if not all(arg in arguments for arg in required_arguments["write_file"]):
+            return {
+                "ok": False,
+                "error": {
+                    "code": "missing_arguments",
+                    "message": f"Missing required arguments for {name}.",
+                },
+            }
+        return write_file(
+            arguments.get("path"),
+            arguments.get("content"),
+            authorized_roots,
+            overwrite=arguments.get("overwrite", False),
+        )
+    else:
+        return {
+            "ok": False,
+            "error": {
+                "code": "unknown_tool",
+                "message": "The requested tool is not available.",
+            },
+        }
+
+
 print(
-    write_file(
-        test_path,
-        "alpha\nbeta\n",
+    dispatch_tool(
+        "read_file",
+        {"path": "/Users/luke/Code/MiniPi/practice/note.txt"},
         authorized_roots,
     )
 )
 
-print("write existing file without overwrite:")
 print(
-    write_file(
-        test_path,
-        "new content\n",
+    dispatch_tool(
+        "unknown_tool",
+        {},
         authorized_roots,
     )
 )
 
-print("read written file:")
-print(read_file(test_path, authorized_roots))
-
-print("search written file:")
 print(
-    search_content(
-        test_path,
-        "beta",
+    dispatch_tool(
+        "read_file",
+        {},
         authorized_roots,
     )
 )
 
-print("edit written file:")
 print(
-    edit_file(
-        test_path,
-        "alpha",
-        "ALPHA",
+    dispatch_tool(
+        "search_content",
+        {"path": "/Users/luke/Code/MiniPi/practice"},
         authorized_roots,
     )
 )
 
-print("read edited file:")
-print(read_file(test_path, authorized_roots))
-
-print("overwrite written file:")
 print(
-    write_file(
-        test_path,
-        "replaced\n",
-        authorized_roots,
-        overwrite=True,
-    )
-)
-
-print("list practice directory:")
-print(
-    list_directory(
-        "/Users/luke/Code/MiniPi/practice",
+    dispatch_tool(
+        "read_file",
+        None,
         authorized_roots,
     )
 )
