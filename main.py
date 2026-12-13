@@ -126,6 +126,16 @@ def parse_response(response):
         } | None,
     }
     """
+    if response.get("error"):
+        return error_result(
+            response,
+            response["error"].get("code", "model_error"),
+            response["error"].get(
+                "message",
+                "The model returned an error.",
+            ),
+        )
+
     try:
         content = response.get("choices", [])[0].get("message", {}).get("content")
         if content:
@@ -161,6 +171,12 @@ def parse_response(response):
                         "finish_reason"
                     ),
                 }
+
+        return error_result(
+            response,
+            "invalid_response",
+            "The model response could not be understood.",
+        )
     except (IndexError, AttributeError) as e:
         # {
         #     "kind": "error",
@@ -180,11 +196,65 @@ def parse_response(response):
         }
 
 
-for test_response in [
+def error_result(response, code, message):
+    return {
+        "kind": "error",
+        "response": response,
+        "error": {
+            "code": code,
+            "message": message,
+        },
+    }
+
+
+# for test_response in [
+#     text_response,
+#     tool_response,
+#     invalid_response,
+# ]:
+#     result = parse_response(test_response)
+#     print(result["kind"])
+#     print(result)
+
+responses = [
     text_response,
     tool_response,
     invalid_response,
-]:
-    result = parse_response(test_response)
+]
+
+
+class FakeModel:
+    def __init__(self, responses):
+        self.responses = responses
+        self.index = 0
+
+    def complete(self, messages):
+        if self.index < len(self.responses):
+            response = self.responses[self.index]
+            self.index += 1
+            return response
+        else:
+            return {
+                "id": "completion-exhausted",
+                "object": "chat.completion",
+                "choices": [],
+                "error": {
+                    "code": "script_exhausted",
+                    "message": "The fake model has no scripted response left.",
+                },
+            }
+
+
+messages = [
+    {
+        "role": "user",
+        "content": "Please only reply with MiniPi",
+    }
+]
+
+fake_model = FakeModel(responses)
+for _ in range(4):
+    raw_response = fake_model.complete(messages)
+    result = parse_response(raw_response)
     print(result["kind"])
     print(result)

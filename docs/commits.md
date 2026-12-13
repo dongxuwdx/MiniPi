@@ -5,15 +5,15 @@ See [PROGRESS.md](../PROGRESS.md) for learning conclusions and next steps. This 
 
 ## This commit · M1 · First model request (urllib verified, SDK comparison pending)
 
-2026-12-12T19:27:00-08:00 · previous handoff retained; review the changes
+2026-12-12T19:38:57-08:00 · previous handoff retained; review the changes
 
 A added · M modified · D deleted · this file excluded
 
-<pre>M	.gitignore
-M	main.py</pre>
+<pre>M	main.py</pre>
 
 ## Previous 10 commits
 
+- <code>7135fd6 2026-12-12 Update main.py to implement response parsing logic and add response examples in test cases; include response.json in .gitignore</code>
 - <code>d273eef 2026-12-12 Refactor main.py to comment out unused API request code for clarity</code>
 - <code>abb91b5 2026-12-12 Translate project documentation to English</code>
 - <code>d70bec0 2026-12-12 Refactor API request handling in main.py to utilize OpenAI client and update PROGRESS.md for model request validation steps</code>
