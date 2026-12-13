@@ -1,0 +1,58 @@
+# MiniPi
+
+[notes] Coding Agent[notes]
+
+**[notes]**[notes][main.py](main.py) [notes]
+
+## [notes] · M1
+
+[notes] MiniPi[notes]
+
+1. [notes] DeepSeek [notes] DEEPSEEK_API_KEY [notes]
+2. [notes] main.py [notes] HTTP [notes] python3 main.py [notes]
+3. [notes]
+4. [notes] Python [notes] SDK [notes]
+
+[notes]
+
+## [notes] · [notes]
+
+[notes] note.txt[notes]
+
+| [notes] | [notes] | MiniPi [notes] |
+| --- | --- | --- |
+| [notes] | [notes] | [notes] |
+| [notes] | [notes] | [notes] call_id [notes] |
+| [notes] | [notes] | [notes] |
+
+[notes]
+
+[notes]
+
+## M1–M10 [notes]
+
+[notes] M1–M4 [notes] M1–M4 [notes] M5 [notes]
+
+| [notes] | [notes] | [notes] |
+| --- | --- | --- |
+| M1 [notes] | [notes] HTTP [notes] SDK | [notes] |
+| M2 [notes] | [notes] | [notes] |
+| M3 [notes] | [notes] read[notes]search[notes]edit [notes] | [notes] list[notes]write[notes] |
+| M4 Agent [notes] | [notes] | [notes] |
+| M5 [notes] | [notes] | [notes] |
+| M6 [notes] | [notes] | [notes] |
+| M7 [notes] | [notes] | [notes] |
+| M8 [notes] | [notes] | [notes] Agent [notes] |
+| M9 [notes] | [notes] | [notes]Token[notes] |
+| M10 [notes] | [notes] | [notes] |
+
+[notes] M8 [notes] 24 [notes] 12 [notes] 12 [notes]M8 [notes] 36 [notes]M9 [notes] 72 [notes] API [notes]
+
+## [notes] Agent [notes]
+
+- **[notes]** [notes]
+- **[notes]** [notes] Agent [notes] ToolCall [notes]
+- **Agent [notes]** [notes]CLI [notes]
+- **[notes]** [notes]
+
+[notes]
