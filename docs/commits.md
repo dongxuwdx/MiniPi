@@ -1,19 +1,24 @@
 <!-- MiniPi generated commit snapshot -->
-# MiniPi [notes]
+# MiniPi Commit Snapshot
 
-[notes] [PROGRESS.md](../PROGRESS.md)[notes] Git [notes]
+See [PROGRESS.md](../PROGRESS.md) for learning conclusions and next steps. This page records Git changes.
 
-## [notes] · M1 · [notes]urllib [notes]SDK [notes]
+## This commit · M1 · First model request (urllib verified, SDK comparison pending)
 
-2026-12-12T18:57:59-08:00 · [notes]
+2026-12-12T19:02:11-08:00 · handoff included
 
-A [notes] · M [notes] · D [notes] · [notes]
+A added · M modified · D deleted · this file excluded
 
-<pre>M	main.py</pre>
+<pre>M	.githooks/pre-commit
+M	AGENTS.md
+M	PROGRESS.md
+M	README.md
+M	docs/architecture.svg
+M	docs/roadmap.svg</pre>
 
-## [notes] 10 [notes]
+## Previous 10 commits
 
-- <code>5c61e36 2026-12-12 Refactor API request handling in main.py to utilize OpenAI client and update PROGRESS.md for model request validation steps</code>
+- <code>d70bec0 2026-12-12 Refactor API request handling in main.py to utilize OpenAI client and update PROGRESS.md for model request validation steps</code>
 - <code>d1879b2 2026-12-12 Update PROGRESS.md and main.py for first model request validation and response handling</code>
 - <code>9b19651 2026-12-12 Implement initial API request functionality in main.py and update progress documentation</code>
 - <code>d25dd99 2026-12-12 Track MiniPi learning handoffs and generate commit snapshots locally</code>

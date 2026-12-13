@@ -1,21 +1,21 @@
-# MiniPi [notes]
+# MiniPi Learning Handoff
 
-## M1 · [notes]urllib [notes]SDK [notes]
+## M1 · First model request (urllib verified, SDK comparison pending)
 
-**[notes]**[notes] SDK [notes] `urllib` [notes] `timeout=10`[notes]`max_retries=0`[notes] SDK [notes] Luke [notes] `main.py` [notes] API key [notes]
+**Next** Compare the SDK draft with the verified `urllib` request. Keep the same model, message, output limit, timeout, and retry policy. Do not send another real request unless Luke explicitly chooses to do so. Keep only redacted records and confirm that the previously exposed API key was revoked and replaced.
 
-**[notes]**[notes] [README](README.md)[notes]Luke [notes] HTTP [notes] `choices[0].message` [notes] assistant [notes] `content`[notes] completion `id`[notes]`usage` [notes] `system_fingerprint`[notes] `main.py` [notes] `urllib`[notes] MiniPi[notes]`max_tokens` [notes] 100[notes]`urlopen` timeout [notes] 10 [notes]Luke [notes] OpenAI [notes] SDK [notes] `.env` [notes]`max_tokens=100` [notes] timeout [notes] `reasoning_effort` [notes] `max_retries` [notes] 0[notes] `.gitignore` [notes] `.env` [notes] Conda [notes] `minipi`[notes]Python 3.12.16[notes] `python-dotenv`[notes]
+**Verified** The standalone repository and learning roadmap are established. Luke verified a constrained raw HTTP request and identified the assistant content at `choices[0].message.content`, the top-level chat completion `id`, `usage`, and `system_fingerprint`. The request uses `urllib`, asks the model to reply only with MiniPi, limits output to 100 tokens, and uses a 10-second timeout. The SDK draft uses the same model and message, loads `.env`, sets `timeout=10`, and sets `max_retries=0`; it has not been run. `.env` is ignored by Git. A key was accidentally exposed during debugging; it must be revoked and replaced, and no key is recorded here.
 
-**[notes]**[notes]SDK [notes] API key [notes] SDK [notes] JSON[notes] HTTP [notes]
+**Open** Complete the SDK comparison without sending an unnecessary second request. Keep the two calling styles from being executed together accidentally. Next, explain how the model interface represents plain text and tool calls.
 
-## [notes]
+## Decisions
 
-- 2026-12-12[notes] MiniPi [notes] M4 [notes]
-- 2026-12-12[notes]Luke [notes] Luke [notes]
-- 2026-12-12[notes]
+- 2026-12-12: Start MiniPi from one small request, then add the model interface and read-only tools only when the learning path reaches them.
+- 2026-12-12: Luke decides behavior, failure handling, stopping conditions, and evaluation expectations. The agent may prepare supporting infrastructure when requested.
+- 2026-12-12: Keep this handoff file updated at commit time so another model can continue from verified evidence without exposing private traces.
 
-## [notes]
+## How to continue
 
-[notes]“## M[notes] · [notes]”[notes] README [notes]
+Keep the current stage at the top. Each stage should state its next action, verified evidence, and open questions. Update the README and diagrams when the stage changes.
 
-[[notes]](docs/commits.md) [notes] git log -1 [notes] git log -p -- PROGRESS.md [notes]
+See [docs/commits.md](docs/commits.md) for the generated Git snapshot.

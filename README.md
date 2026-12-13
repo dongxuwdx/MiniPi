@@ -1,87 +1,34 @@
 # MiniPi
 
-**[notes]**[notes][[notes]](PROGRESS.md) · [[notes]](docs/commits.md) · [[notes]](AGENTS.md)
+MiniPi is a from-scratch learning project for building a coding agent. The goal is to rebuild its core loop from an empty directory, explain every decision, and use experiments to test whether changes help.
 
-[notes] Coding Agent[notes]
+## Current stage: M1
 
-**[notes]**[notes][main.py](main.py) [notes]
+M1 sends one constrained chat request to DeepSeek, inspects the raw response, extracts the assistant message, and compares a hand-written HTTP request with the OpenAI-compatible SDK. The request reads `DEEPSEEK_API_KEY` from `.env`, uses a 10-second timeout, limits output to 100 tokens, and disables SDK retries.
 
-## [notes] · [notes]
+The raw response contains the model text at `choices[0].message.content`, a chat completion identifier at the top-level `id`, usage data in `usage`, and backend metadata such as `system_fingerprint`.
 
-**[notes] M1 [notes]** [notes] M4[notes]
+The code currently contains both calling styles for comparison. Do not run the whole file casually: doing so would send two requests. The next step is M2, where the model interface will distinguish plain text from tool calls.
 
-![MiniPi [notes]M1 [notes]M2 [notes] M3 [notes] M4 [notes]](docs/roadmap.svg)
+## Learning roadmap
 
-[[notes]](docs/roadmap.svg) · [[notes]](docs/architecture.svg)
-
-<details>
-<summary><strong>[notes] · [notes] MiniPi [notes]</strong></summary>
-
-[notes] **M4 [notes]** [notes]M1 [notes] M2 [notes] M4[notes]
-
-![MiniPi [notes]M4 [notes]M8 [notes]M9 [notes]M10 [notes]](docs/architecture.svg)
-
-[notes] note.txt [notes]M2 [notes]M4 [notes] M3[notes]M3 [notes]M4 [notes] M2 [notes]
-
-</details>
-
-## [notes] · M1
-
-[notes] MiniPi[notes]
-
-1. [notes] DeepSeek [notes] DEEPSEEK_API_KEY [notes]
-2. [notes] main.py [notes] HTTP [notes] python3 main.py [notes]
-3. [notes]
-4. [notes] Python [notes] SDK [notes]
-
-[notes]
-
-## [notes] · [notes]
-
-[notes] note.txt[notes]
-
-| [notes] | [notes] | MiniPi [notes] |
+| Stage | Main decision | Evidence |
 | --- | --- | --- |
-| [notes] | [notes] | [notes] |
-| [notes] | [notes] | [notes] call_id [notes] |
-| [notes] | [notes] | [notes] |
+| M1 Model request | Build the HTTP request, extract the answer, and compare the SDK | One redacted real request and an offline runnable checkout |
+| M2 Model interface | Preserve text and tool-call information; add a scripted fake model | Offline checks for both response types |
+| M3 File tools | Define safe read, search, edit, list, and write boundaries | Offline checks for normal, invalid, and out-of-scope paths |
+| M4 Agent loop | Update history, execute tools, stop, and recover from errors | A bounded real trace plus offline failure simulations |
+| M5 Test feedback | Run a constrained test executor and return failures to the model | One isolated repair demonstration and an independent rejection test |
+| M6 Session recovery | Record events and choose safe recovery points | Normal recovery and interrupted-edit simulation |
+| M7 Context management | Measure history and decide what to retain | Long-history checks with paired calls and results |
+| M8 Independent evaluation | Design tasks, scoring, and metrics | Clean runs with a fixed development and holdout split |
+| M9 Controlled experiments | Change one design at a time and compare results | Success, token, time, and cost measurements |
+| M10 Reproduction | Rebuild the minimal loop and document evidence | A clean reproduction and a failure analysis |
 
-[notes]
+The formal evaluation plan is intentionally reserved for M8. It is a plan, not evidence that those API calls have been run or authorized.
 
-[notes]
+## Working agreement
 
-## M1–M10 [notes]
+Luke makes decisions about model behavior, tools, history, stopping, recovery, and evaluation. The agent gives hints first and prepares supporting infrastructure when requested. Real requests are explicit, limited, and never include keys in the repository.
 
-[notes] M1–M4 [notes] M1–M4 [notes] M5 [notes]
-
-| [notes] | [notes] | [notes] |
-| --- | --- | --- |
-| M1 [notes] | [notes] HTTP [notes] SDK | [notes] |
-| M2 [notes] | [notes] | [notes] |
-| M3 [notes] | [notes] read[notes]search[notes]edit [notes] | [notes] list[notes]write[notes] |
-| M4 Agent [notes] | [notes] | [notes] |
-| M5 [notes] | [notes] | [notes] |
-| M6 [notes] | [notes] | [notes] |
-| M7 [notes] | [notes] | [notes] |
-| M8 [notes] | [notes] | [notes] Agent [notes] |
-| M9 [notes] | [notes] | [notes]Token[notes] |
-| M10 [notes] | [notes] | [notes] |
-
-[notes] M8 [notes] 24 [notes] 12 [notes] 12 [notes]M8 [notes] 36 [notes]M9 [notes] 72 [notes] API [notes]
-
-## [notes] Agent [notes]
-
-- **[notes]** [notes]
-- **[notes]** [notes] Agent [notes] ToolCall [notes]
-- **Agent [notes]** [notes]CLI [notes]
-- **[notes]** [notes]
-
-[notes]
-
-## [notes]
-
-[notes] Git hooks[notes] .githooks [notes] `git config --local core.hooksPath .githooks` [notes] Python 3 [notes] Git[notes] hooks [notes]
-
-- [notes] git commit [notes]pre-commit [notes] docs/commits.md [notes]post-commit [notes]
-- [notes] PROGRESS.md[notes] AGENTS.md [notes] PROGRESS.md [notes]
-- [notes] hooks [notes] git log [notes]
+See [PROGRESS.md](PROGRESS.md) for the current handoff, [AGENTS.md](AGENTS.md) for project rules, and [docs/commits.md](docs/commits.md) for the generated Git snapshot.
