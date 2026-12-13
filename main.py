@@ -65,6 +65,7 @@
 # Raw response: {"id":"8e9c48ab-e6bf-4d76-b685-5e1c96334756","object":"chat.completion","created":1797131522,"model":"deepseek-flash","choices":[{"index":0,"message":{"role":"assistant","content":"MiniPi","reasoning_content":"We need answer only \"MiniPi\". Need comply."},"logprobs":null,"finish_reason":"stop"}],"usage":{"prompt_tokens":42,"completion_tokens":14,"total_tokens":56,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":11},"prompt_cache_hit_tokens":0,"prompt_cache_miss_tokens":42},"system_fingerprint":"bc19ba97cbe016479903222bb1578db6"}
 
 from logging import root
+import json
 import os
 
 text_response = {
@@ -874,42 +875,85 @@ def dispatch_tool(name, arguments, authorized_roots):
         }
 
 
-print(
-    dispatch_tool(
-        "read_file",
-        {"path": "/Users/luke/Code/MiniPi/practice/note.txt"},
-        authorized_roots,
-    )
-)
+# print(
+#     dispatch_tool(
+#         "read_file",
+#         {"path": "/Users/luke/Code/MiniPi/practice/note.txt"},
+#         authorized_roots,
+#     )
+# )
 
-print(
-    dispatch_tool(
-        "unknown_tool",
-        {},
-        authorized_roots,
-    )
-)
+# print(
+#     dispatch_tool(
+#         "unknown_tool",
+#         {},
+#         authorized_roots,
+#     )
+# )
 
-print(
-    dispatch_tool(
-        "read_file",
-        {},
-        authorized_roots,
-    )
-)
+# print(
+#     dispatch_tool(
+#         "read_file",
+#         {},
+#         authorized_roots,
+#     )
+# )
 
-print(
-    dispatch_tool(
-        "search_content",
-        {"path": "/Users/luke/Code/MiniPi/practice"},
-        authorized_roots,
-    )
-)
+# print(
+#     dispatch_tool(
+#         "search_content",
+#         {"path": "/Users/luke/Code/MiniPi/practice"},
+#         authorized_roots,
+#     )
+# )
 
-print(
-    dispatch_tool(
-        "read_file",
-        None,
-        authorized_roots,
-    )
-)
+# print(
+#     dispatch_tool(
+#         "read_file",
+#         None,
+#         authorized_roots,
+#     )
+# )
+
+
+def run_agent(model, messages, authorized_roots, max_turns):
+    """
+    run_agent takes a model, a list of messages, a list of authorized roots, and a maximum number of turns.
+    It returns the final response from the model after executing any tool calls.
+    """
+    for turn in range(max_turns):
+        raw_response = model.complete(messages)
+        result = parse_response(raw_response)
+
+        if result["kind"] == "text":
+            return result
+
+        elif result["kind"] == "tool_calls":
+            tool_calls = result.get("tool_calls", [])
+            for call in tool_calls:
+                tool_name = call.get("function", {}).get("name")
+                tool_arguments = json.loads(
+                    call.get("function", {}).get("arguments", "{}")
+                )
+                tool_result = dispatch_tool(tool_name, tool_arguments, authorized_roots)
+
+                # Append the tool result to the messages
+                messages.append(
+                    {
+                        "role": "tool",
+                        "content": None,
+                        "tool_result": tool_result,
+                    }
+                )
+
+        elif result["kind"] == "error":
+            return result
+
+    return {
+        "kind": "error",
+        "error": {
+            "code": "max_turns_exceeded",
+            "message": f"Maximum number of turns ({max_turns}) exceeded.",
+        },
+        "response": raw_response,
+    }
