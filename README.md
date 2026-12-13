@@ -2,21 +2,23 @@
 
 MiniPi is a from-scratch learning project for building a coding agent. The goal is to rebuild its core loop from an empty directory, explain every decision, and use experiments to test whether changes help.
 
-## Current stage: M3 complete, M4 next
+## Current stage: M4 · Agent loop (M3 complete)
 
 M1 sent one constrained chat request to DeepSeek, inspected the raw response, extracted the assistant message, and compared a hand-written HTTP request with the OpenAI-compatible SDK. M2 added a response parser and scripted fake model. M3 added safe file tools and a fixed dispatcher, all verified offline.
 
 The raw response contains the model text at `choices[0].message.content`, a chat completion identifier at the top-level `id`, usage data in `usage`, and backend metadata such as `system_fingerprint`.
 
-The old HTTP and SDK examples remain as comments for learning. The active M3 code is offline. The next step is M4: connect the model interface, tool dispatcher, history, stopping conditions, and error recovery into a bounded Agent loop.
+The old HTTP and SDK examples remain as comments for learning. The active M3 code is offline. In M4, we will connect the model interface, tool dispatcher, history, stopping conditions, and error recovery into a bounded Agent loop.
 
 ## Architecture
 
-[![MiniPi architecture at M3. The planned M4 loop connects the offline model interface to five file tools.](docs/architecture.svg)](docs/architecture.svg)
+[![MiniPi target architecture at the start of M4. The planned M4 loop connects the offline model interface to five file tools.](docs/architecture.svg)](docs/architecture.svg)
 
-Follow the dashed arrows for a planned read. The model requests a file, the loop calls the dispatcher, and the result becomes part of the next model input.
+The arrows show the target flow. M3 file tools are complete. Connecting them to the model is the current M4 exercise. The model requests a file, the loop calls the dispatcher, and the result becomes part of the next model input.
 
 ## Learning roadmap
+
+[![MiniPi learning roadmap. M3 is complete and M4 is the current stage.](docs/roadmap.svg)](docs/roadmap.svg)
 
 | Stage | Main decision | Evidence |
 | --- | --- | --- |
