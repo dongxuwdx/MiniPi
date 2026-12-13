@@ -531,26 +531,128 @@ def search_one_file(path, query, matches):
         }
 
 
-print(
-    search_content(
-        "/Users/luke/Code/MiniPi/practice/note.txt",
-        "test",
-        authorized_roots,
-    )
-)
+# print(
+#     search_content(
+#         "/Users/luke/Code/MiniPi/practice/note.txt",
+#         "test",
+#         authorized_roots,
+#     )
+# )
 
-print(
-    search_content(
-        "/Users/luke/Code/MiniPi/practice/note.txt",
-        "missing",
-        authorized_roots,
-    )
-)
+# print(
+#     search_content(
+#         "/Users/luke/Code/MiniPi/practice/note.txt",
+#         "missing",
+#         authorized_roots,
+#     )
+# )
 
-print(
-    search_content(
-        "/Users/luke/Code/MiniPi/practice",
-        "test",
-        authorized_roots,
-    )
-)
+# print(
+#     search_content(
+#         "/Users/luke/Code/MiniPi/practice",
+#         "test",
+#         authorized_roots,
+#     )
+# )
+
+
+def edit_file(path, old_text, new_text, authorized_roots):
+    path = os.path.abspath(os.path.realpath(path))
+
+    for root in authorized_roots:
+        root = os.path.abspath(os.path.realpath(root))
+        try:
+            inside_root = os.path.commonpath([path, root]) == root
+        except ValueError:
+            inside_root = False
+
+        if inside_root:
+            break
+    else:
+        return {
+            "ok": False,
+            "path": path,
+            "error": {
+                "code": "unauthorized",
+                "message": "The requested path is not authorized.",
+            },
+        }
+
+    if not os.path.isfile(path):
+
+        if os.path.isdir(path):
+            return {
+                "ok": False,
+                "path": path,
+                "error": {
+                    "code": "is_directory",
+                    "message": "The path points to a directory.",
+                },
+            }
+
+        if not os.path.exists(path):
+            return {
+                "ok": False,
+                "path": path,
+                "error": {
+                    "code": "not_found",
+                    "message": "The requested file was not found.",
+                },
+            }
+
+    try:
+        with open(path, "r", encoding="utf-8") as file:
+            content = file.read()
+    except Exception as e:
+        return {
+            "ok": False,
+            "path": path,
+            "error": {
+                "code": "read_error",
+                "message": "An error occurred while reading the file.",
+            },
+        }
+
+    match_count = content.count(old_text)
+
+    if match_count == 0:
+        return {
+            "ok": False,
+            "path": path,
+            "error": {
+                "code": "not_found",
+                "message": "The text to replace was not found.",
+            },
+        }
+
+    if match_count > 1:
+        return {
+            "ok": False,
+            "path": path,
+            "error": {
+                "code": "ambiguous_match",
+                "message": "Multiple matches found. Please refine your search.",
+            },
+        }
+
+    updated_content = content.replace(old_text, new_text, 1)
+
+    try:
+        with open(path, "w", encoding="utf-8") as file:
+            file.write(updated_content)
+
+    except Exception as e:
+        return {
+            "ok": False,
+            "path": path,
+            "error": {
+                "code": "write_error",
+                "message": "An error occurred while writing to the file.",
+            },
+        }
+
+    return {
+        "ok": True,
+        "path": path,
+        "replacements": match_count,
+    }
