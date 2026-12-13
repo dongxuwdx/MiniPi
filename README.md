@@ -10,6 +10,12 @@ The raw response contains the model text at `choices[0].message.content`, a chat
 
 The old HTTP and SDK examples remain as comments for learning. The active M3 code is offline. The next step is M4: connect the model interface, tool dispatcher, history, stopping conditions, and error recovery into a bounded Agent loop.
 
+## Architecture
+
+[![MiniPi architecture at M3. The planned M4 loop connects the offline model interface to five file tools.](docs/architecture.svg)](docs/architecture.svg)
+
+Follow the dashed arrows for a planned read. The model requests a file, the loop calls the dispatcher, and the result becomes part of the next model input.
+
 ## Learning roadmap
 
 | Stage | Main decision | Evidence |
