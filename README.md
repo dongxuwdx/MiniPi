@@ -1,5 +1,7 @@
 # MiniPi
 
+**[notes]**[notes][[notes]](PROGRESS.md) · [[notes]](docs/commits.md) · [[notes]](AGENTS.md)
+
 [notes] Coding Agent[notes]
 
 **[notes]**[notes][main.py](main.py) [notes]
@@ -75,3 +77,11 @@
 - **[notes]** [notes]
 
 [notes]
+
+## [notes]
+
+[notes] Git hooks[notes] .githooks [notes] `git config --local core.hooksPath .githooks` [notes] Python 3 [notes] Git[notes] hooks [notes]
+
+- [notes] git commit [notes]pre-commit [notes] docs/commits.md [notes]post-commit [notes]
+- [notes] PROGRESS.md[notes] AGENTS.md [notes] PROGRESS.md [notes]
+- [notes] hooks [notes] git log [notes]

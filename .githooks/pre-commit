@@ -1,0 +1,75 @@
+#!/usr/bin/env python3
+"""Build a bounded Markdown snapshot from the index, never from unstaged code."""
+import html
+import subprocess
+from datetime import datetime
+from pathlib import Path
+
+log = Path("docs/commits.md")
+marker = "<!-- MiniPi generated commit snapshot -->"
+
+
+def git(*args):
+    return subprocess.check_output(["git", "-c", "core.quotePath=false", *args]).decode("utf-8", "replace").strip()
+
+
+def code(value):
+    return "<code>" + html.escape(value) + "</code>"
+
+
+def oid(ref):
+    result = subprocess.run(["git", "rev-parse", "--verify", "-q", ref], stdout=subprocess.PIPE)
+    return result.stdout.decode().strip()
+
+
+def main():
+    state = Path(git("rev-parse", "--git-path", "minipi-snapshot"))
+    base = oid("HEAD:" + str(log))
+    indexed = oid(":" + str(log))
+    prior = state.read_text().splitlines() if state.exists() else []
+    if (
+        len(prior) == 2
+        and prior[0] == base
+        and indexed in (base, prior[1])
+        and log.is_file()
+        and not log.is_symlink()
+        and git("hash-object", str(log)) == prior[1]
+    ):
+        # A cancelled commit left our exact generated snapshot staged.
+        if base:
+            git("restore", "--staged", "--worktree", "--source=HEAD", "--", str(log))
+        elif indexed:
+            git("rm", "-f", "--", str(log))
+        else:
+            log.unlink()
+        state.unlink()
+
+    diff = ("diff", "--cached", "--no-renames")
+    paths = git(*diff, "--name-only", "--", ".", ":(exclude)" + str(log))
+    if not paths:
+        return
+    if log.is_symlink() or (log.exists() and not log.read_text().startswith(marker)):
+        raise SystemExit("Unexpected progress file. Check docs/commits.md before committing.")
+    if git("status", "--porcelain", "--", str(log)):
+        raise SystemExit("Local edits in docs/commits.md. Move your notes to PROGRESS.md and restore the snapshot before retrying.")
+    stage = git("show", ":PROGRESS.md") if git("ls-files", "--", "PROGRESS.md") else ""
+    current = next((line[3:] for line in stage.splitlines() if line.startswith("## M")), "[notes]")
+    files = git(*diff, "--name-status", "--", ".", ":(exclude)" + str(log))
+    rows = [marker, "# MiniPi [notes]", "",
+            "[notes] [PROGRESS.md](../PROGRESS.md)[notes] Git [notes]", "",
+            "## [notes] · " + html.escape(current), "",
+            datetime.now().astimezone().isoformat(timespec="seconds") + " · " +
+            ("[notes]" if "PROGRESS.md" in paths.splitlines() else "[notes]"), "",
+            "A [notes] · M [notes] · D [notes] · [notes]", "", "<pre>" + html.escape(files) + "</pre>", "",
+            "## [notes] 10 [notes]", ""]
+    if oid("HEAD"):
+        for line in git("log", "-10", "--format=%h %cs %s").splitlines():
+            rows.append("- " + code(line))
+    log.parent.mkdir(exist_ok=True)
+    log.write_text("\n".join(rows) + "\n")
+    git("add", "--", str(log))
+    state.write_text(base + "\n" + oid(":" + str(log)) + "\n")
+
+
+if __name__ == "__main__":
+    main()
