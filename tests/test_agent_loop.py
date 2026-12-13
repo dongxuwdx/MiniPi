@@ -1,5 +1,6 @@
 import json
-import unittest
+
+import pytest
 
 from main import run_agent
 
@@ -57,172 +58,190 @@ def tool_response(response_id, calls):
     }
 
 
-class AgentLoopTests(unittest.TestCase):
-    authorized_roots = ["/Users/luke/Code/MiniPi/practice"]
-    initial_messages = [{"role": "user", "content": "Inspect the practice files."}]
-
-    def test_text_response_stops_immediately(self):
-        model = RecordingModel([text_response("text-1", "Done.")])
-
-        result = run_agent(
-            model,
-            self.initial_messages,
-            self.authorized_roots,
-            max_turns=3,
-        )
-
-        self.assertEqual(result["kind"], "text")
-        self.assertEqual(result["content"], "Done.")
-        self.assertEqual(len(model.calls), 1)
-
-    def test_tool_result_history_contains_assistant_call_then_tool_result(self):
-        model = RecordingModel(
-            [
-                tool_response(
-                    "tool-1",
-                    [
-                        (
-                            "call-read-1",
-                            "read_file",
-                            {"path": "/Users/luke/Code/MiniPi/practice/note.txt"},
-                        )
-                    ],
-                ),
-                text_response("text-2", "I read the file."),
-            ]
-        )
-
-        result = run_agent(
-            model,
-            self.initial_messages,
-            self.authorized_roots,
-            max_turns=2,
-        )
-
-        self.assertEqual(result["kind"], "text")
-        self.assertEqual(len(model.calls), 2)
-
-        second_history = model.calls[1]
-        self.assertEqual(second_history[1]["role"], "assistant")
-        self.assertIn("tool_calls", second_history[1])
-        self.assertEqual(second_history[2]["role"], "tool")
-        self.assertEqual(second_history[2]["tool_call_id"], "call-read-1")
-
-        tool_result = json.loads(second_history[2]["content"])
-        self.assertTrue(tool_result["ok"])
-
-    def test_multiple_tool_calls_keep_their_order(self):
-        model = RecordingModel(
-            [
-                tool_response(
-                    "tool-2",
-                    [
-                        (
-                            "call-read-1",
-                            "read_file",
-                            {"path": "/Users/luke/Code/MiniPi/practice/note.txt"},
-                        ),
-                        (
-                            "call-list-1",
-                            "list_directory",
-                            {"path": "/Users/luke/Code/MiniPi/practice"},
-                        ),
-                    ],
-                ),
-                text_response("text-3", "I inspected both."),
-            ]
-        )
-
-        result = run_agent(
-            model,
-            self.initial_messages,
-            self.authorized_roots,
-            max_turns=2,
-        )
-
-        self.assertEqual(result["kind"], "text")
-        second_history = model.calls[1]
-        self.assertEqual(
-            [message["tool_call_id"] for message in second_history[2:4]],
-            ["call-read-1", "call-list-1"],
-        )
-
-    def test_tool_failure_is_returned_to_model(self):
-        model = RecordingModel(
-            [
-                tool_response(
-                    "tool-failure-1",
-                    [
-                        (
-                            "call-missing-1",
-                            "read_file",
-                            {"path": "/Users/luke/Code/MiniPi/practice/missing.txt"},
-                        )
-                    ],
-                ),
-                text_response("text-4", "I will try another file."),
-            ]
-        )
-
-        result = run_agent(
-            model,
-            self.initial_messages,
-            self.authorized_roots,
-            max_turns=2,
-        )
-
-        self.assertEqual(result["kind"], "text")
-        error_result = json.loads(model.calls[1][-1]["content"])
-        self.assertFalse(error_result["ok"])
-        self.assertEqual(error_result["error"]["code"], "not_found")
-
-    def test_max_turns_preserves_last_response(self):
-        repeated_response = tool_response(
-            "repeat-tool",
-            [
-                (
-                    "call-repeat-1",
-                    "read_file",
-                    {"path": "/Users/luke/Code/MiniPi/practice/note.txt"},
-                )
-            ],
-        )
-        model = RecordingModel([repeated_response, repeated_response])
-
-        result = run_agent(
-            model,
-            self.initial_messages,
-            self.authorized_roots,
-            max_turns=2,
-        )
-
-        self.assertEqual(len(model.calls), 2)
-        self.assertEqual(result["kind"], "error")
-        self.assertEqual(result["error"]["code"], "max_turns_exceeded")
-        self.assertEqual(result["response"]["id"], "repeat-tool")
-
-    def test_invalid_tool_arguments_are_not_silently_accepted(self):
-        response = tool_response(
-            "invalid-arguments-1",
-            [("call-invalid-1", "read_file", {"path": "placeholder"})],
-        )
-        response["choices"][0]["message"]["tool_calls"][0]["function"][
-            "arguments"
-        ] = '{"path": '
-        model = RecordingModel([response, text_response("text-5", "Invalid input.")])
-
-        result = run_agent(
-            model,
-            self.initial_messages,
-            self.authorized_roots,
-            max_turns=2,
-        )
-
-        self.assertEqual(result["kind"], "text")
-        error_result = json.loads(model.calls[1][-1]["content"])
-        self.assertFalse(error_result["ok"])
-        self.assertEqual(error_result["error"]["code"], "invalid_arguments")
+@pytest.fixture
+def initial_messages():
+    return [{"role": "user", "content": "Inspect the practice files."}]
 
 
-if __name__ == "__main__":
-    unittest.main()
+@pytest.fixture
+def authorized_roots(tmp_path):
+    (tmp_path / "note.txt").write_text("Practice note.", encoding="utf-8")
+    return [str(tmp_path)]
+
+
+def test_text_response_stops_immediately(initial_messages, authorized_roots):
+    model = RecordingModel([text_response("text-1", "Done.")])
+
+    result = run_agent(
+        model,
+        initial_messages,
+        authorized_roots,
+        max_turns=3,
+    )
+
+    assert result["kind"] == "text"
+    assert result["content"] == "Done."
+    assert len(model.calls) == 1
+
+
+def test_tool_result_history_contains_assistant_call_then_tool_result(
+    initial_messages, authorized_roots, tmp_path
+):
+    model = RecordingModel(
+        [
+            tool_response(
+                "tool-1",
+                [
+                    (
+                        "call-read-1",
+                        "read_file",
+                        {"path": str(tmp_path / "note.txt")},
+                    )
+                ],
+            ),
+            text_response("text-2", "I read the file."),
+        ]
+    )
+
+    result = run_agent(
+        model,
+        initial_messages,
+        authorized_roots,
+        max_turns=2,
+    )
+
+    assert result["kind"] == "text"
+    assert len(model.calls) == 2
+
+    second_history = model.calls[1]
+    assert second_history[1]["role"] == "assistant"
+    assert "tool_calls" in second_history[1]
+    assert second_history[2]["role"] == "tool"
+    assert second_history[2]["tool_call_id"] == "call-read-1"
+
+    tool_result = json.loads(second_history[2]["content"])
+    assert tool_result["ok"]
+
+
+def test_multiple_tool_calls_keep_their_order(
+    initial_messages, authorized_roots, tmp_path
+):
+    model = RecordingModel(
+        [
+            tool_response(
+                "tool-2",
+                [
+                    (
+                        "call-read-1",
+                        "read_file",
+                        {"path": str(tmp_path / "note.txt")},
+                    ),
+                    (
+                        "call-list-1",
+                        "list_directory",
+                        {"path": str(tmp_path)},
+                    ),
+                ],
+            ),
+            text_response("text-3", "I inspected both."),
+        ]
+    )
+
+    result = run_agent(
+        model,
+        initial_messages,
+        authorized_roots,
+        max_turns=2,
+    )
+
+    assert result["kind"] == "text"
+    second_history = model.calls[1]
+    assert [message["tool_call_id"] for message in second_history[2:4]] == [
+        "call-read-1",
+        "call-list-1",
+    ]
+
+
+def test_tool_failure_is_returned_to_model(
+    initial_messages, authorized_roots, tmp_path
+):
+    model = RecordingModel(
+        [
+            tool_response(
+                "tool-failure-1",
+                [
+                    (
+                        "call-missing-1",
+                        "read_file",
+                        {"path": str(tmp_path / "missing.txt")},
+                    )
+                ],
+            ),
+            text_response("text-4", "I will try another file."),
+        ]
+    )
+
+    result = run_agent(
+        model,
+        initial_messages,
+        authorized_roots,
+        max_turns=2,
+    )
+
+    assert result["kind"] == "text"
+    error_result = json.loads(model.calls[1][-1]["content"])
+    assert not error_result["ok"]
+    assert error_result["error"]["code"] == "not_found"
+
+
+def test_max_turns_preserves_last_response(
+    initial_messages, authorized_roots, tmp_path
+):
+    repeated_response = tool_response(
+        "repeat-tool",
+        [
+            (
+                "call-repeat-1",
+                "read_file",
+                {"path": str(tmp_path / "note.txt")},
+            )
+        ],
+    )
+    model = RecordingModel([repeated_response, repeated_response])
+
+    result = run_agent(
+        model,
+        initial_messages,
+        authorized_roots,
+        max_turns=2,
+    )
+
+    assert len(model.calls) == 2
+    assert result["kind"] == "error"
+    assert result["error"]["code"] == "max_turns_exceeded"
+    assert result["response"]["id"] == "repeat-tool"
+
+
+def test_invalid_tool_arguments_are_not_silently_accepted(
+    initial_messages, authorized_roots
+):
+    response = tool_response(
+        "invalid-arguments-1",
+        [("call-invalid-1", "read_file", {"path": "placeholder"})],
+    )
+    response["choices"][0]["message"]["tool_calls"][0]["function"][
+        "arguments"
+    ] = '{"path": '
+    model = RecordingModel([response, text_response("text-5", "Invalid input.")])
+
+    result = run_agent(
+        model,
+        initial_messages,
+        authorized_roots,
+        max_turns=2,
+    )
+
+    assert result["kind"] == "text"
+    error_result = json.loads(model.calls[1][-1]["content"])
+    assert not error_result["ok"]
+    assert error_result["error"]["code"] == "invalid_arguments"

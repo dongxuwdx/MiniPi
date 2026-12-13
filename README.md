@@ -10,6 +10,17 @@ The raw response contains the model text at `choices[0].message.content`, a chat
 
 The old HTTP and SDK examples remain as comments for learning. The active M3 code is offline. In M4, we will connect the model interface, tool dispatcher, history, stopping conditions, and error recovery into a bounded Agent loop.
 
+## Offline tests
+
+From the repository root, use the same Python environment in your terminal and VS Code.
+
+```sh
+python -m pip install -r requirements-dev.txt
+python -m pytest -v
+```
+
+Each test gets a fresh message history and a temporary directory. The scripted model makes no network requests. To step through a tool call, set a breakpoint at `dispatch_tool(...)` inside `run_agent` and choose **Debug Test** for `test_tool_result_history_contains_assistant_call_then_tool_result` in the VS Code Testing panel.
+
 ## Architecture
 
 [![MiniPi target architecture at the start of M4. The planned M4 loop connects the offline model interface to five file tools.](docs/architecture.svg)](docs/architecture.svg)

@@ -930,19 +930,33 @@ def run_agent(model, messages, authorized_roots, max_turns):
 
         elif result["kind"] == "tool_calls":
             tool_calls = result.get("tool_calls", [])
+
+            assistant_message = raw_response["choices"][0]["message"]
+            messages.append(assistant_message)
+
             for call in tool_calls:
                 tool_name = call.get("function", {}).get("name")
                 tool_arguments = json.loads(
                     call.get("function", {}).get("arguments", "{}")
                 )
-                tool_result = dispatch_tool(tool_name, tool_arguments, authorized_roots)
+                try:
+                    tool_result = dispatch_tool(
+                        tool_name, tool_arguments, authorized_roots
+                    )
+                except Exception as e:
+                    tool_result = {
+                        "ok": False,
+                        "error": {
+                            "code": "tool_execution_error",
+                            "message": f"An error occurred while executing the tool: {str(e)}",
+                        },
+                    }
 
-                # Append the tool result to the messages
                 messages.append(
                     {
                         "role": "tool",
-                        "content": None,
-                        "tool_result": tool_result,
+                        "content": json.dumps(tool_result),
+                        "tool_call_id": call.get("id"),
                     }
                 )
 
