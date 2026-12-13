@@ -1,0 +1,14 @@
+#!/bin/sh
+# A path-limited commit uses a temporary index. Refresh only our generated file.
+set -eu
+state=$(git rev-parse --git-path minipi-snapshot)
+test -f "$state" || exit 0
+file=docs/commits.md
+old=$(head -1 "$state")
+new=$(tail -1 "$state")
+test "$(git rev-parse -q --verify "HEAD:$file" || true)" = "$new" || exit 0
+if test "$(git rev-parse -q --verify ":$file" || true)" = "$old" &&
+   test -f "$file" && test "$(git hash-object "$file")" = "$new"; then
+    git restore --staged --source=HEAD -- "$file"
+fi
+rm -f "$state"
