@@ -1,14 +1,14 @@
-# MiniPi 学习约定
+# MiniPi Project Rules
 
-使用中文教学，代码标识符、运行消息和提交信息用英文。
+Use clear, natural English for teaching and project documentation. Keep code identifiers, runtime messages, and commit messages in English.
 
-- 这是从空文件开始的独立学习项目。按当前练习推进，保留学习者的实现，不从旧仓库搬答案，不预建后续阶段的框架。
-- 学习者亲写核心行为，先听其思路，再给提示、定位证据或举小例子。不要用逐行 TODO 提前给出算法。明确要求实现时按要求协助。
-- 类型声明、工程配置、测试夹具等按需准备。涉及行为的设计先讨论。整阶段复盘，区分学习目标、实际运行证据与工程验收。
-- 默认离线测试。真实请求须明确选择并限制次数和用量。不要提交密钥、原始私有轨迹或环境文件。路径与命令检查不构成沙箱，隔离未经验证时不执行模型生成的代码。
+- This is a standalone learning project started from empty files. Preserve the learner's implementation and do not copy answers or prebuild later stages.
+- The learner writes behavior that determines the system. First ask for their reasoning, then give hints, evidence, or small examples. Do not reveal a line-by-line algorithm unless explicitly requested.
+- Prepare types, configuration, fixtures, and other support only when needed. Discuss behavior design before implementing it. Review each stage by separating learning goals, runtime evidence, and engineering acceptance.
+- Prefer offline tests. Real requests require an explicit choice and strict limits on count and usage. Never commit keys, private raw traces, or environment files. Do not run unverified model-generated code.
 
-## 跨模型交接
+## Cross-model handoff
 
-- 接手时先读 PROGRESS.md 和本页，再按需看 README.md 对应阶段。对照 git status 和 docs/commits.md，确认上次交接后有哪些改动。
-- 在准备提交时，统一整理本轮的新决定、学习进展、验证结果和卡点，并按 PROGRESS.md 格式更新；日常小改动和纯讨论不逐次改进度页。只写脱敏结论和依据，区分建议与已执行操作。无文件权限时输出可直接粘贴的交接摘要。
-- 提交前核对本轮交接是否已包含在提交范围。hook 只生成 docs/commits.md，不能读取聊天。不要因更新进度自行提交或混入用户未暂存的修改。
+- On handoff, read `PROGRESS.md` and this file first. Then inspect the relevant README section, `git status`, and `docs/commits.md`.
+- At commit time, consolidate new decisions, learning progress, verification results, and blockers in `PROGRESS.md`. Do not update it for every small edit or discussion. Record only redacted conclusions and evidence, and distinguish suggestions from actions already taken.
+- Before committing, verify that the handoff is included in the staged changes. Hooks generate `docs/commits.md`; they cannot read the chat. Do not let an automatic progress update add unrelated user changes.

@@ -53,15 +53,15 @@ def main():
     if git("status", "--porcelain", "--", str(log)):
         raise SystemExit("Local edits in docs/commits.md. Move your notes to PROGRESS.md and restore the snapshot before retrying.")
     stage = git("show", ":PROGRESS.md") if git("ls-files", "--", "PROGRESS.md") else ""
-    current = next((line[3:] for line in stage.splitlines() if line.startswith("## M")), "阶段未标记")
+    current = next((line[3:] for line in stage.splitlines() if line.startswith("## M")), "Stage not marked")
     files = git(*diff, "--name-status", "--", ".", ":(exclude)" + str(log))
-    rows = [marker, "# MiniPi 提交快照", "",
-            "学习结论与下一步见 [PROGRESS.md](../PROGRESS.md)。本页只记录 Git 变化。", "",
-            "## 本次提交 · " + html.escape(current), "",
+    rows = [marker, "# MiniPi Commit Snapshot", "",
+            "See [PROGRESS.md](../PROGRESS.md) for learning conclusions and next steps. This page records Git changes.", "",
+            "## This commit · " + html.escape(current), "",
             datetime.now().astimezone().isoformat(timespec="seconds") + " · " +
-            ("已包含交接页更新" if "PROGRESS.md" in paths.splitlines() else "沿用上次交接，请核对新增改动"), "",
-            "A 新增 · M 修改 · D 删除 · 不含本页自身", "", "<pre>" + html.escape(files) + "</pre>", "",
-            "## 此前最近 10 次提交", ""]
+            ("handoff included" if "PROGRESS.md" in paths.splitlines() else "previous handoff retained; review the changes"), "",
+            "A added · M modified · D deleted · this file excluded", "", "<pre>" + html.escape(files) + "</pre>", "",
+            "## Previous 10 commits", ""]
     if oid("HEAD"):
         for line in git("log", "-10", "--format=%h %cs %s").splitlines():
             rows.append("- " + code(line))

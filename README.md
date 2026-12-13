@@ -1,87 +1,34 @@
 # MiniPi
 
-**继续学习**　[当前进度与下一步](PROGRESS.md) · [提交快照](docs/commits.md) · [模型协作约定](AGENTS.md)
+MiniPi is a from-scratch learning project for building a coding agent. The goal is to rebuild its core loop from an empty directory, explain every decision, and use experiments to test whether changes help.
 
-我想亲手写一个 Coding Agent。最后，即使面对一个空文件夹，我也能重新写出它的核心循环，解释每一次决策，并用实验判断自己的改动有没有用。
+## Current stage: M1
 
-**起点**　[main.py](main.py) 是空的。第一次只做一件事，向模型发送一条消息，找出回答在原始响应里的位置。
+M1 sends one constrained chat request to DeepSeek, inspects the raw response, extracts the assistant message, and compares a hand-written HTTP request with the OpenAI-compatible SDK. The request reads `DEEPSEEK_API_KEY` from `.env`, uses a 10-second timeout, limits output to 100 tokens, and disables SDK retries.
 
-## 我在哪里 · 从一次请求到完整项目
+The raw response contains the model text at `choices[0].message.content`, a chat completion identifier at the top-level `id`, usage data in `usage`, and backend metadata such as `system_fingerprint`.
 
-**当前在 M1 起点。** 金色标出当前练习，深绿色标出第一个目标 M4。图中展示的是学习计划，颜色不代表已经完成。
+The code currently contains both calling styles for comparison. Do not run the whole file casually: doing so would send two requests. The next step is M2, where the model interface will distinguish plain text from tool calls.
 
-![MiniPi 学习路线。M1 调用模型，M2 模型接口与 M3 文件工具在 M4 汇合，再逐步加入测试、恢复、上下文管理、评测和复现。](docs/roadmap.svg)
+## Learning roadmap
 
-[放大简化图](docs/roadmap.svg) · [打开整体架构图](docs/architecture.svg)
-
-<details>
-<summary><strong>展开整体架构图 · 一次任务如何在 MiniPi 中运行？</strong></summary>
-
-从中间的 **M4 循环** 开始读。向左问模型下一步做什么，向右让工具执行。工具返回的结果会进入下一轮请求。M1 到 M2 的箭头表示学习时逐步封装模型调用，运行时从用户任务进入 M4。
-
-![MiniPi 目标架构。M4 连接模型接口、工具、会话与上下文，M8 独立验证结果，M9 对照实验，M10 复现与交付。](docs/architecture.svg)
-
-拿读取 note.txt 举例。M2 解析出模型想读哪个文件，M4 把请求交给 M3。M3 检查路径并返回内容，M4 更新历史，再通过 M2 询问模型。沿这条路径走完一圈，就能解释模型何时第一次看见文件中的代号。
-
-</details>
-
-## 第一次动手 · M1
-
-先在纸上写下你的预测。如果只发一句「请只回复 MiniPi」，服务器返回的整个响应会长什么样？其中哪些是模型说的话，哪些是服务提供方附带的信息？
-
-1. 沿用 DeepSeek 作为第一个模型服务。先弄清楚请求地址、认证方式和请求体分别解决什么问题。密钥只从环境变量 DEEPSEEK_API_KEY 读取。
-2. 自己在 main.py 里写一次原始 HTTP 请求。手动运行 python3 main.py 时，第一轮练习最多发一次请求，限制输出长度和等待时间，关闭自动重试。
-3. 在本地查看响应，找到正文、请求或响应标识和用量信息。如果缺字段或遇到错误，先看实际返回。只保留脱敏记录。
-4. 用自己的话讲清楚 Python 发了什么、服务返回了什么、程序从哪里取出正文。下一次再用 SDK 对照，看看它替你做了哪些事。
-
-先别拆文件。等你真的需要在两种调用方式之间切换，再决定要抽出什么接口。
-
-## 第一个目的地 · 让模型读到它原本看不到的东西
-
-在单独的练习目录里放一个 note.txt，写一个临时想出的代号。只告诉模型文件名，问它「文件里的代号是什么？」。别把代号写进问题里。
-
-| 轮次 | 模型看到了什么 | MiniPi 要做什么 |
+| Stage | Main decision | Evidence |
 | --- | --- | --- |
-| 第一次请求 | 用户问题和可用的只读工具说明 | 区分模型的文字回答和工具请求 |
-| 两次请求之间 | 模型此时还没看到文件内容 | 检查路径，只读允许的文件，保留调用记录并用同一个 call_id 关联结果 |
-| 第二次请求 | 原始问题、上一轮调用和对应的读取结果 | 检查最终回答，记录停止原因。如果模型继续请求工具，也有明确的次数上限 |
+| M1 Model request | Build the HTTP request, extract the answer, and compare the SDK | One redacted real request and an offline runnable checkout |
+| M2 Model interface | Preserve text and tool-call information; add a scripted fake model | Offline checks for both response types |
+| M3 File tools | Define safe read, search, edit, list, and write boundaries | Offline checks for normal, invalid, and out-of-scope paths |
+| M4 Agent loop | Update history, execute tools, stop, and recover from errors | A bounded real trace plus offline failure simulations |
+| M5 Test feedback | Run a constrained test executor and return failures to the model | One isolated repair demonstration and an independent rejection test |
+| M6 Session recovery | Record events and choose safe recovery points | Normal recovery and interrupted-edit simulation |
+| M7 Context management | Measure history and decide what to retain | Long-history checks with paired calls and results |
+| M8 Independent evaluation | Design tasks, scoring, and metrics | Clean runs with a fixed development and holdout split |
+| M9 Controlled experiments | Change one design at a time and compare results | Success, token, time, and cost measurements |
+| M10 Reproduction | Rebuild the minimal loop and document evidence | A clean reproduction and a failure analysis |
 
-这是预期流程，模型也可能直接猜答案。检查实际请求记录，找出代号第一次出现在哪一步。换一个代号再试。最后，用离线模拟响应试一次文件不存在的情况，看看程序会把什么信息交给下一轮。
+The formal evaluation plan is intentionally reserved for M8. It is a plan, not evidence that those API calls have been run or authorized.
 
-能从头讲清这两次请求，就达到了第一遍的目标。随后再把这个小程序逐步整理成可测试的工程。每增加一层抽象，都先说清楚它解决了哪个已经遇到的问题。
+## Working agreement
 
-## M1–M10 学习路线
+Luke makes decisions about model behavior, tools, history, stopping, recovery, and evaluation. The agent gives hints first and prepares supporting infrastructure when requested. Real requests are explicit, limited, and never include keys in the repository.
 
-第一遍只走 M1–M4 中支撑只读任务的最短路径。第二遍补齐 M1–M4 的工程要求，再从 M5 继续。下表是计划，阶段完成要有实际证据。
-
-| 阶段 | 我亲手做的决策和实现 | 如何验证 |
-| --- | --- | --- |
-| M1 模型请求 | 构造 HTTP 请求、提取回答、对照 SDK | 保留脱敏的单次真实请求记录，干净检出后离线检查可运行 |
-| M2 模型接口 | 解析文本和工具请求，保留下一轮需要的信息，写一个按脚本返回结果的模拟模型 | 离线测试两种响应，解释只保存正文会丢掉什么 |
-| M3 文件工具 | 写 read、search、edit 和工具分发，决定读写边界 | 离线验证正常读写、越界路径、找不到目标和多处匹配。补齐 list、write，不开放任意命令 |
-| M4 Agent 循环 | 从空函数写出循环、历史更新、停止条件和错误恢复 | 对照一次有调用上限的真实轨迹讲清每轮变化。离线模拟工具失败和重复请求，确认能停 |
-| M5 测试反馈 | 接入受约束的测试执行器，把退出码和失败信息反馈给模型 | 在验证过隔离的环境中演示一次有上限的修复，另用独立测试拒绝错误解法 |
-| M6 会话恢复 | 选择要记录的事件，判断从哪里恢复 | 恢复一次正常会话。模拟改完文件却来不及记结果的中断，避免自动重复修改 |
-| M7 上下文管理 | 测量输入长度，决定保留、截断或摘要哪些内容 | 构造超长历史，检查调用与结果仍配对，预算不足时能明确解释停止原因 |
-| M8 独立评测 | 先设计两三个小任务，亲手写单次运行、独立评分和指标计算 | 每次使用干净环境，评分测试对 Agent 不可见。报告完整分母、失败和可复现基线 |
-| M9 对照实验 | 先写假设，只改变一个设计，用开发集选方案，冻结后再测留出集 | 对比成功率、Token、时间和成本。复盘失败，写出不确定性，即使新方案更差也保留结果 |
-| M10 独立复现 | 从空文件重写最小循环，画出系统，讲一次真实失败和一次实验 | 干净环境能复现演示，手算一个指标，发布和简历中的结论都有证据 |
-
-保留原计划的正式评测规模，等到 M8 再建设。共 24 个任务，四类各六个，分成 12 个开发任务和 12 个留出任务。M8 基线在开发集每题跑三次，共 36 次。M9 在开发集比较基线和候选，冻结后两组在留出集每题各跑三次，共 72 次留出尝试。缺失尝试要标明，留出结果不用于调参。以上是实验设计，不代表已经运行或授权消耗 API 额度。
-
-## 我和 Agent 怎么合作
-
-- **我写决定行为的部分。** 模型返回什么、工具做什么、历史怎样变化、何时停止、失败怎么恢复、评测怎样算正确，都由我先思考并动手实现。
-- **我们一起做设计。** 比如让 Agent 写 ToolCall 的字段声明之前，我先解释如果同时读两个文件，怎样知道哪份结果对应哪次调用。
-- **Agent 按需准备辅助工作。** 类型声明、重复校验、配置、测试夹具、容器搭建、CLI 和报表都可以交给它。关键测试场景和预期结果由我决定。
-- **卡住时先看证据。** 先说出自己的预测，再检查请求、执行结果或失败测试。需要帮助时依次用概念提示、定位问题、小例子和局部实现。明确要求时再看完整答案。
-
-一个阶段结束时，选一次实际运行，回答三个问题。下一步会发生什么？如果结果和预测不同，我先看哪里？如果需求改变，我要改哪个地方？可以整阶段一起复盘，无需逐小节打卡。
-
-## 提交时如何记录进度
-
-当前仓库已启用本地 Git hooks。新克隆在检查 .githooks 内容后，执行 `git config --local core.hooksPath .githooks` 启用，需要 Python 3 和 Git。已有其他 hooks 时先整合。
-
-- 正常 git commit 时，pre-commit 从暂存区读取阶段和文件变化，生成 docs/commits.md 并随同一次提交保存。post-commit 处理按路径提交时的暂存区同步。无需网络或模型。不要手改生成页。
-- 讨论结论由参与的模型写入 PROGRESS.md，提交时显式包含该文件。纯聊天工具看不到仓库时，可将 AGENTS.md 和 PROGRESS.md 提供给它，取回摘要后写入本页对应的交接文件。
-- 空提交、绕过 hooks 的提交、部分自动合并或历史重写可能没有新快照。以 git log 和实际文件为准。取消提交后，未改动的自动快照会在下次普通提交时重新生成。
+See [PROGRESS.md](PROGRESS.md) for the current handoff, [AGENTS.md](AGENTS.md) for project rules, and [docs/commits.md](docs/commits.md) for the generated Git snapshot.
