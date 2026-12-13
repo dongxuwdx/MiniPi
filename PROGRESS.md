@@ -2,11 +2,11 @@
 
 ## M1 · [notes]
 
-**[notes]**[notes] ID [notes] M1 [notes] MiniPi[notes] Luke [notes]
+**[notes]**[notes]completion ID [notes] `usage`[notes] API key [notes] Luke [notes]
 
-**[notes]**[notes] [README](README.md)[notes]`main.py` [notes] `urllib` [notes] HTTP [notes]Luke [notes] `stream` [notes] `.env` [notes] key[notes] `Hello!`[notes] `max_tokens` [notes] timeout[notes] README [notes] M1 [notes] `.gitignore` [notes] `.env` [notes] Conda [notes] `minipi`[notes]Python 3.12.16[notes] `python-dotenv`[notes]
+**[notes]**[notes] [README](README.md)[notes] Luke [notes] `choices[0].message` [notes] assistant [notes] `usage`[notes] `id` [notes] chat completion ID[notes] request ID[notes] `main.py` [notes] `urllib` [notes] MiniPi[notes]`max_tokens` [notes] 100[notes]`urlopen` timeout [notes] 10 [notes] `Hello!` [notes] `.gitignore` [notes] `.env` [notes] Conda [notes] `minipi`[notes]Python 3.12.16[notes] `python-dotenv`[notes]
 
-**[notes]**[notes] API key[notes] M1 [notes]
+**[notes]**[notes] `main.py` [notes] API key [notes] Luke [notes]
 
 ## [notes]
 
