@@ -35,29 +35,156 @@
 
 # print("Raw response:", raw_response)
 
-import os
-from dotenv import load_dotenv
-from openai import OpenAI
+# import os
+# from dotenv import load_dotenv
+# from openai import OpenAI
 
-load_dotenv()
+# load_dotenv()
 
-client = OpenAI(
-    api_key=os.environ.get("DEEPSEEK_API_KEY"),
-    base_url="https://api.deepseek.com",
-    timeout=10,
-    max_retries=0,
-)
+# client = OpenAI(
+#     api_key=os.environ.get("DEEPSEEK_API_KEY"),
+#     base_url="https://api.deepseek.com",
+#     timeout=10,
+#     max_retries=0,
+# )
 
-response = client.chat.completions.create(
-    model="deepseek-flash",
-    messages=[
-        {"role": "system", "content": "You are a helpful assistant."},
-        {"role": "user", "content": "Please only reply with MiniPi"},
+# response = client.chat.completions.create(
+#     model="deepseek-flash",
+#     messages=[
+#         {"role": "system", "content": "You are a helpful assistant."},
+#         {"role": "user", "content": "Please only reply with MiniPi"},
+#     ],
+#     stream=False,
+#     reasoning_effort="low",
+#     extra_body={"thinking": {"type": "enabled"}},
+#     max_tokens=100,
+# )
+
+# print(response.choices[0].message.content)
+
+# Raw response: {"id":"8e9c48ab-e6bf-4d76-b685-5e1c96334756","object":"chat.completion","created":1797131522,"model":"deepseek-flash","choices":[{"index":0,"message":{"role":"assistant","content":"MiniPi","reasoning_content":"We need answer only \"MiniPi\". Need comply."},"logprobs":null,"finish_reason":"stop"}],"usage":{"prompt_tokens":42,"completion_tokens":14,"total_tokens":56,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":11},"prompt_cache_hit_tokens":0,"prompt_cache_miss_tokens":42},"system_fingerprint":"bc19ba97cbe016479903222bb1578db6"}
+
+text_response = {
+    "id": "completion-text",
+    "object": "chat.completion",
+    "choices": [
+        {
+            "index": 0,
+            "message": {
+                "role": "assistant",
+                "content": "MiniPi",
+            },
+            "finish_reason": "stop",
+        }
     ],
-    stream=False,
-    reasoning_effort="low",
-    extra_body={"thinking": {"type": "enabled"}},
-    max_tokens=100,
-)
+}
 
-print(response.choices[0].message.content)
+tool_response = {
+    "id": "completion-tool",
+    "object": "chat.completion",
+    "choices": [
+        {
+            "index": 0,
+            "message": {
+                "role": "assistant",
+                "content": None,
+                "reasoning_content": None,
+                "tool_calls": [
+                    {
+                        "id": "call-1",
+                        "type": "function",
+                        "function": {
+                            "name": "read_file",
+                            "arguments": '{"path":"note.txt"}',
+                        },
+                    }
+                ],
+            },
+            "finish_reason": "tool_calls",
+        }
+    ],
+}
+
+invalid_response = {
+    "id": "completion-invalid",
+    "object": "chat.completion",
+}
+
+
+def parse_response(response):
+    """
+    parse_response takes a response object and returns a dictionary with the following structure:
+    {
+        "kind": "text" | "tool_calls" | "error",
+        "response": response,
+        "content": str | None,
+        "tool_calls": list | None,
+        "finish_reason": str | None,
+        "error": {
+            "code": str,
+            "message": str,
+        } | None,
+    }
+    """
+    try:
+        content = response.get("choices", [])[0].get("message", {}).get("content")
+        if content:
+            # {
+            #     "kind": "text",
+            #     "response": original_response,
+            #     "content": "MiniPi",
+            #     "finish_reason": "stop",
+            # }
+            return {
+                "kind": "text",
+                "response": response,
+                "content": content,
+                "finish_reason": response.get("choices", [])[0].get("finish_reason"),
+            }
+        else:
+            # {
+            #     "kind": "tool_calls",
+            #     "response": original_response,
+            #     "tool_calls": [...],
+            #     "finish_reason": "tool_calls",
+            # }
+            if content == None and response.get("choices", [])[0].get(
+                "message", {}
+            ).get("tool_calls"):
+                return {
+                    "kind": "tool_calls",
+                    "response": response,
+                    "tool_calls": response.get("choices", [])[0]
+                    .get("message", {})
+                    .get("tool_calls"),
+                    "finish_reason": response.get("choices", [])[0].get(
+                        "finish_reason"
+                    ),
+                }
+    except (IndexError, AttributeError) as e:
+        # {
+        #     "kind": "error",
+        #     "error": {
+        #         "code": "invalid_response",
+        #         "message": "Response is missing choices",
+        #     },
+        #     "response": original_response,
+        # }
+        return {
+            "kind": "error",
+            "error": {
+                "code": "invalid_response",
+                "message": "Response is missing choices",
+            },
+            "response": response,
+        }
+
+
+for test_response in [
+    text_response,
+    tool_response,
+    invalid_response,
+]:
+    result = parse_response(test_response)
+    print(result["kind"])
+    print(result)
