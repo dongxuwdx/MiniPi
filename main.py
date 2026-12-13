@@ -64,6 +64,9 @@
 
 # Raw response: {"id":"8e9c48ab-e6bf-4d76-b685-5e1c96334756","object":"chat.completion","created":1797131522,"model":"deepseek-flash","choices":[{"index":0,"message":{"role":"assistant","content":"MiniPi","reasoning_content":"We need answer only \"MiniPi\". Need comply."},"logprobs":null,"finish_reason":"stop"}],"usage":{"prompt_tokens":42,"completion_tokens":14,"total_tokens":56,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":11},"prompt_cache_hit_tokens":0,"prompt_cache_miss_tokens":42},"system_fingerprint":"bc19ba97cbe016479903222bb1578db6"}
 
+from logging import root
+import os
+
 text_response = {
     "id": "completion-text",
     "object": "chat.completion",
@@ -252,9 +255,200 @@ messages = [
     }
 ]
 
-fake_model = FakeModel(responses)
-for _ in range(4):
-    raw_response = fake_model.complete(messages)
-    result = parse_response(raw_response)
-    print(result["kind"])
-    print(result)
+# fake_model = FakeModel(responses)
+# for _ in range(4):
+#     raw_response = fake_model.complete(messages)
+#     result = parse_response(raw_response)
+#     print(result["kind"])
+#     print(result)
+
+
+def read_file(path, authorized_roots):
+    """
+    read_file takes a path and a list of authorized roots and returns the contents of the file at that path.
+    If the path is not authorized, it raises a ValueError.
+    """
+    # Check if the path is authorized
+    path = os.path.abspath(os.path.realpath(path))
+
+    for root in authorized_roots:
+        root = os.path.abspath(os.path.realpath(root))
+        try:
+            inside_root = os.path.commonpath([path, root]) == root
+        except ValueError:
+            inside_root = False
+
+        if inside_root:
+            break
+    else:
+        return {
+            "ok": False,
+            "path": path,
+            "error": {
+                "code": "unauthorized",
+                "message": "The requested path is not authorized.",
+            },
+        }
+
+    if os.path.isdir(path):
+        return {
+            "ok": False,
+            "path": path,
+            "error": {
+                "code": "is_directory",
+                "message": "The path points to a directory.",
+            },
+        }
+
+    if not os.path.isfile(path):
+        return {
+            "ok": False,
+            "path": path,
+            "error": {
+                "code": "not_found",
+                "message": "The requested file was not found.",
+            },
+        }
+
+    try:
+        with open(path, "r") as f:
+            content = f.read()
+            return {
+                "ok": True,
+                "path": path,
+                "content": content,
+            }
+    except Exception as e:
+        return {
+            "ok": False,
+            "path": path,
+            "error": {
+                "code": "read_error",
+                "message": "An error occurred while reading the file.",
+            },
+        }
+
+
+authorized_roots = [
+    "/Users/luke/Code/MiniPi/practice",
+    "/Users/luke/Code/MiniPi/docs",
+]
+
+# print(
+#     read_file(
+#         "/Users/luke/Code/MiniPi/practice/note.txt",
+#         authorized_roots,
+#     )
+# )
+
+# print(
+#     read_file(
+#         "/Users/luke/Code/MiniPi/docs/roadmap.svg",
+#         authorized_roots,
+#     )
+# )
+
+# print(
+#     read_file(
+#         "/Users/luke/Code/MiniPi/main.py",
+#         authorized_roots,
+#     )
+# )
+
+# print(
+#     read_file(
+#         "/Users/luke/Code/MiniPi/practice-old/note.txt",
+#         authorized_roots,
+#     )
+# )
+
+
+def list_directory(path, authorized_roots):
+    """
+    list_directory takes a path and a list of authorized roots and returns the contents of the directory at that path.
+    If the path is not authorized, it raises a ValueError.
+    """
+    # Check if the path is authorized
+    path = os.path.abspath(os.path.realpath(path))
+
+    for root in authorized_roots:
+        root = os.path.abspath(os.path.realpath(root))
+        try:
+            inside_root = os.path.commonpath([path, root]) == root
+        except ValueError:
+            inside_root = False
+
+        if inside_root:
+            break
+    else:
+        return {
+            "ok": False,
+            "path": path,
+            "error": {
+                "code": "unauthorized",
+                "message": "The requested path is not authorized.",
+            },
+        }
+
+    if not os.path.isdir(path):
+        return {
+            "ok": False,
+            "path": path,
+            "error": {
+                "code": "not_directory",
+                "message": "The requested path is not a directory.",
+            },
+        }
+
+    try:
+        contents = os.listdir(path)
+        return {
+            "ok": True,
+            "path": path,
+            "contents": contents,
+        }
+    except Exception as e:
+        return {
+            "ok": False,
+            "path": path,
+            "error": {
+                "code": "list_error",
+                "message": "An error occurred while listing the directory.",
+            },
+        }
+
+
+print(
+    list_directory(
+        "/Users/luke/Code/MiniPi/practice",
+        authorized_roots,
+    )
+)
+
+print(
+    list_directory(
+        "/Users/luke/Code/MiniPi/docs",
+        authorized_roots,
+    )
+)
+
+print(
+    list_directory(
+        "/Users/luke/Code/MiniPi/main.py",
+        authorized_roots,
+    )
+)
+
+print(
+    list_directory(
+        "/Users/luke/Code/MiniPi/missing",
+        authorized_roots,
+    )
+)
+
+print(
+    list_directory(
+        "/Users/luke/Code/MiniPi/private",
+        authorized_roots,
+    )
+)
