@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="810" viewBox="0 0 960 810" font-family="Arial, PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">
+<title>MiniPi · 目标架构与数据流</title>
+<defs><marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#547489"/></marker></defs>
+<rect width="960" height="810" rx="16" fill="#f4f7fa"/>
+<text x="32" y="37" font-size="19" fill="#11675e" font-weight="700" text-anchor="start">一次任务如何运行</text>
+<rect x="20.0" y="64.0" width="260" height="82" rx="12" fill="#fff2d5" stroke="#d99124" stroke-width="1.6"/>
+<text x="150" y="100" font-size="21" fill="#854600" font-weight="700" text-anchor="middle">M1 · 首次直连</text>
+<text x="150" y="128" font-size="17" fill="#874b0b" font-weight="400" text-anchor="middle">起点 · main.py 与模型 API</text>
+<rect x="358.0" y="64.0" width="244" height="82" rx="12" fill="#fff" stroke="#bccfdb" stroke-width="1.6"/>
+<text x="480" y="100" font-size="21" fill="#18364a" font-weight="700" text-anchor="middle">用户任务</text>
+<text x="480" y="128" font-size="17" fill="#466278" font-weight="400" text-anchor="middle">目标、工作目录和限额</text>
+<rect x="688.0" y="64.0" width="244" height="82" rx="12" fill="#fff" stroke="#bccfdb" stroke-width="1.6"/>
+<text x="810" y="100" font-size="21" fill="#18364a" font-weight="700" text-anchor="middle">M6 · 会话</text>
+<text x="810" y="128" font-size="17" fill="#466278" font-weight="400" text-anchor="middle">保存事件与恢复点</text>
+<rect x="28.0" y="237.0" width="244" height="82" rx="12" fill="#fff" stroke="#bccfdb" stroke-width="1.6"/>
+<text x="150" y="273" font-size="21" fill="#18364a" font-weight="700" text-anchor="middle">M2 · 模型接口</text>
+<text x="150" y="301" font-size="17" fill="#466278" font-weight="400" text-anchor="middle">真实模型或离线模拟</text>
+<rect x="334.0" y="224.0" width="292" height="108" rx="12" fill="#104f5c" stroke="#104f5c" stroke-width="1.6"/>
+<text x="480" y="273" font-size="21" fill="#fff" font-weight="700" text-anchor="middle">M4 · Agent 循环</text>
+<text x="480" y="301" font-size="17" fill="#d0f6ef" font-weight="400" text-anchor="middle">更新历史、检查预算、决定停止</text>
+<rect x="688.0" y="237.0" width="244" height="82" rx="12" fill="#fff" stroke="#bccfdb" stroke-width="1.6"/>
+<text x="810" y="273" font-size="21" fill="#18364a" font-weight="700" text-anchor="middle">M3 · 工具分发</text>
+<text x="810" y="301" font-size="17" fill="#466278" font-weight="400" text-anchor="middle">校验参数和操作权限</text>
+<rect x="28.0" y="414.0" width="244" height="82" rx="12" fill="#fff" stroke="#bccfdb" stroke-width="1.6"/>
+<text x="150" y="450" font-size="21" fill="#18364a" font-weight="700" text-anchor="middle">M7 · 上下文管理</text>
+<text x="150" y="478" font-size="17" fill="#466278" font-weight="400" text-anchor="middle">筛选下一轮要发送的历史</text>
+<rect x="358.0" y="414.0" width="244" height="82" rx="12" fill="#fff" stroke="#bccfdb" stroke-width="1.6"/>
+<text x="480" y="450" font-size="21" fill="#18364a" font-weight="700" text-anchor="middle">运行结果</text>
+<text x="480" y="478" font-size="17" fill="#466278" font-weight="400" text-anchor="middle">回答、停止原因、代码改动</text>
+<rect x="688.0" y="414.0" width="244" height="82" rx="12" fill="#fff" stroke="#bccfdb" stroke-width="1.6"/>
+<text x="810" y="450" font-size="21" fill="#18364a" font-weight="700" text-anchor="middle">M3 文件  /  M5 测试</text>
+<text x="810" y="478" font-size="17" fill="#466278" font-weight="400" text-anchor="middle">读写工作区或隔离执行</text>
+<path d="M480 147V222" fill="none" stroke="#547489" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M150 147V235" fill="none" stroke="#547489" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="213" y="197" font-size="16" fill="#203950" font-weight="400" text-anchor="middle">后续封装</text>
+<path d="M333 251H274" fill="none" stroke="#547489" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M273 305H332" fill="none" stroke="#547489" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M627 251H686" fill="none" stroke="#547489" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M687 305H628" fill="none" stroke="#547489" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="286" y="226" font-size="16" fill="#203950" font-weight="400" text-anchor="middle">请求</text>
+<text x="286" y="334" font-size="16" fill="#203950" font-weight="400" text-anchor="middle">模型回复</text>
+<text x="669" y="226" font-size="16" fill="#203950" font-weight="400" text-anchor="middle">调用</text>
+<text x="669" y="334" font-size="16" fill="#203950" font-weight="400" text-anchor="middle">结果</text>
+<path d="M550 223V162H650V106H686" fill="none" stroke="#547489" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M810 147V199H598V222" fill="none" stroke="#547489" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="700" y="190" font-size="16" fill="#203950" font-weight="400" text-anchor="middle">恢复</text>
+<text x="627" y="123" font-size="16" fill="#203950" font-weight="400" text-anchor="middle">记录</text>
+<path d="M375 333V380H151V412" fill="none" stroke="#547489" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M273 455H312V350H411V334" fill="none" stroke="#547489" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="220" y="364" font-size="16" fill="#203950" font-weight="400" text-anchor="middle">历史</text>
+<text x="270" y="401" font-size="15" fill="#203950" font-weight="400" text-anchor="middle">筛选后</text>
+<path d="M480 333V412" fill="none" stroke="#547489" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="519" y="380" font-size="16" fill="#203950" font-weight="400" text-anchor="middle">停止</text>
+<path d="M776 320V412" fill="none" stroke="#547489" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M845 413V321" fill="none" stroke="#547489" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="741" y="371" font-size="16" fill="#203950" font-weight="400" text-anchor="middle">执行</text>
+<text x="879" y="371" font-size="16" fill="#203950" font-weight="400" text-anchor="middle">反馈</text>
+<path d="M480 497V615H160V650" fill="none" stroke="#547489" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="32" y="557" font-size="19" fill="#11675e" font-weight="700" text-anchor="start">如何验证这次改动</text>
+<text x="584" y="586" font-size="17" fill="#203950" font-weight="400" text-anchor="middle">候选补丁与运行记录</text>
+<rect x="38.0" y="652.0" width="244" height="82" rx="12" fill="#fff" stroke="#bccfdb" stroke-width="1.6"/>
+<text x="160" y="688" font-size="21" fill="#18364a" font-weight="700" text-anchor="middle">M8 · 独立评分</text>
+<text x="160" y="716" font-size="17" fill="#466278" font-weight="400" text-anchor="middle">在干净环境中验证补丁</text>
+<rect x="358.0" y="652.0" width="244" height="82" rx="12" fill="#fff" stroke="#bccfdb" stroke-width="1.6"/>
+<text x="480" y="688" font-size="21" fill="#18364a" font-weight="700" text-anchor="middle">M9 · 对照实验</text>
+<text x="480" y="716" font-size="17" fill="#466278" font-weight="400" text-anchor="middle">比较不同方案的表现</text>
+<rect x="678.0" y="652.0" width="244" height="82" rx="12" fill="#fff" stroke="#bccfdb" stroke-width="1.6"/>
+<text x="800" y="688" font-size="21" fill="#18364a" font-weight="700" text-anchor="middle">M10 · 复现与交付</text>
+<text x="800" y="716" font-size="17" fill="#466278" font-weight="400" text-anchor="middle">保留版本、方法和证据</text>
+<path d="M283 693H356" fill="none" stroke="#547489" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M603 693H676" fill="none" stroke="#547489" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="480" y="781" font-size="17" fill="#203950" font-weight="400" text-anchor="middle">M8 每次用干净的任务环境启动一次运行。M5 的测试给模型反馈，M8 的独立测试给结果评分。</text>
+</svg>
