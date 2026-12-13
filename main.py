@@ -656,3 +656,129 @@ def edit_file(path, old_text, new_text, authorized_roots):
         "path": path,
         "replacements": match_count,
     }
+
+
+def write_file(path, content, authorized_roots, overwrite=False):
+    path = os.path.abspath(os.path.realpath(path))
+
+    for root in authorized_roots:
+        root = os.path.abspath(os.path.realpath(root))
+        try:
+            inside_root = os.path.commonpath([path, root]) == root
+        except ValueError:
+            inside_root = False
+
+        if inside_root:
+            break
+    else:
+        return {
+            "ok": False,
+            "path": path,
+            "error": {
+                "code": "unauthorized",
+                "message": "The requested path is not authorized.",
+            },
+        }
+
+    if os.path.isdir(path):
+        return {
+            "ok": False,
+            "path": path,
+            "error": {
+                "code": "is_directory",
+                "message": "The path points to a directory.",
+            },
+        }
+
+    if os.path.exists(path) and not overwrite:
+        return {
+            "ok": False,
+            "path": path,
+            "error": {
+                "code": "file_exists",
+                "message": "The file already exists. Use overwrite=True to overwrite.",
+            },
+        }
+
+    try:
+        with open(path, "w", encoding="utf-8") as file:
+            file.write(content)
+    except Exception as e:
+        return {
+            "ok": False,
+            "path": path,
+            "error": {
+                "code": "write_error",
+                "message": f"The file could not be written.",
+            },
+        }
+
+    return {
+        "ok": True,
+        "path": path,
+        "written_lines": len(content.splitlines()),
+    }
+
+
+test_path = "/Users/luke/Code/MiniPi/practice/write_test.txt"
+
+print("write new file:")
+print(
+    write_file(
+        test_path,
+        "alpha\nbeta\n",
+        authorized_roots,
+    )
+)
+
+print("write existing file without overwrite:")
+print(
+    write_file(
+        test_path,
+        "new content\n",
+        authorized_roots,
+    )
+)
+
+print("read written file:")
+print(read_file(test_path, authorized_roots))
+
+print("search written file:")
+print(
+    search_content(
+        test_path,
+        "beta",
+        authorized_roots,
+    )
+)
+
+print("edit written file:")
+print(
+    edit_file(
+        test_path,
+        "alpha",
+        "ALPHA",
+        authorized_roots,
+    )
+)
+
+print("read edited file:")
+print(read_file(test_path, authorized_roots))
+
+print("overwrite written file:")
+print(
+    write_file(
+        test_path,
+        "replaced\n",
+        authorized_roots,
+        overwrite=True,
+    )
+)
+
+print("list practice directory:")
+print(
+    list_directory(
+        "/Users/luke/Code/MiniPi/practice",
+        authorized_roots,
+    )
+)
