@@ -4,6 +4,25 @@
 
 **[notes]**[notes][main.py](main.py) [notes]
 
+## [notes] · [notes]
+
+**[notes] M1 [notes]** [notes] M4[notes]
+
+![MiniPi [notes]M1 [notes]M2 [notes] M3 [notes] M4 [notes]](docs/roadmap.svg)
+
+[[notes]](docs/roadmap.svg) · [[notes]](docs/architecture.svg)
+
+<details>
+<summary><strong>[notes] · [notes] MiniPi [notes]</strong></summary>
+
+[notes] **M4 [notes]** [notes]M1 [notes] M2 [notes] M4[notes]
+
+![MiniPi [notes]M4 [notes]M8 [notes]M9 [notes]M10 [notes]](docs/architecture.svg)
+
+[notes] note.txt [notes]M2 [notes]M4 [notes] M3[notes]M3 [notes]M4 [notes] M2 [notes]
+
+</details>
+
 ## [notes] · M1
 
 [notes] MiniPi[notes]
