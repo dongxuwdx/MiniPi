@@ -12,11 +12,12 @@ body = {
     "model": "deepseek-flash",
     "messages": [
         {"role": "system", "content": "You are a helpful assistant."},
-        {"role": "user", "content": "Hello!"},
+        {"role": "user", "content": "请只回复 MiniPi"},
     ],
     "thinking": {"type": "enabled"},
     "reasoning_effort": "low",
     "stream": False,
+    "max_tokens": 100,
 }
 
 request = Request(
@@ -26,7 +27,7 @@ request = Request(
 )
 
 try:
-    with urlopen(request) as response:
+    with urlopen(request, timeout=10) as response:
         raw_response = response.read().decode("utf-8")
 except HTTPError as error:
     print("HTTP status:", error.code)
