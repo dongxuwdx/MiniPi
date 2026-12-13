@@ -64,55 +64,8 @@
 
 # Raw response: {"id":"8e9c48ab-e6bf-4d76-b685-5e1c96334756","object":"chat.completion","created":1797131522,"model":"deepseek-flash","choices":[{"index":0,"message":{"role":"assistant","content":"MiniPi","reasoning_content":"We need answer only \"MiniPi\". Need comply."},"logprobs":null,"finish_reason":"stop"}],"usage":{"prompt_tokens":42,"completion_tokens":14,"total_tokens":56,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":11},"prompt_cache_hit_tokens":0,"prompt_cache_miss_tokens":42},"system_fingerprint":"bc19ba97cbe016479903222bb1578db6"}
 
-from logging import root
 import json
 import os
-
-text_response = {
-    "id": "completion-text",
-    "object": "chat.completion",
-    "choices": [
-        {
-            "index": 0,
-            "message": {
-                "role": "assistant",
-                "content": "MiniPi",
-            },
-            "finish_reason": "stop",
-        }
-    ],
-}
-
-tool_response = {
-    "id": "completion-tool",
-    "object": "chat.completion",
-    "choices": [
-        {
-            "index": 0,
-            "message": {
-                "role": "assistant",
-                "content": None,
-                "reasoning_content": None,
-                "tool_calls": [
-                    {
-                        "id": "call-1",
-                        "type": "function",
-                        "function": {
-                            "name": "read_file",
-                            "arguments": '{"path":"note.txt"}',
-                        },
-                    }
-                ],
-            },
-            "finish_reason": "tool_calls",
-        }
-    ],
-}
-
-invalid_response = {
-    "id": "completion-invalid",
-    "object": "chat.completion",
-}
 
 
 def parse_response(response):
@@ -211,57 +164,6 @@ def error_result(response, code, message):
     }
 
 
-# for test_response in [
-#     text_response,
-#     tool_response,
-#     invalid_response,
-# ]:
-#     result = parse_response(test_response)
-#     print(result["kind"])
-#     print(result)
-
-responses = [
-    text_response,
-    tool_response,
-    invalid_response,
-]
-
-
-class FakeModel:
-    def __init__(self, responses):
-        self.responses = responses
-        self.index = 0
-
-    def complete(self, messages):
-        if self.index < len(self.responses):
-            response = self.responses[self.index]
-            self.index += 1
-            return response
-        else:
-            return {
-                "id": "completion-exhausted",
-                "object": "chat.completion",
-                "choices": [],
-                "error": {
-                    "code": "script_exhausted",
-                    "message": "The fake model has no scripted response left.",
-                },
-            }
-
-
-messages = [
-    {
-        "role": "user",
-        "content": "Please only reply with MiniPi",
-    }
-]
-
-# fake_model = FakeModel(responses)
-# for _ in range(4):
-#     raw_response = fake_model.complete(messages)
-#     result = parse_response(raw_response)
-#     print(result["kind"])
-#     print(result)
 
 
 def read_file(path, authorized_roots):
@@ -330,40 +232,6 @@ def read_file(path, authorized_roots):
         }
 
 
-authorized_roots = [
-    "/Users/luke/Code/MiniPi/practice",
-    "/Users/luke/Code/MiniPi/docs",
-]
-
-# print(
-#     read_file(
-#         "/Users/luke/Code/MiniPi/practice/note.txt",
-#         authorized_roots,
-#     )
-# )
-
-# print(
-#     read_file(
-#         "/Users/luke/Code/MiniPi/docs/roadmap.svg",
-#         authorized_roots,
-#     )
-# )
-
-# print(
-#     read_file(
-#         "/Users/luke/Code/MiniPi/main.py",
-#         authorized_roots,
-#     )
-# )
-
-# print(
-#     read_file(
-#         "/Users/luke/Code/MiniPi/practice-old/note.txt",
-#         authorized_roots,
-#     )
-# )
-
-
 def list_directory(path, authorized_roots):
     """
     list_directory takes a path and a list of authorized roots and returns the contents of the directory at that path.
@@ -417,42 +285,6 @@ def list_directory(path, authorized_roots):
                 "message": "An error occurred while listing the directory.",
             },
         }
-
-
-# print(
-#     list_directory(
-#         "/Users/luke/Code/MiniPi/practice",
-#         authorized_roots,
-#     )
-# )
-
-# print(
-#     list_directory(
-#         "/Users/luke/Code/MiniPi/docs",
-#         authorized_roots,
-#     )
-# )
-
-# print(
-#     list_directory(
-#         "/Users/luke/Code/MiniPi/main.py",
-#         authorized_roots,
-#     )
-# )
-
-# print(
-#     list_directory(
-#         "/Users/luke/Code/MiniPi/missing",
-#         authorized_roots,
-#     )
-# )
-
-# print(
-#     list_directory(
-#         "/Users/luke/Code/MiniPi/private",
-#         authorized_roots,
-#     )
-# )
 
 
 def search_content(path, query, authorized_roots):
@@ -530,31 +362,6 @@ def search_one_file(path, query, matches):
                 "message": "An error occurred while reading the file.",
             },
         }
-
-
-# print(
-#     search_content(
-#         "/Users/luke/Code/MiniPi/practice/note.txt",
-#         "test",
-#         authorized_roots,
-#     )
-# )
-
-# print(
-#     search_content(
-#         "/Users/luke/Code/MiniPi/practice/note.txt",
-#         "missing",
-#         authorized_roots,
-#     )
-# )
-
-# print(
-#     search_content(
-#         "/Users/luke/Code/MiniPi/practice",
-#         "test",
-#         authorized_roots,
-#     )
-# )
 
 
 def edit_file(path, old_text, new_text, authorized_roots):
@@ -721,70 +528,6 @@ def write_file(path, content, authorized_roots, overwrite=False):
     }
 
 
-# test_path = "/Users/luke/Code/MiniPi/practice/write_test.txt"
-
-# print("write new file:")
-# print(
-#     write_file(
-#         test_path,
-#         "alpha\nbeta\n",
-#         authorized_roots,
-#     )
-# )
-
-# print("write existing file without overwrite:")
-# print(
-#     write_file(
-#         test_path,
-#         "new content\n",
-#         authorized_roots,
-#     )
-# )
-
-# print("read written file:")
-# print(read_file(test_path, authorized_roots))
-
-# print("search written file:")
-# print(
-#     search_content(
-#         test_path,
-#         "beta",
-#         authorized_roots,
-#     )
-# )
-
-# print("edit written file:")
-# print(
-#     edit_file(
-#         test_path,
-#         "alpha",
-#         "ALPHA",
-#         authorized_roots,
-#     )
-# )
-
-# print("read edited file:")
-# print(read_file(test_path, authorized_roots))
-
-# print("overwrite written file:")
-# print(
-#     write_file(
-#         test_path,
-#         "replaced\n",
-#         authorized_roots,
-#         overwrite=True,
-#     )
-# )
-
-# print("list practice directory:")
-# print(
-#     list_directory(
-#         "/Users/luke/Code/MiniPi/practice",
-#         authorized_roots,
-#     )
-# )
-
-
 def dispatch_tool(name, arguments, authorized_roots):
     if not isinstance(arguments, dict):
         return {
@@ -873,47 +616,6 @@ def dispatch_tool(name, arguments, authorized_roots):
                 "message": "The requested tool is not available.",
             },
         }
-
-
-# print(
-#     dispatch_tool(
-#         "read_file",
-#         {"path": "/Users/luke/Code/MiniPi/practice/note.txt"},
-#         authorized_roots,
-#     )
-# )
-
-# print(
-#     dispatch_tool(
-#         "unknown_tool",
-#         {},
-#         authorized_roots,
-#     )
-# )
-
-# print(
-#     dispatch_tool(
-#         "read_file",
-#         {},
-#         authorized_roots,
-#     )
-# )
-
-# print(
-#     dispatch_tool(
-#         "search_content",
-#         {"path": "/Users/luke/Code/MiniPi/practice"},
-#         authorized_roots,
-#     )
-# )
-
-# print(
-#     dispatch_tool(
-#         "read_file",
-#         None,
-#         authorized_roots,
-#     )
-# )
 
 
 def run_agent(model, messages, authorized_roots, max_turns):
