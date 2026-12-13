@@ -1,12 +1,12 @@
 # MiniPi Learning Handoff
 
-## M2 · Model interface (offline verification complete)
+## M3 · File tools (offline verification complete)
 
-**Next** Start M3 by defining a safe read-only file tool. Keep the model interface offline while designing the tool boundary.
+**Next** Create an `m4-agent-loop` branch from `main`. Connect the scripted model interface to tool dispatch, history updates, stopping conditions, and bounded error recovery.
 
-**Verified** M1 produced a constrained raw HTTP request and an SDK comparison. M2 now keeps raw response dictionaries, parses text, tool calls, and malformed responses, and uses a `FakeModel` that returns scripted responses through `complete(messages)`. Offline execution produced `text`, `tool_calls`, `error`, and `error`; the final error preserved `script_exhausted`. No network request was sent during M2 verification. `.env` and the local `response.json` output are ignored by Git.
+**Verified** M1 produced a constrained raw HTTP request and an SDK comparison. M2 keeps raw response dictionaries, parses text, tool calls, and malformed responses, and uses a `FakeModel` that returns scripted responses through `complete(messages)`. M3 added `read_file`, `list_directory`, recursive `search_content`, exact-once `edit_file`, safe `write_file`, and `dispatch_tool`. Offline checks covered authorized and unauthorized paths, missing files, directories, recursive matches, exact replacement, overwrite protection, unknown tools, and missing arguments. No network request was sent during M2 or M3 verification. `.env` and the local `response.json` output are ignored by Git.
 
-**Open** M3 must define path boundaries and the read tool's error behavior before adding search or edits. The old raw HTTP and SDK examples remain comments for learning and are not executed.
+**Open** M4 must define how a model response becomes a tool call, how tool results are appended to history, and how the loop stops after a bounded number of turns. The old raw HTTP and SDK examples remain comments for learning and are not executed.
 
 ## Decisions
 
