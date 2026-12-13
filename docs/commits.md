@@ -5,14 +5,16 @@ See [PROGRESS.md](../PROGRESS.md) for learning conclusions and next steps. This 
 
 ## This commit · M4 · Agent loop (current stage)
 
-2026-12-13T11:44:08-08:00 · previous handoff retained; review the changes
+2026-12-13T11:53:32-08:00 · previous handoff retained; review the changes
 
 A added · M modified · D deleted · this file excluded
 
-<pre>M	.vscode/settings.json</pre>
+<pre>M	.vscode/settings.json
+A	tests/__init__.py</pre>
 
 ## Previous 10 commits
 
+- <code>93f9d5a 2026-12-13 Add Python testing configuration to VSCode settings</code>
 - <code>f6b2862 2026-12-13 Implement run_agent function and add unit tests for agent loop functionality</code>
 - <code>4e46917 2026-12-13 Add clarification on learner implementation process in project rules</code>
 - <code>3fb6179 2026-12-12 Restore original diagrams, fit English labels and mark M4 current</code>
@@ -22,4 +24,3 @@ A added · M modified · D deleted · this file excluded
 - <code>1b09a58 2026-12-12 Implement write_file function with authorization checks and add test cases for file operations</code>
 - <code>c496e31 2026-12-12 Add edit_file function for text replacement in files with authorization checks</code>
 - <code>a39ce0b 2026-12-12 Add search_content function and test file for content searching</code>
-- <code>f8f4bef 2026-12-12 Implement file reading and directory listing functions with authorization checks; add test file</code>
