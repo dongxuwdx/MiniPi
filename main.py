@@ -418,37 +418,139 @@ def list_directory(path, authorized_roots):
         }
 
 
+# print(
+#     list_directory(
+#         "/Users/luke/Code/MiniPi/practice",
+#         authorized_roots,
+#     )
+# )
+
+# print(
+#     list_directory(
+#         "/Users/luke/Code/MiniPi/docs",
+#         authorized_roots,
+#     )
+# )
+
+# print(
+#     list_directory(
+#         "/Users/luke/Code/MiniPi/main.py",
+#         authorized_roots,
+#     )
+# )
+
+# print(
+#     list_directory(
+#         "/Users/luke/Code/MiniPi/missing",
+#         authorized_roots,
+#     )
+# )
+
+# print(
+#     list_directory(
+#         "/Users/luke/Code/MiniPi/private",
+#         authorized_roots,
+#     )
+# )
+
+
+def search_content(path, query, authorized_roots):
+    """
+    search_content takes a path, a query, and a list of authorized roots and returns the contents of the file at that path that match the query.
+    If the path is not authorized, it raises a ValueError.
+    """
+    # Check if the path is authorized
+    path = os.path.abspath(os.path.realpath(path))
+
+    for root in authorized_roots:
+        root = os.path.abspath(os.path.realpath(root))
+        try:
+            inside_root = os.path.commonpath([path, root]) == root
+        except ValueError:
+            inside_root = False
+
+        if inside_root:
+            break
+    else:
+        return {
+            "ok": False,
+            "path": path,
+            "error": {
+                "code": "unauthorized",
+                "message": "The requested path is not authorized.",
+            },
+        }
+
+    matches = []
+
+    if os.path.isfile(path):
+        search_one_file(path, query, matches)
+
+    elif os.path.isdir(path):
+        for root, _, files in os.walk(path):
+            for name in files:
+                search_one_file(os.path.join(root, name), query, matches)
+    else:
+        return {
+            "ok": False,
+            "path": path,
+            "error": {
+                "code": "not_found",
+                "message": "The requested file was not found.",
+            },
+        }
+
+    return {
+        "ok": True,
+        "path": path,
+        "matches": matches,
+    }
+
+
+def search_one_file(path, query, matches):
+    try:
+        with open(path, "r", encoding="utf-8") as file:
+            for line_number, line in enumerate(file, start=1):
+                if query in line:
+                    matches.append(
+                        {
+                            "path": path,
+                            "line": line_number,
+                            "text": line.strip(),
+                        }
+                    )
+
+    except Exception as e:
+        return {
+            "ok": False,
+            "path": path,
+            "error": {
+                "code": "read_error",
+                "message": "An error occurred while reading the file.",
+            },
+        }
+
+
 print(
-    list_directory(
+    search_content(
+        "/Users/luke/Code/MiniPi/practice/note.txt",
+        "test",
+        authorized_roots,
+    )
+)
+
+print(
+    search_content(
+        "/Users/luke/Code/MiniPi/practice/note.txt",
+        "missing",
+        authorized_roots,
+    )
+)
+
+print(
+    search_content(
         "/Users/luke/Code/MiniPi/practice",
-        authorized_roots,
-    )
-)
-
-print(
-    list_directory(
-        "/Users/luke/Code/MiniPi/docs",
-        authorized_roots,
-    )
-)
-
-print(
-    list_directory(
-        "/Users/luke/Code/MiniPi/main.py",
-        authorized_roots,
-    )
-)
-
-print(
-    list_directory(
-        "/Users/luke/Code/MiniPi/missing",
-        authorized_roots,
-    )
-)
-
-print(
-    list_directory(
-        "/Users/luke/Code/MiniPi/private",
+        "test",
         authorized_roots,
     )
 )
