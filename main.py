@@ -12,7 +12,7 @@ body = {
     "model": "deepseek-flash",
     "messages": [
         {"role": "system", "content": "You are a helpful assistant."},
-        {"role": "user", "content": "请只回复 MiniPi"},
+        {"role": "user", "content": "Please only reply with MiniPi"},
     ],
     "thinking": {"type": "enabled"},
     "reasoning_effort": "low",
@@ -34,3 +34,31 @@ except HTTPError as error:
     print(error.read().decode("utf-8"))
 
 print("Raw response:", raw_response)
+
+
+import os
+from dotenv import load_dotenv
+from openai import OpenAI
+
+load_dotenv()
+
+client = OpenAI(
+    api_key=os.environ.get("DEEPSEEK_API_KEY"),
+    base_url="https://api.deepseek.com",
+    timeout=10,
+    max_retries=0,
+)
+
+response = client.chat.completions.create(
+    model="deepseek-flash",
+    messages=[
+        {"role": "system", "content": "You are a helpful assistant."},
+        {"role": "user", "content": "Please only reply with MiniPi"},
+    ],
+    stream=False,
+    reasoning_effort="low",
+    extra_body={"thinking": {"type": "enabled"}},
+    max_tokens=100,
+)
+
+print(response.choices[0].message.content)

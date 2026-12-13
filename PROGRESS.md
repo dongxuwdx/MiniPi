@@ -1,12 +1,12 @@
 # MiniPi 学习交接
 
-## M1 · 第一次模型请求（受限请求已准备，待验证）
+## M1 · 第一次模型请求（urllib 已验证，SDK 对照待做）
 
-**下一步**　从当前受限请求取得响应后，辨认模型正文、completion ID 和 `usage`，只保存脱敏记录。确认旧 API key 已撤销并轮换。是否发送这次真实请求由 Luke 明确决定。
+**下一步**　把聊天中的 SDK 草稿改成与当前 `urllib` 请求相同的消息和参数，并显式设 `timeout=10`、`max_retries=0`。先做代码对照，不执行 SDK 请求，除非 Luke 明确选择再发一次真实请求。提交前删除 `main.py` 中旧响应注释，并只留下脱敏记录。确认旧 API key 已撤销并轮换。
 
-**已核实**　独立仓库已建立，学习路线和架构图在 [README](README.md)。此前 Luke 报告首次成功请求，并口头定位到 `choices[0].message` 的 assistant 正文及 `usage`；顶层 `id` 是 chat completion ID，不应直接称作独立 request ID。当前 `main.py` 使用 `urllib` 原始请求，消息为「请只回复 MiniPi」，`max_tokens` 为 100，`urlopen` timeout 为 10 秒；本轮只做了代码检查，没有发送请求。文件末尾仍有一段旧响应注释，来自先前 `Hello!` 请求并含原始响应内容，不应作为代码提交。已创建被 `.gitignore` 排除的本地 `.env` 文件；排查时工具输出意外显示其中密钥，已告知用户立即撤销并轮换，进度文件不含密钥。已创建本机 Conda 环境 `minipi`（Python 3.12.16，含 `python-dotenv`）。
+**已核实**　独立仓库已建立，学习路线和架构图在 [README](README.md)。Luke 确认受限的原始 HTTP 请求已经验证通过，并能定位 `choices[0].message` 中 assistant 的 `content`、顶层 completion `id`、`usage` 和 `system_fingerprint`。当前 `main.py` 使用 `urllib`，消息为「请只回复 MiniPi」，`max_tokens` 为 100，`urlopen` timeout 为 10 秒。Luke 写出一份 OpenAI 兼容 SDK 草稿，已加入 `.env` 加载、`max_tokens=100` 和 timeout 参数，尚未运行；仍需对齐 `reasoning_effort` 与消息内容，并显式将 `max_retries` 设为 0。旧响应注释仍需删除，不应提交原始输出。已创建被 `.gitignore` 排除的本地 `.env` 文件；排查时工具输出意外显示其中密钥，已告知用户立即撤销并轮换，进度文件不含密钥。已创建本机 Conda 环境 `minipi`（Python 3.12.16，含 `python-dotenv`）。
 
-**待解决**　删除 `main.py` 中粘贴的旧原始响应注释；如需留记录，另存只含必要字段与脱敏值的摘要。确认旧 API key 已撤销并轮换，然后由 Luke 决定是否发送当前受限请求。下次关注怎样区分模型生成的正文与服务返回的元数据。
+**待解决**　SDK 对照尚未执行；无脱敏响应记录。确认旧 API key 已撤销并轮换。下次关注 SDK 如何编码 JSON、添加认证头、发送 HTTP 请求、处理错误和解析响应对象。
 
 ## 已达成的决定
 
