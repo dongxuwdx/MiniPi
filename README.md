@@ -2,13 +2,13 @@
 
 MiniPi is a from-scratch learning project for building a coding agent. The goal is to rebuild its core loop from an empty directory, explain every decision, and use experiments to test whether changes help.
 
-## Current stage: M1
+## Current stage: M3 complete, M4 next
 
-M1 sends one constrained chat request to DeepSeek, inspects the raw response, extracts the assistant message, and compares a hand-written HTTP request with the OpenAI-compatible SDK. The request reads `DEEPSEEK_API_KEY` from `.env`, uses a 10-second timeout, limits output to 100 tokens, and disables SDK retries.
+M1 sent one constrained chat request to DeepSeek, inspected the raw response, extracted the assistant message, and compared a hand-written HTTP request with the OpenAI-compatible SDK. M2 added a response parser and scripted fake model. M3 added safe file tools and a fixed dispatcher, all verified offline.
 
 The raw response contains the model text at `choices[0].message.content`, a chat completion identifier at the top-level `id`, usage data in `usage`, and backend metadata such as `system_fingerprint`.
 
-The code currently contains both calling styles for comparison. Do not run the whole file casually: doing so would send two requests. The next step is M2, where the model interface will distinguish plain text from tool calls.
+The old HTTP and SDK examples remain as comments for learning. The active M3 code is offline. The next step is M4: connect the model interface, tool dispatcher, history, stopping conditions, and error recovery into a bounded Agent loop.
 
 ## Learning roadmap
 
