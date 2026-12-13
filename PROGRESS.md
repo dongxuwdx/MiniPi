@@ -1,12 +1,12 @@
 # MiniPi Learning Handoff
 
-## M1 · First model request (urllib verified, SDK comparison pending)
+## M2 · Model interface (offline verification complete)
 
-**Next** Compare the SDK draft with the verified `urllib` request. Keep the same model, message, output limit, timeout, and retry policy. Do not send another real request unless Luke explicitly chooses to do so. Keep only redacted records and confirm that the previously exposed API key was revoked and replaced.
+**Next** Start M3 by defining a safe read-only file tool. Keep the model interface offline while designing the tool boundary.
 
-**Verified** The standalone repository and learning roadmap are established. Luke verified a constrained raw HTTP request and identified the assistant content at `choices[0].message.content`, the top-level chat completion `id`, `usage`, and `system_fingerprint`. The request uses `urllib`, asks the model to reply only with MiniPi, limits output to 100 tokens, and uses a 10-second timeout. The SDK draft uses the same model and message, loads `.env`, sets `timeout=10`, and sets `max_retries=0`; it has not been run. `.env` is ignored by Git. A key was accidentally exposed during debugging; it must be revoked and replaced, and no key is recorded here.
+**Verified** M1 produced a constrained raw HTTP request and an SDK comparison. M2 now keeps raw response dictionaries, parses text, tool calls, and malformed responses, and uses a `FakeModel` that returns scripted responses through `complete(messages)`. Offline execution produced `text`, `tool_calls`, `error`, and `error`; the final error preserved `script_exhausted`. No network request was sent during M2 verification. `.env` and the local `response.json` output are ignored by Git.
 
-**Open** Complete the SDK comparison without sending an unnecessary second request. Keep the two calling styles from being executed together accidentally. Next, explain how the model interface represents plain text and tool calls.
+**Open** M3 must define path boundaries and the read tool's error behavior before adding search or edits. The old raw HTTP and SDK examples remain comments for learning and are not executed.
 
 ## Decisions
 
