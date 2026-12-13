@@ -5,15 +5,15 @@ See [PROGRESS.md](../PROGRESS.md) for learning conclusions and next steps. This 
 
 ## This commit · M4 · Agent loop (current stage)
 
-2026-12-13T11:40:28-08:00 · previous handoff retained; review the changes
+2026-12-13T11:44:08-08:00 · previous handoff retained; review the changes
 
 A added · M modified · D deleted · this file excluded
 
-<pre>M	main.py
-A	tests/test_agent_loop.py</pre>
+<pre>M	.vscode/settings.json</pre>
 
 ## Previous 10 commits
 
+- <code>f6b2862 2026-12-13 Implement run_agent function and add unit tests for agent loop functionality</code>
 - <code>4e46917 2026-12-13 Add clarification on learner implementation process in project rules</code>
 - <code>3fb6179 2026-12-12 Restore original diagrams, fit English labels and mark M4 current</code>
 - <code>6fade32 2026-12-12 Redraw the MiniPi architecture at the M3 to M4 transition</code>
@@ -23,4 +23,3 @@ A	tests/test_agent_loop.py</pre>
 - <code>c496e31 2026-12-12 Add edit_file function for text replacement in files with authorization checks</code>
 - <code>a39ce0b 2026-12-12 Add search_content function and test file for content searching</code>
 - <code>f8f4bef 2026-12-12 Implement file reading and directory listing functions with authorization checks; add test file</code>
-- <code>00d83b5 2026-12-12 Complete M2 offline model interface</code>
