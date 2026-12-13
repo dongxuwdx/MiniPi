@@ -935,14 +935,23 @@ def run_agent(model, messages, authorized_roots, max_turns):
             messages.append(assistant_message)
 
             for call in tool_calls:
-                tool_name = call.get("function", {}).get("name")
-                tool_arguments = json.loads(
-                    call.get("function", {}).get("arguments", "{}")
-                )
                 try:
+                    tool_name = call.get("function", {}).get("name")
+                    tool_arguments = json.loads(
+                        call.get("function", {}).get("arguments", "{}")
+                    )
                     tool_result = dispatch_tool(
                         tool_name, tool_arguments, authorized_roots
                     )
+                except json.JSONDecodeError as e:
+                    tool_result = {
+                        "ok": False,
+                        "error": {
+                            "code": "invalid_arguments",
+                            "message": f"Invalid JSON arguments: {str(e)}",
+                        },
+                    }
+
                 except Exception as e:
                     tool_result = {
                         "ok": False,
