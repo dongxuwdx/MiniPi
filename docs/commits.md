@@ -5,17 +5,17 @@ See [PROGRESS.md](../PROGRESS.md) for learning conclusions and next steps. This 
 
 ## This commit · M5 · Test feedback (current stage)
 
-2026-12-13T13:06:04-08:00 · handoff included
+2026-12-14T15:31:57-08:00 · previous handoff retained; review the changes
 
 A added · M modified · D deleted · this file excluded
 
-<pre>M	PROGRESS.md
+<pre>M	AGENTS.md
 M	main.py
-A	tests/test_file_tools.py
-A	tests/test_response_parser.py</pre>
+A	tests/test_test_feedback.py</pre>
 
 ## Previous 10 commits
 
+- <code>67d02a0 2026-12-13 Update progress documentation for M5 and add unit tests for file tools and response parsing</code>
 - <code>86aef38 2026-12-13 Enhance error handling for tool calls in run_agent function</code>
 - <code>4d594e1 2026-12-13 Refactor tests to use pytest, update .gitignore, and enhance agent loop error handling</code>
 - <code>d3a62a7 2026-12-13 Add testing configuration and initialize tests package</code>
@@ -25,4 +25,3 @@ A	tests/test_response_parser.py</pre>
 - <code>3fb6179 2026-12-12 Restore original diagrams, fit English labels and mark M4 current</code>
 - <code>6fade32 2026-12-12 Redraw the MiniPi architecture at the M3 to M4 transition</code>
 - <code>5334229 2026-12-12 Complete M3 file tools</code>
-- <code>a7aebda 2026-12-12 Refactor file operation tests to use dispatch_tool for improved argument handling and error management</code>
