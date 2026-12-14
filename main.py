@@ -164,8 +164,6 @@ def error_result(response, code, message):
     }
 
 
-
-
 def read_file(path, authorized_roots):
     """
     read_file takes a path and a list of authorized roots and returns the contents of the file at that path.
@@ -682,3 +680,58 @@ def run_agent(model, messages, authorized_roots, max_turns):
         },
         "response": raw_response,
     }
+
+
+def run_configured_tests(copy, config):
+    """
+    run_configured_tests takes a project copy and a configuration dictionary.
+    It runs the configured command in the specified working directory and returns the result.
+    """
+    import subprocess
+
+    copy_path = os.path.realpath(os.path.abspath(copy))
+    configured_working_directory = config.get("working_directory", ".")
+    command = config.get("command", [])
+
+    if os.path.isabs(configured_working_directory):
+        working_directory = os.path.realpath(configured_working_directory)
+    else:
+        working_directory = os.path.realpath(
+            os.path.join(copy_path, configured_working_directory)
+        )
+
+    try:
+        is_inside_copy = os.path.commonpath([working_directory, copy_path]) == copy_path
+    except ValueError:
+        is_inside_copy = False
+
+    if not is_inside_copy:
+        return {
+            "exit_code": 1,
+            "error": {
+                "code": "invalid_working_directory",
+                "message": "The working directory is outside the project copy.",
+            },
+        }
+
+    try:
+        result = subprocess.run(
+            command,
+            cwd=working_directory,
+            capture_output=True,
+            text=True,
+        )
+        return {
+            "exit_code": result.returncode,
+            "stdout": result.stdout,
+            "stderr": result.stderr,
+            "working_directory": working_directory,
+        }
+    except Exception as e:
+        return {
+            "exit_code": 1,
+            "error": {
+                "code": "command_execution_error",
+                "message": f"An error occurred while executing the command: {str(e)}",
+            },
+        }
