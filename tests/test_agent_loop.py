@@ -303,8 +303,7 @@ def test_agent_repairs_code_after_test_failure(initial_messages, tmp_path):
     calculator = tmp_path / "learning_calculator.py"
     calculator.write_text("def add(a, b):\n    return a - b\n", encoding="utf-8")
 
-    fixCalculator = tmp_path / "learning_calculator_fixed.py"
-    fixCalculator.write_text(
+    (tmp_path / "test_learning_calculator.py").write_text(
         "from learning_calculator import add\n\n"
         "def test_add():\n    assert add(2, 3) == 5\n",
         encoding="utf-8",
