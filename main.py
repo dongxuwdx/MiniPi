@@ -620,7 +620,13 @@ def dispatch_tool(name, arguments, authorized_roots, project_root, config):
 
 
 def run_agent(
-    model, messages, authorized_roots, max_turns, project_root=None, config=None
+    model,
+    messages,
+    authorized_roots,
+    max_turns,
+    project_root=None,
+    config=None,
+    session_path=None,
 ):
     """
     run_agent takes a model, a list of messages, a list of authorized roots, and a maximum number of turns.
@@ -631,6 +637,17 @@ def run_agent(
         result = parse_response(raw_response)
 
         if result["kind"] == "text":
+            messages.append({"role": "assistant", "content": result["content"]})
+            save_result = save_messages(session_path, messages)
+            if not save_result.get("ok"):
+                return {
+                    "kind": "error",
+                    "error": {
+                        "code": "save_error",
+                        "message": f"Failed to save messages: {save_result.get('error', {}).get('message', 'Unknown error')}",
+                    },
+                    "response": raw_response,
+                }
             return result
 
         elif result["kind"] == "tool_calls":
@@ -638,6 +655,16 @@ def run_agent(
 
             assistant_message = raw_response["choices"][0]["message"]
             messages.append(assistant_message)
+            save_result = save_messages(session_path, messages)
+            if not save_result.get("ok"):
+                return {
+                    "kind": "error",
+                    "error": {
+                        "code": "save_error",
+                        "message": f"Failed to save messages: {save_result.get('error', {}).get('message', 'Unknown error')}",
+                    },
+                    "response": raw_response,
+                }
 
             if project_root is None:
                 project_root = os.path.join(
@@ -684,6 +711,16 @@ def run_agent(
                         "tool_call_id": call.get("id"),
                     }
                 )
+                save_result = save_messages(session_path, messages)
+                if not save_result.get("ok"):
+                    return {
+                        "kind": "error",
+                        "error": {
+                            "code": "save_error",
+                            "message": f"Failed to save messages: {save_result.get('error', {}).get('message', 'Unknown error')}",
+                        },
+                        "response": raw_response,
+                    }
 
         elif result["kind"] == "error":
             return result
@@ -727,6 +764,9 @@ def run_configured_tests(project_root, config):
 
 def save_messages(path, messages):
     """Save messages to a JSON file."""
+
+    if path is None:
+        path = "messages.json"
 
     temp_path = None
 
@@ -795,4 +835,3 @@ def load_messages(path):
                 "message": f"An error occurred while loading messages: {str(e)}",
             },
         }
-

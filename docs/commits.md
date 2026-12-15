@@ -5,16 +5,15 @@ See [PROGRESS.md](../PROGRESS.md) for learning conclusions and next steps. This 
 
 ## This commit · M6 · Session recovery (current stage)
 
-2026-12-15T14:32:52-08:00 · previous handoff retained; review the changes
+2026-12-15T14:42:03-08:00 · previous handoff retained; review the changes
 
 A added · M modified · D deleted · this file excluded
 
-<pre>M	.vscode/settings.json
-M	main.py
-M	tests/test_session_recovery.py</pre>
+<pre>M	main.py</pre>
 
 ## Previous 10 commits
 
+- <code>7cc71a4 2026-12-15 Implement load_messages function and corresponding test for message retrieval</code>
 - <code>42ee307 2026-12-15 Add save_messages function and corresponding test for session history management</code>
 - <code>861e3d5 2026-12-15 Update documentation for M6 session recovery stage and adjust roadmap and architecture visuals</code>
 - <code>2c70241 2026-12-15 Enhance test for real test failure handling and add rejection check for unauthorized edits</code>
@@ -24,4 +23,3 @@ M	tests/test_session_recovery.py</pre>
 - <code>780d9a1 2026-12-14 Refactor test execution to use specific test files and improve error handling in run_agent and run_configured_tests functions</code>
 - <code>bd3807c 2026-12-14 Reorder test functions chronologically and restore test for failure handling in run_agent</code>
 - <code>e7fa7d6 2026-12-14 Enhance dispatch_tool and run_agent functions to support project root and configuration, and add tests for failure handling in run_configured_tests</code>
-- <code>215856e 2026-12-14 Refactor run_configured_tests function to simplify parameters and update test to reflect project root usage</code>
