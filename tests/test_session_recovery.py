@@ -1,6 +1,6 @@
 import json
 
-from main import load_messages, save_messages
+from main import load_messages, resume_session, save_messages
 
 
 def test_save_messages_replaces_previous_history(tmp_path):
@@ -26,3 +26,19 @@ def test_load_messages_reads_saved_history(tmp_path):
 
     assert result["ok"] is True
     assert result["messages"] == messages
+
+
+def test_resume_reports_pending_tool_call_without_running_model(tmp_path):
+    session_file = tmp_path / "session.json"
+    tool_call = {"id": "call-1", "function": {"name": "edit_file"}}
+    messages = [{"role": "assistant", "tool_calls": [tool_call]}]
+    session_file.write_text(json.dumps(messages), encoding="utf-8")
+
+    class ModelThatMustNotRun:
+        def complete(self, messages):
+            raise AssertionError("The model must not run before recovery")
+
+    result = resume_session(session_file, ModelThatMustNotRun(), [str(tmp_path)], 2)
+
+    assert result["kind"] == "needs_recovery"
+    assert result["pending_tool_calls"] == [tool_call]

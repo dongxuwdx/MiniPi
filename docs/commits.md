@@ -5,14 +5,16 @@ See [PROGRESS.md](../PROGRESS.md) for learning conclusions and next steps. This 
 
 ## This commit · M6 · Session recovery (current stage)
 
-2026-12-15T14:42:03-08:00 · previous handoff retained; review the changes
+2026-12-15T15:29:10-08:00 · previous handoff retained; review the changes
 
 A added · M modified · D deleted · this file excluded
 
-<pre>M	main.py</pre>
+<pre>M	main.py
+M	tests/test_session_recovery.py</pre>
 
 ## Previous 10 commits
 
+- <code>8f39065 2026-12-15 Add session path handling and message saving in run_agent function</code>
 - <code>7cc71a4 2026-12-15 Implement load_messages function and corresponding test for message retrieval</code>
 - <code>42ee307 2026-12-15 Add save_messages function and corresponding test for session history management</code>
 - <code>861e3d5 2026-12-15 Update documentation for M6 session recovery stage and adjust roadmap and architecture visuals</code>
@@ -22,4 +24,3 @@ A added · M modified · D deleted · this file excluded
 - <code>23e054d 2026-12-14 Add launch configuration for debugging tests and enhance run_agent and run_configured_tests functions to support project root and configuration</code>
 - <code>780d9a1 2026-12-14 Refactor test execution to use specific test files and improve error handling in run_agent and run_configured_tests functions</code>
 - <code>bd3807c 2026-12-14 Reorder test functions chronologically and restore test for failure handling in run_agent</code>
-- <code>e7fa7d6 2026-12-14 Enhance dispatch_tool and run_agent functions to support project root and configuration, and add tests for failure handling in run_configured_tests</code>
