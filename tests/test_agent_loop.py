@@ -282,3 +282,38 @@ def test_real_test_failure_is_returned_to_model(initial_messages, authorized_roo
     assert result["exit_code"] == 1
     assert "test_add_two_numbers" in result["stdout"]
     assert "AssertionError" in result["stdout"]
+
+
+def test_agent_repairs_code_after_test_failure(initial_messages, tmp_path):
+    calculator = tmp_path / "learning_calculator.py"
+    calculator.write_text("def add(a, b):\n    return a - b\n", encoding="utf-8")
+    (tmp_path / "test_learning_calculator.py").write_text(
+        "from learning_calculator import add\n\n"
+        "def test_add():\n    assert add(2, 3) == 5\n",
+        encoding="utf-8",
+    )
+
+    model = RecordingModel([
+        tool_response("first-test", [("test-before", "run_tests", {})]),
+        tool_response("repair", [("edit", "edit_file", {
+            "path": str(calculator),
+            "old_text": "return a - b",
+            "new_text": "return a + b",
+        })]),
+        tool_response("second-test", [("test-after", "run_tests", {})]),
+        text_response("done", "The repair is complete."),
+    ])
+
+    result = run_agent(
+        model, initial_messages, [str(tmp_path)], max_turns=4,
+        project_root=tmp_path, config={"test_file": "test_learning_calculator.py"},
+    )
+
+    tool_results = [
+        json.loads(message["content"])
+        for message in initial_messages if message["role"] == "tool"
+    ]
+    assert tool_results[0]["exit_code"] == 1
+    assert tool_results[1]["ok"]
+    assert tool_results[2]["exit_code"] == 0
+    assert result["kind"] == "text"
