@@ -1,6 +1,6 @@
 import json
 
-from main import load_messages, resume_session, save_messages
+from main import load_messages, recover_edit_file, resume_session, save_messages
 
 
 def test_save_messages_replaces_previous_history(tmp_path):
@@ -42,3 +42,24 @@ def test_resume_reports_pending_tool_call_without_running_model(tmp_path):
 
     assert result["kind"] == "needs_recovery"
     assert result["pending_tool_calls"] == [tool_call]
+
+
+def test_recover_edit_file_retries_unchanged_content(tmp_path):
+    target = tmp_path / "calculator.py"
+    target.write_text("return a - b\n", encoding="utf-8")
+    tool_call = {
+        "id": "call-1",
+        "function": {
+            "name": "edit_file",
+            "arguments": json.dumps({
+                "path": str(target),
+                "old_text": "return a - b",
+                "new_text": "return a + b",
+            }),
+        },
+    }
+
+    result = recover_edit_file(tool_call, [str(tmp_path)])
+
+    assert result["ok"] is True
+    assert target.read_text(encoding="utf-8") == "return a + b\n"

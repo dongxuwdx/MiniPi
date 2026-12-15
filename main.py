@@ -857,11 +857,35 @@ def resume_session(
     pending_tool_calls = find_pending_tool_calls(messages)
 
     if pending_tool_calls:
-        return {
-            "kind": "needs_recovery",
-            "messages": messages,
-            "pending_tool_calls": pending_tool_calls,
-        }
+        if len(pending_tool_calls) != 1 or (
+            pending_tool_calls[0].get("function", {}).get("name") != "edit_file"
+        ):
+            return {
+                "kind": "needs_recovery",
+                "messages": messages,
+                "pending_tool_calls": pending_tool_calls,
+            }
+
+        tool_call = pending_tool_calls[0]
+        recover_result = recover_edit_file(tool_call, authorized_roots)
+        if not recover_result["ok"]:
+            return {
+                "kind": "needs_recovery",
+                "messages": messages,
+                "pending_tool_calls": pending_tool_calls,
+                "error": recover_result.get("error"),
+            }
+
+        messages.append(
+            {
+                "role": "tool",
+                "tool_call_id": tool_call["id"],
+                "content": json.dumps(recover_result),
+            }
+        )
+        save_result = save_messages(session_path, messages)
+        if not save_result["ok"]:
+            return {"kind": "error", "error": save_result["error"]}
 
     return run_agent(
         model=model,
@@ -886,3 +910,35 @@ def find_pending_tool_calls(messages):
             completed_call_ids.add(message.get("tool_call_id"))
 
     return [call for call in tool_calls if call.get("id") not in completed_call_ids]
+
+
+def recover_edit_file(tool_call, authorized_roots):
+    try:
+        arguments_json = tool_call["function"]["arguments"]
+        arguments = json.loads(arguments_json)
+        path = arguments["path"]
+        old_text = arguments["old_text"]
+        new_text = arguments["new_text"]
+    except (KeyError, TypeError, json.JSONDecodeError):
+        return {
+            "ok": False,
+            "error": {"code": "invalid_arguments", "message": "Invalid edit arguments."},
+        }
+
+    read_result = read_file(path, authorized_roots)
+
+    if not read_result["ok"]:
+        return read_result
+
+    content = read_result["content"]
+
+    if content.count(old_text) == 1:
+        return edit_file(path, old_text, new_text, authorized_roots)
+    else:
+        return {
+            "ok": False,
+            "error": {
+                "code": "needs_review",
+                "message": "Cannot safely determine whether to retry the edit.",
+            },
+        }
