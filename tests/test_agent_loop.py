@@ -279,7 +279,19 @@ def test_test_failure_is_returned_to_model(
     )
 
 
-def test_real_test_failure_is_returned_to_model(initial_messages, authorized_roots):
+def test_real_test_failure_is_returned_to_model(
+    initial_messages, tmp_path, authorized_roots
+):
+
+    calculator = tmp_path / "learning_calculator.py"
+    calculator.write_text("def add(a, b):\n    return a - b\n", encoding="utf-8")
+
+    (tmp_path / "test_learning_calculator.py").write_text(
+        "from learning_calculator import add\n\n"
+        "def test_add():\n    assert add(2, 3) == 5\n",
+        encoding="utf-8",
+    )
+
     model = RecordingModel(
         [
             tool_response("tool-real", [("call-real-test", "run_tests", {})]),
@@ -287,13 +299,20 @@ def test_real_test_failure_is_returned_to_model(initial_messages, authorized_roo
         ]
     )
 
-    run_agent(model, initial_messages, authorized_roots, max_turns=2)
+    run_agent(
+        model,
+        initial_messages,
+        authorized_roots,
+        max_turns=2,
+        project_root=tmp_path,
+        config={"test_file": "test_learning_calculator.py"},
+    )
 
     tool_message = model.calls[1][2]
     result = json.loads(tool_message["content"])
     assert tool_message["tool_call_id"] == "call-real-test"
     assert result["exit_code"] == 1
-    assert "test_add_two_numbers" in result["stdout"]
+    assert "test_add" in result["stdout"]
     assert "AssertionError" in result["stdout"]
 
 
@@ -353,3 +372,42 @@ def test_agent_repairs_code_after_test_failure(initial_messages, tmp_path):
     assert tool_results[1]["ok"]
     assert tool_results[2]["exit_code"] == 0
     assert result["kind"] == "text"
+
+
+def test_agent_reports_rejected_edit_outside_authorized_root(
+    initial_messages, tmp_path
+):
+    # The agent may edit only the practice directory, not the file beside it.
+    practice = tmp_path / "practice"
+    practice.mkdir()
+    outside_file = tmp_path / "outside.txt"
+    outside_file.write_text("original", encoding="utf-8")
+
+    model = RecordingModel(
+        [
+            tool_response(
+                "unauthorized-edit",
+                [
+                    (
+                        "edit-outside",
+                        "edit_file",
+                        {
+                            "path": str(outside_file),
+                            "old_text": "original",
+                            "new_text": "changed",
+                        },
+                    )
+                ],
+            ),
+            text_response("done", "The edit was rejected."),
+        ]
+    )
+
+    run_agent(model, initial_messages, [str(practice)], max_turns=2)
+
+    # The next model call sees the rejection, and the file stays unchanged.
+    tool_message = model.calls[1][-1]
+    tool_result = json.loads(tool_message["content"])
+    assert tool_message["tool_call_id"] == "edit-outside"
+    assert tool_result["error"]["code"] == "unauthorized"
+    assert outside_file.read_text(encoding="utf-8") == "original"
