@@ -1,16 +1,16 @@
 # MiniPi Learning Handoff
 
-## M5 · Test feedback (current stage)
+## M6 · Session recovery (current stage)
 
-**Next** On `m4-agent-loop`, design a constrained test executor that can run offline project tests, return failures to the model, and demonstrate one isolated repair plus an independent rejection case.
+**Next** Design the smallest offline session record and recovery flow with Luke. Decide which events to keep, how to identify a safe stopping point, and what to do after an interrupted edit before implementing the stage.
 
-**Verified** M1 produced a constrained raw HTTP request and an SDK comparison. M2 preserves raw response dictionaries, parses text, tool calls, and malformed responses, and uses a scripted `FakeModel`. M3 file tools passed offline checks for authorized and unauthorized paths, missing files, directories, recursive matches, exact replacement, overwrite protection, unknown tools, and missing arguments. M4 connects `FakeModel.complete(messages)`, response parsing, ordered dispatch through `dispatch_tool`, assistant and tool history updates, tool error feedback, malformed JSON argument handling, immediate text completion, and bounded turns that preserve the last model response. Luke confirmed all M4 tests pass after the final changes. No network request was sent during M2–M4 verification. `.env` and local response output are ignored by Git.
+**Verified** M1 sent a constrained real request and compared HTTP with the SDK. M2–M4 added response parsing, a scripted model, file tools, and a bounded agent loop, verified offline. M5 runs configured pytest files in a fresh Python process and returns results to the model. Offline tests demonstrate a scripted failure, edit, and passing rerun, plus rejection of an edit outside the authorized directory. On 2026-12-15, 24 project tests passed. The repair was scripted; no real model independently chose the repair during M5 verification.
 
-**Open** M5 behavior and test-executor limits are not yet designed. The old raw HTTP and SDK examples remain comments for learning and are not executed.
+**Open** M6 event contents, persistence, safe recovery points, and interrupted-edit behavior have not been designed or verified. M4's roadmap still lists a bounded real trace as planned evidence; the offline tests do not establish that it happened. The old HTTP and SDK examples remain comments and are not executed.
 
 ## Decisions
 
-- Keep the original [roadmap](docs/roadmap.svg) and [architecture](docs/architecture.svg) layouts. Shorten English labels to fit the existing boxes. M4 is complete. M5 is the current exercise.
+- Keep the original [roadmap](docs/roadmap.svg) and [architecture](docs/architecture.svg) layouts. Shorten English labels to fit the existing boxes. M5 offline learning checks are complete. M6 is the current exercise.
 
 - 2026-12-12: Start MiniPi from one small request, then add the model interface and read-only tools only when the learning path reaches them.
 - 2026-12-12: Luke decides behavior, failure handling, stopping conditions, and evaluation expectations. The agent may prepare supporting infrastructure when requested.

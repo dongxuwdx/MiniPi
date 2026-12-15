@@ -12,9 +12,9 @@
 <rect x="358.0" y="175.0" width="244" height="82" rx="12" fill="#fff2d5" stroke="#d99124" stroke-width="1.6"/>
 <text x="480" y="211" font-size="19" fill="#854600" font-weight="700" text-anchor="middle">M3 · File tools</text>
 <text x="480" y="239" font-size="16" fill="#874b0b" font-weight="400" text-anchor="middle">Complete · Five file tools</text>
-<rect x="678.0" y="121.0" width="244" height="82" rx="12" fill="#104f5c" stroke="#104f5c" stroke-width="1.6"/>
-<text x="800" y="157" font-size="19" fill="#fff" font-weight="700" text-anchor="middle">M4 · Agent loop</text>
-<text x="800" y="185" font-size="16" fill="#d0f6ef" font-weight="400" text-anchor="middle">You are here · Connect tools</text>
+<rect x="678.0" y="121.0" width="244" height="82" rx="12" fill="#fff2d5" stroke="#d99124" stroke-width="1.6"/>
+<text x="800" y="157" font-size="19" fill="#854600" font-weight="700" text-anchor="middle">M4 · Agent loop</text>
+<text x="800" y="185" font-size="16" fill="#874b0b" font-weight="400" text-anchor="middle">Complete · Offline loop</text>
 <path d="M283 108H356" fill="none" stroke="#547489" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
 <path d="M603 108H640V142H676" fill="none" stroke="#547489" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
 <path d="M603 216H640V182H676" fill="none" stroke="#547489" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
@@ -22,10 +22,10 @@
 <path d="M800 204V274H16V379H36" fill="none" stroke="#547489" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
 <rect x="38.0" y="338.0" width="244" height="82" rx="12" fill="#fff" stroke="#bccfdb" stroke-width="1.6"/>
 <text x="160" y="374" font-size="19" fill="#18364a" font-weight="700" text-anchor="middle">M5 · Test feedback</text>
-<text x="160" y="402" font-size="16" fill="#466278" font-weight="400" text-anchor="middle">Retry after failed tests</text>
-<rect x="358.0" y="338.0" width="244" height="82" rx="12" fill="#fff" stroke="#bccfdb" stroke-width="1.6"/>
-<text x="480" y="374" font-size="19" fill="#18364a" font-weight="700" text-anchor="middle">M6 · Session recovery</text>
-<text x="480" y="402" font-size="16" fill="#466278" font-weight="400" text-anchor="middle">Resume after interruption</text>
+<text x="160" y="402" font-size="16" fill="#466278" font-weight="400" text-anchor="middle">Complete · Offline checks</text>
+<rect x="358.0" y="338.0" width="244" height="82" rx="12" fill="#104f5c" stroke="#104f5c" stroke-width="1.6"/>
+<text x="480" y="374" font-size="19" fill="#fff" font-weight="700" text-anchor="middle">M6 · Session recovery</text>
+<text x="480" y="402" font-size="16" fill="#d0f6ef" font-weight="400" text-anchor="middle">Current · Plan recovery</text>
 <rect x="678.0" y="338.0" width="244" height="82" rx="12" fill="#fff" stroke="#bccfdb" stroke-width="1.6"/>
 <text x="800" y="374" font-size="19" fill="#18364a" font-weight="700" text-anchor="middle">M7 · Context budget</text>
 <text x="800" y="402" font-size="16" fill="#466278" font-weight="400" text-anchor="middle">Select what to keep</text>

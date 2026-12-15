@@ -2,13 +2,13 @@
 
 MiniPi is a from-scratch learning project for building a coding agent. The goal is to rebuild its core loop from an empty directory, explain every decision, and use experiments to test whether changes help.
 
-## Current stage: M4 · Agent loop (M3 complete)
+## Current stage: M6 · Session recovery
 
 M1 sent one constrained chat request to DeepSeek, inspected the raw response, extracted the assistant message, and compared a hand-written HTTP request with the OpenAI-compatible SDK. M2 added a response parser and scripted fake model. M3 added safe file tools and a fixed dispatcher, all verified offline.
 
 The raw response contains the model text at `choices[0].message.content`, a chat completion identifier at the top-level `id`, usage data in `usage`, and backend metadata such as `system_fingerprint`.
 
-The old HTTP and SDK examples remain as comments for learning. The active M3 code is offline. In M4, we will connect the model interface, tool dispatcher, history, stopping conditions, and error recovery into a bounded Agent loop.
+The old HTTP and SDK examples remain as comments for learning. M4 connected the offline model, tools, history, and bounded agent loop. M5 added test feedback: offline checks cover a scripted failure and repair, followed by a passing test, and an unauthorized edit rejection. A real model has not independently performed that repair. M6 will explore what to record and how to resume after an interruption.
 
 ## Offline tests
 
@@ -23,13 +23,13 @@ Each test gets a fresh message history and a temporary directory. The scripted m
 
 ## Architecture
 
-[![MiniPi target architecture at the start of M4. The planned M4 loop connects the offline model interface to five file tools.](docs/architecture.svg)](docs/architecture.svg)
+[![MiniPi target architecture. M6 session recovery is the current exercise.](docs/architecture.svg)](docs/architecture.svg)
 
-The arrows show the target flow. M3 file tools are complete. Connecting them to the model is the current M4 exercise. The model requests a file, the loop calls the dispatcher, and the result becomes part of the next model input.
+The arrows show the target flow. The offline loop can dispatch file tools and run tests. M6 session recording and recovery are not yet implemented.
 
 ## Learning roadmap
 
-[![MiniPi learning roadmap. M3 is complete and M4 is the current stage.](docs/roadmap.svg)](docs/roadmap.svg)
+[![MiniPi learning roadmap. M5 offline checks are complete and M6 is the current stage.](docs/roadmap.svg)](docs/roadmap.svg)
 
 | Stage | Main decision | Evidence |
 | --- | --- | --- |
