@@ -84,27 +84,6 @@ def test_text_response_stops_immediately(initial_messages, authorized_roots):
     assert len(model.calls) == 1
 
 
-def test_test_failure_is_returned_to_model(initial_messages, authorized_roots, monkeypatch):
-    import main
-
-    def fake_test_runner(project_root, config):
-        assert project_root.endswith("practice")
-        assert config["command"][-2:] == ["-m", "pytest"]
-        return {"exit_code": 1, "stdout": "AssertionError: expected 4, got 5", "stderr": ""}
-
-    monkeypatch.setattr(main, "run_configured_tests", fake_test_runner)
-    model = RecordingModel([
-        tool_response("tool-1", [("call-test-1", "run_tests", {})]),
-        text_response("text-2", "The test failed."),
-    ])
-
-    run_agent(model, initial_messages, authorized_roots, max_turns=2)
-
-    tool_message = model.calls[1][2]
-    assert tool_message["tool_call_id"] == "call-test-1"
-    assert json.loads(tool_message["content"])["stdout"] == "AssertionError: expected 4, got 5"
-
-
 def test_tool_result_history_contains_assistant_call_then_tool_result(
     initial_messages, authorized_roots, tmp_path
 ):
@@ -266,3 +245,24 @@ def test_invalid_tool_arguments_are_not_silently_accepted(
     error_result = json.loads(model.calls[1][-1]["content"])
     assert not error_result["ok"]
     assert error_result["error"]["code"] == "invalid_arguments"
+
+
+def test_test_failure_is_returned_to_model(initial_messages, authorized_roots, monkeypatch):
+    import main
+
+    def fake_test_runner(project_root, config):
+        assert project_root.endswith("practice")
+        assert config["command"][-2:] == ["-m", "pytest"]
+        return {"exit_code": 1, "stdout": "AssertionError: expected 4, got 5", "stderr": ""}
+
+    monkeypatch.setattr(main, "run_configured_tests", fake_test_runner)
+    model = RecordingModel([
+        tool_response("tool-1", [("call-test-1", "run_tests", {})]),
+        text_response("text-2", "The test failed."),
+    ])
+
+    run_agent(model, initial_messages, authorized_roots, max_turns=2)
+
+    tool_message = model.calls[1][2]
+    assert tool_message["tool_call_id"] == "call-test-1"
+    assert json.loads(tool_message["content"])["stdout"] == "AssertionError: expected 4, got 5"
