@@ -66,6 +66,7 @@
 
 import json
 import os
+import tempfile
 
 
 def parse_response(response):
@@ -722,3 +723,40 @@ def run_configured_tests(project_root, config):
                 "message": f"An error occurred while running tests: {str(e)}",
             },
         }
+
+
+def save_messages(path, messages):
+    """Save messages to a JSON file."""
+
+    temp_path = None
+
+    try:
+        directory = os.path.dirname(os.path.abspath(path))
+
+        with tempfile.NamedTemporaryFile(
+            mode="w", encoding="utf-8", dir=directory, delete=False
+        ) as temp_file:
+            temp_path = temp_file.name
+            json.dump(messages, temp_file, indent=4)
+
+        os.replace(temp_path, path)
+
+        return {"ok": True, "path": path}
+
+    except Exception as e:
+        return {
+            "ok": False,
+            "path": path,
+            "error": {
+                "code": "write_error",
+                "message": f"An error occurred while saving messages: {str(e)}",
+            },
+        }
+
+    finally:
+        # Remove the temporary file if it still exists after a failure.
+        if temp_path is not None and os.path.exists(temp_path):
+            try:
+                os.remove(temp_path)
+            except OSError:
+                pass

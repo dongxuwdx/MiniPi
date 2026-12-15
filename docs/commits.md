@@ -5,17 +5,16 @@ See [PROGRESS.md](../PROGRESS.md) for learning conclusions and next steps. This 
 
 ## This commit · M6 · Session recovery (current stage)
 
-2026-12-15T07:23:35-08:00 · handoff included
+2026-12-15T14:29:48-08:00 · previous handoff retained; review the changes
 
 A added · M modified · D deleted · this file excluded
 
-<pre>M	PROGRESS.md
-M	README.md
-M	docs/architecture.svg
-M	docs/roadmap.svg</pre>
+<pre>M	main.py
+A	tests/test_session_recovery.py</pre>
 
 ## Previous 10 commits
 
+- <code>861e3d5 2026-12-15 Update documentation for M6 session recovery stage and adjust roadmap and architecture visuals</code>
 - <code>2c70241 2026-12-15 Enhance test for real test failure handling and add rejection check for unauthorized edits</code>
 - <code>ca81dc4 2026-12-15 Remove calculator and its test files; update test_agent_loop to create a test file for the learning calculator</code>
 - <code>a04fe23 2026-12-15 Refactor test_test_failure_is_returned_to_model and test_agent_repairs_code_after_test_failure for improved readability and structure</code>
@@ -25,4 +24,3 @@ M	docs/roadmap.svg</pre>
 - <code>e7fa7d6 2026-12-14 Enhance dispatch_tool and run_agent functions to support project root and configuration, and add tests for failure handling in run_configured_tests</code>
 - <code>215856e 2026-12-14 Refactor run_configured_tests function to simplify parameters and update test to reflect project root usage</code>
 - <code>e1829d0 2026-12-14 Add incremental testing guidelines and implement run_configured_tests function with associated test</code>
-- <code>67d02a0 2026-12-13 Update progress documentation for M5 and add unit tests for file tools and response parsing</code>
