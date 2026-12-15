@@ -835,3 +835,54 @@ def load_messages(path):
                 "message": f"An error occurred while loading messages: {str(e)}",
             },
         }
+
+
+def resume_session(
+    session_path,
+    model,
+    authorized_roots,
+    max_turns,
+    project_root=None,
+    config=None,
+):
+    load_result = load_messages(session_path)
+    if not load_result["ok"]:
+        return {
+            "kind": "error",
+            "error": load_result["error"],
+        }
+
+    messages = load_result["messages"]
+
+    pending_tool_calls = find_pending_tool_calls(messages)
+
+    if pending_tool_calls:
+        return {
+            "kind": "needs_recovery",
+            "messages": messages,
+            "pending_tool_calls": pending_tool_calls,
+        }
+
+    return run_agent(
+        model=model,
+        messages=messages,
+        authorized_roots=authorized_roots,
+        max_turns=max_turns,
+        project_root=project_root,
+        config=config,
+        session_path=session_path,
+    )
+
+
+def find_pending_tool_calls(messages):
+
+    tool_calls = []
+    completed_call_ids = set()
+
+    for message in messages:
+        if message.get("role") == "assistant":
+            tool_calls.extend(message.get("tool_calls") or [])
+        elif message.get("role") == "tool":
+            completed_call_ids.add(message.get("tool_call_id"))
+
+    return [call for call in tool_calls if call.get("id") not in completed_call_ids]
