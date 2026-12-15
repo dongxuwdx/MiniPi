@@ -682,37 +682,12 @@ def run_agent(model, messages, authorized_roots, max_turns):
     }
 
 
-def run_configured_tests(copy, config):
-    """
-    run_configured_tests takes a project copy and a configuration dictionary.
-    It runs the configured command in the specified working directory and returns the result.
-    """
+def run_configured_tests(project_root, config):
+    """Run the configured test command in the project directory."""
     import subprocess
 
-    copy_path = os.path.realpath(os.path.abspath(copy))
-    configured_working_directory = config.get("working_directory", ".")
     command = config.get("command", [])
-
-    if os.path.isabs(configured_working_directory):
-        working_directory = os.path.realpath(configured_working_directory)
-    else:
-        working_directory = os.path.realpath(
-            os.path.join(copy_path, configured_working_directory)
-        )
-
-    try:
-        is_inside_copy = os.path.commonpath([working_directory, copy_path]) == copy_path
-    except ValueError:
-        is_inside_copy = False
-
-    if not is_inside_copy:
-        return {
-            "exit_code": 1,
-            "error": {
-                "code": "invalid_working_directory",
-                "message": "The working directory is outside the project copy.",
-            },
-        }
+    working_directory = os.path.realpath(os.path.abspath(project_root))
 
     try:
         result = subprocess.run(

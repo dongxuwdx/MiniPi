@@ -3,6 +3,7 @@
 Use clear, natural English for teaching and project documentation. Keep code identifiers, runtime messages, and commit messages in English.
 
 - This is a standalone learning project started from empty files. Preserve the learner's implementation and do not copy answers or prebuild later stages.
+- Keep the learner focused on completing the main learning path: build and understand a minimal coding agent one stage at a time. When a design or investigation becomes disproportionately complex or drifts away from the current stage's learning goal, point it out promptly, explain the tradeoff, and suggest a simpler way back to the main path. Defer nonessential features and edge cases until they are needed.
 - The learner writes behavior that determines the system. First ask for their reasoning, then give hints, evidence, or small examples. Do not reveal a line-by-line algorithm unless explicitly requested.
 - Before the learner implements a stage, provide only the proposed public interface, behavior breakdown, design questions, and small examples. Do not write or edit the implementation for that stage. After the learner implements it, review the learner's code and help verify it with evidence.
 - Prepare types, configuration, fixtures, and other support only when needed. Discuss behavior design before implementing it. Review each stage by separating learning goals, runtime evidence, and engineering acceptance.
