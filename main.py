@@ -760,3 +760,39 @@ def save_messages(path, messages):
                 os.remove(temp_path)
             except OSError:
                 pass
+
+
+def load_messages(path):
+    """Load messages from a JSON file."""
+    try:
+        with open(path, "r", encoding="utf-8") as file:
+            messages = json.load(file)
+            return {"ok": True, "path": path, "messages": messages}
+    except FileNotFoundError:
+        return {
+            "ok": False,
+            "path": path,
+            "error": {
+                "code": "not_found",
+                "message": "The requested file was not found.",
+            },
+        }
+    except json.JSONDecodeError:
+        return {
+            "ok": False,
+            "path": path,
+            "error": {
+                "code": "invalid_json",
+                "message": "The file contains invalid JSON.",
+            },
+        }
+    except Exception as e:
+        return {
+            "ok": False,
+            "path": path,
+            "error": {
+                "code": "read_error",
+                "message": f"An error occurred while loading messages: {str(e)}",
+            },
+        }
+
