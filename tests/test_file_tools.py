@@ -91,14 +91,14 @@ def test_write_file_protects_existing_file_until_overwrite_requested(tmp_path):
 
 
 def test_dispatch_tool_reports_unknown_and_missing_arguments(tmp_path):
-    unknown = dispatch_tool("unknown_tool", {}, [str(tmp_path)])
-    missing = dispatch_tool("read_file", {}, [str(tmp_path)])
+    unknown = dispatch_tool("unknown_tool", {}, [str(tmp_path)], tmp_path, {})
+    missing = dispatch_tool("read_file", {}, [str(tmp_path)], tmp_path, {})
 
     assert unknown["error"]["code"] == "unknown_tool"
     assert missing["error"]["code"] == "missing_arguments"
 
 
 def test_dispatch_tool_rejects_non_object_arguments(tmp_path):
-    result = dispatch_tool("read_file", None, [str(tmp_path)])
+    result = dispatch_tool("read_file", None, [str(tmp_path)], tmp_path, {})
 
     assert result["error"]["code"] == "invalid_arguments"

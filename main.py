@@ -66,6 +66,7 @@
 
 import json
 import os
+import sys
 
 
 def parse_response(response):
@@ -526,7 +527,7 @@ def write_file(path, content, authorized_roots, overwrite=False):
     }
 
 
-def dispatch_tool(name, arguments, authorized_roots):
+def dispatch_tool(name, arguments, authorized_roots, project_root, config):
     if not isinstance(arguments, dict):
         return {
             "ok": False,
@@ -606,6 +607,8 @@ def dispatch_tool(name, arguments, authorized_roots):
             authorized_roots,
             overwrite=arguments.get("overwrite", False),
         )
+    elif name == "run_tests":
+        return run_configured_tests(project_root, config)
     else:
         return {
             "ok": False,
@@ -634,6 +637,11 @@ def run_agent(model, messages, authorized_roots, max_turns):
             assistant_message = raw_response["choices"][0]["message"]
             messages.append(assistant_message)
 
+            project_root = os.path.join(
+                os.path.dirname(os.path.abspath(__file__)), "practice"
+            )
+            config = {"command": [sys.executable, "-m", "pytest"]}
+
             for call in tool_calls:
                 try:
                     tool_name = call.get("function", {}).get("name")
@@ -641,7 +649,11 @@ def run_agent(model, messages, authorized_roots, max_turns):
                         call.get("function", {}).get("arguments", "{}")
                     )
                     tool_result = dispatch_tool(
-                        tool_name, tool_arguments, authorized_roots
+                        tool_name,
+                        tool_arguments,
+                        authorized_roots,
+                        project_root,
+                        config,
                     )
                 except json.JSONDecodeError as e:
                     tool_result = {
