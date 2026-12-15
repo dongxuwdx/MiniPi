@@ -66,7 +66,6 @@
 
 import json
 import os
-import sys
 
 
 def parse_response(response):
@@ -640,7 +639,7 @@ def run_agent(model, messages, authorized_roots, max_turns):
             project_root = os.path.join(
                 os.path.dirname(os.path.abspath(__file__)), "practice"
             )
-            config = {"command": [sys.executable, "-m", "pytest"]}
+            config = {"test_file": "test_calculator.py"}
 
             for call in tool_calls:
                 try:
@@ -695,30 +694,29 @@ def run_agent(model, messages, authorized_roots, max_turns):
 
 
 def run_configured_tests(project_root, config):
-    """Run the configured test command in the project directory."""
-    import subprocess
+    """Run a configured pytest file and capture its result."""
+    import io
+    from contextlib import redirect_stderr, redirect_stdout
 
-    command = config.get("command", [])
-    working_directory = os.path.realpath(os.path.abspath(project_root))
+    import pytest
+
+    test_path = os.path.join(os.path.abspath(project_root), config["test_file"])
+    stdout = io.StringIO()
+    stderr = io.StringIO()
 
     try:
-        result = subprocess.run(
-            command,
-            cwd=working_directory,
-            capture_output=True,
-            text=True,
-        )
+        with redirect_stdout(stdout), redirect_stderr(stderr):
+            exit_code = pytest.main([test_path])
         return {
-            "exit_code": result.returncode,
-            "stdout": result.stdout,
-            "stderr": result.stderr,
-            "working_directory": working_directory,
+            "exit_code": int(exit_code),
+            "stdout": stdout.getvalue(),
+            "stderr": stderr.getvalue(),
         }
     except Exception as e:
         return {
             "exit_code": 1,
             "error": {
-                "code": "command_execution_error",
-                "message": f"An error occurred while executing the command: {str(e)}",
+                "code": "test_execution_error",
+                "message": f"An error occurred while running tests: {str(e)}",
             },
         }

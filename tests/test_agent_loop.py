@@ -252,7 +252,7 @@ def test_test_failure_is_returned_to_model(initial_messages, authorized_roots, m
 
     def fake_test_runner(project_root, config):
         assert project_root.endswith("practice")
-        assert config["command"][-2:] == ["-m", "pytest"]
+        assert config["test_file"] == "test_calculator.py"
         return {"exit_code": 1, "stdout": "AssertionError: expected 4, got 5", "stderr": ""}
 
     monkeypatch.setattr(main, "run_configured_tests", fake_test_runner)
@@ -266,3 +266,19 @@ def test_test_failure_is_returned_to_model(initial_messages, authorized_roots, m
     tool_message = model.calls[1][2]
     assert tool_message["tool_call_id"] == "call-test-1"
     assert json.loads(tool_message["content"])["stdout"] == "AssertionError: expected 4, got 5"
+
+
+def test_real_test_failure_is_returned_to_model(initial_messages, authorized_roots):
+    model = RecordingModel([
+        tool_response("tool-real", [("call-real-test", "run_tests", {})]),
+        text_response("text-real", "The test failed."),
+    ])
+
+    run_agent(model, initial_messages, authorized_roots, max_turns=2)
+
+    tool_message = model.calls[1][2]
+    result = json.loads(tool_message["content"])
+    assert tool_message["tool_call_id"] == "call-real-test"
+    assert result["exit_code"] == 1
+    assert "test_add_two_numbers" in result["stdout"]
+    assert "AssertionError" in result["stdout"]
