@@ -618,7 +618,9 @@ def dispatch_tool(name, arguments, authorized_roots, project_root, config):
         }
 
 
-def run_agent(model, messages, authorized_roots, max_turns):
+def run_agent(
+    model, messages, authorized_roots, max_turns, project_root=None, config=None
+):
     """
     run_agent takes a model, a list of messages, a list of authorized roots, and a maximum number of turns.
     It returns the final response from the model after executing any tool calls.
@@ -636,10 +638,12 @@ def run_agent(model, messages, authorized_roots, max_turns):
             assistant_message = raw_response["choices"][0]["message"]
             messages.append(assistant_message)
 
-            project_root = os.path.join(
-                os.path.dirname(os.path.abspath(__file__)), "practice"
-            )
-            config = {"test_file": "test_calculator.py"}
+            if project_root is None:
+                project_root = os.path.join(
+                    os.path.dirname(os.path.abspath(__file__)), "practice"
+                )
+            if config is None:
+                config = {"test_file": "test_calculator.py"}
 
             for call in tool_calls:
                 try:
@@ -694,23 +698,21 @@ def run_agent(model, messages, authorized_roots, max_turns):
 
 
 def run_configured_tests(project_root, config):
-    """Run a configured pytest file and capture its result."""
-    import io
-    from contextlib import redirect_stderr, redirect_stdout
-
-    import pytest
-
-    test_path = os.path.join(os.path.abspath(project_root), config["test_file"])
-    stdout = io.StringIO()
-    stderr = io.StringIO()
+    """Run a configured pytest file in a fresh Python process."""
+    import subprocess
+    import sys
 
     try:
-        with redirect_stdout(stdout), redirect_stderr(stderr):
-            exit_code = pytest.main([test_path])
+        result = subprocess.run(
+            [sys.executable, "-B", "-m", "pytest", config["test_file"]],
+            cwd=project_root,
+            capture_output=True,
+            text=True,
+        )
         return {
-            "exit_code": int(exit_code),
-            "stdout": stdout.getvalue(),
-            "stderr": stderr.getvalue(),
+            "exit_code": result.returncode,
+            "stdout": result.stdout,
+            "stderr": result.stderr,
         }
     except Exception as e:
         return {

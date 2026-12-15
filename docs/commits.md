@@ -5,18 +5,17 @@ See [PROGRESS.md](../PROGRESS.md) for learning conclusions and next steps. This 
 
 ## This commit · M5 · Test feedback (current stage)
 
-2026-12-14T16:31:18-08:00 · previous handoff retained; review the changes
+2026-12-14T17:40:30-08:00 · previous handoff retained; review the changes
 
 A added · M modified · D deleted · this file excluded
 
-<pre>M	main.py
-A	practice/calculator.py
-A	practice/test_calculator.py
-M	tests/test_agent_loop.py
-M	tests/test_test_feedback.py</pre>
+<pre>A	.vscode/launch.json
+M	main.py
+M	tests/test_agent_loop.py</pre>
 
 ## Previous 10 commits
 
+- <code>780d9a1 2026-12-14 Refactor test execution to use specific test files and improve error handling in run_agent and run_configured_tests functions</code>
 - <code>bd3807c 2026-12-14 Reorder test functions chronologically and restore test for failure handling in run_agent</code>
 - <code>e7fa7d6 2026-12-14 Enhance dispatch_tool and run_agent functions to support project root and configuration, and add tests for failure handling in run_configured_tests</code>
 - <code>215856e 2026-12-14 Refactor run_configured_tests function to simplify parameters and update test to reflect project root usage</code>
@@ -26,4 +25,3 @@ M	tests/test_test_feedback.py</pre>
 - <code>4d594e1 2026-12-13 Refactor tests to use pytest, update .gitignore, and enhance agent loop error handling</code>
 - <code>d3a62a7 2026-12-13 Add testing configuration and initialize tests package</code>
 - <code>93f9d5a 2026-12-13 Add Python testing configuration to VSCode settings</code>
-- <code>f6b2862 2026-12-13 Implement run_agent function and add unit tests for agent loop functionality</code>
