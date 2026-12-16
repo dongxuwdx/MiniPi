@@ -970,7 +970,7 @@ def recover_edit_file(tool_call, authorized_roots):
 
     content = read_result["content"]
 
-    if content.count(old_text) == 1:
+    if content.count(old_text) == 1 and new_text not in content:
         return edit_file(path, old_text, new_text, authorized_roots)
     else:
         return {
