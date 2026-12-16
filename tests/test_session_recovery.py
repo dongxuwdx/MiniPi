@@ -63,3 +63,44 @@ def test_recover_edit_file_retries_unchanged_content(tmp_path):
 
     assert result["ok"] is True
     assert target.read_text(encoding="utf-8") == "return a + b\n"
+
+
+def test_resume_recovers_interrupted_edit_and_continues(tmp_path):
+    target = tmp_path / "calculator.py"
+    target.write_text("return a - b\n", encoding="utf-8")
+    session_file = tmp_path / "session.json"
+    tool_call = {
+        "id": "edit-1",
+        "type": "function",
+        "function": {
+            "name": "edit_file",
+            "arguments": json.dumps({
+                "path": str(target),
+                "old_text": "return a - b",
+                "new_text": "return a + b",
+            }),
+        },
+    }
+    messages = [{"role": "assistant", "content": None, "tool_calls": [tool_call]}]
+    session_file.write_text(json.dumps(messages), encoding="utf-8")
+
+    class RecordingModel:
+        def complete(self, messages):
+            # The recovered tool result must be saved before the model continues.
+            saved_messages = json.loads(session_file.read_text(encoding="utf-8"))
+            assert saved_messages == messages
+            assert saved_messages[-1]["tool_call_id"] == "edit-1"
+            assert json.loads(saved_messages[-1]["content"])["ok"] is True
+            return {
+                "choices": [{
+                    "message": {"role": "assistant", "content": "Edit completed."},
+                    "finish_reason": "stop",
+                }]
+            }
+
+    result = resume_session(session_file, RecordingModel(), [str(tmp_path)], 1)
+
+    assert result["kind"] == "text"
+    assert target.read_text(encoding="utf-8") == "return a + b\n"
+    saved_messages = json.loads(session_file.read_text(encoding="utf-8"))
+    assert saved_messages[-1]["content"] == "Edit completed."
