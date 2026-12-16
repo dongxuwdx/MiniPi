@@ -856,36 +856,71 @@ def resume_session(
 
     pending_tool_calls = find_pending_tool_calls(messages)
 
-    if pending_tool_calls:
-        if len(pending_tool_calls) != 1 or (
-            pending_tool_calls[0].get("function", {}).get("name") != "edit_file"
-        ):
+    for pending_tool_call in pending_tool_calls:
+        tool_call_name = pending_tool_call.get("function", {}).get("name")
+        tool_call = pending_tool_call
+
+        if tool_call_name == "read_file":
+            try:
+                arguments = json.loads(tool_call["function"]["arguments"])
+            except json.JSONDecodeError:
+                return {
+                    "kind": "needs_recovery",
+                    "messages": messages,
+                    "pending_tool_calls": find_pending_tool_calls(messages),
+                    "error": {
+                        "code": "invalid_arguments",
+                        "message": "Invalid JSON arguments.",
+                    },
+                }
+            tool_result = dispatch_tool(
+                tool_call_name,
+                arguments,
+                authorized_roots,
+                project_root,
+                config,
+            )
+            messages.append(
+                {
+                    "role": "tool",
+                    "tool_call_id": tool_call["id"],
+                    "content": json.dumps(tool_result),
+                }
+            )
+
+            save_result = save_messages(session_path, messages)
+
+            if not save_result["ok"]:
+                return {
+                    "kind": "error",
+                    "error": save_result["error"],
+                }
+        elif tool_call_name == "edit_file":
+            recover_result = recover_edit_file(tool_call, authorized_roots)
+            if not recover_result["ok"]:
+                return {
+                    "kind": "needs_recovery",
+                    "messages": messages,
+                    "pending_tool_calls": find_pending_tool_calls(messages),
+                    "error": recover_result.get("error"),
+                }
+
+            messages.append(
+                {
+                    "role": "tool",
+                    "tool_call_id": tool_call["id"],
+                    "content": json.dumps(recover_result),
+                }
+            )
+            save_result = save_messages(session_path, messages)
+            if not save_result["ok"]:
+                return {"kind": "error", "error": save_result["error"]}
+        else:
             return {
                 "kind": "needs_recovery",
                 "messages": messages,
-                "pending_tool_calls": pending_tool_calls,
+                "pending_tool_calls": find_pending_tool_calls(messages),
             }
-
-        tool_call = pending_tool_calls[0]
-        recover_result = recover_edit_file(tool_call, authorized_roots)
-        if not recover_result["ok"]:
-            return {
-                "kind": "needs_recovery",
-                "messages": messages,
-                "pending_tool_calls": pending_tool_calls,
-                "error": recover_result.get("error"),
-            }
-
-        messages.append(
-            {
-                "role": "tool",
-                "tool_call_id": tool_call["id"],
-                "content": json.dumps(recover_result),
-            }
-        )
-        save_result = save_messages(session_path, messages)
-        if not save_result["ok"]:
-            return {"kind": "error", "error": save_result["error"]}
 
     return run_agent(
         model=model,
@@ -922,7 +957,10 @@ def recover_edit_file(tool_call, authorized_roots):
     except (KeyError, TypeError, json.JSONDecodeError):
         return {
             "ok": False,
-            "error": {"code": "invalid_arguments", "message": "Invalid edit arguments."},
+            "error": {
+                "code": "invalid_arguments",
+                "message": "Invalid edit arguments.",
+            },
         }
 
     read_result = read_file(path, authorized_roots)
