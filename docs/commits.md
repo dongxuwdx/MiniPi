@@ -5,15 +5,15 @@ See [PROGRESS.md](../PROGRESS.md) for learning conclusions and next steps. This 
 
 ## This commit · M6 · Session recovery (current stage)
 
-2026-12-15T15:49:00-08:00 · previous handoff retained; review the changes
+2026-12-15T16:01:11-08:00 · previous handoff retained; review the changes
 
 A added · M modified · D deleted · this file excluded
 
-<pre>M	main.py
-M	tests/test_session_recovery.py</pre>
+<pre>M	main.py</pre>
 
 ## Previous 10 commits
 
+- <code>4344f2f 2026-12-15 Implement recovery for edit_file tool calls and add corresponding tests</code>
 - <code>3f5904d 2026-12-15 Add session recovery functionality and corresponding tests</code>
 - <code>8f39065 2026-12-15 Add session path handling and message saving in run_agent function</code>
 - <code>7cc71a4 2026-12-15 Implement load_messages function and corresponding test for message retrieval</code>
@@ -23,4 +23,3 @@ M	tests/test_session_recovery.py</pre>
 - <code>ca81dc4 2026-12-15 Remove calculator and its test files; update test_agent_loop to create a test file for the learning calculator</code>
 - <code>a04fe23 2026-12-15 Refactor test_test_failure_is_returned_to_model and test_agent_repairs_code_after_test_failure for improved readability and structure</code>
 - <code>23e054d 2026-12-14 Add launch configuration for debugging tests and enhance run_agent and run_configured_tests functions to support project root and configuration</code>
-- <code>780d9a1 2026-12-14 Refactor test execution to use specific test files and improve error handling in run_agent and run_configured_tests functions</code>
