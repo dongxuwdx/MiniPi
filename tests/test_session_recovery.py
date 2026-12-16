@@ -104,3 +104,34 @@ def test_resume_recovers_interrupted_edit_and_continues(tmp_path):
     assert target.read_text(encoding="utf-8") == "return a + b\n"
     saved_messages = json.loads(session_file.read_text(encoding="utf-8"))
     assert saved_messages[-1]["content"] == "Edit completed."
+
+
+def test_resume_does_not_repeat_an_already_applied_edit(tmp_path):
+    target = tmp_path / "greeting.txt"
+    target.write_text("hello!", encoding="utf-8")
+    session_file = tmp_path / "session.json"
+    tool_call = {
+        "id": "edit-1",
+        "type": "function",
+        "function": {
+            "name": "edit_file",
+            "arguments": json.dumps({
+                "path": str(target),
+                "old_text": "hello",
+                "new_text": "hello!",
+            }),
+        },
+    }
+    messages = [{"role": "assistant", "content": None, "tool_calls": [tool_call]}]
+    session_file.write_text(json.dumps(messages), encoding="utf-8")
+
+    class ModelThatMustNotRun:
+        def complete(self, messages):
+            raise AssertionError("The model must wait for the edit to be reviewed")
+
+    result = resume_session(session_file, ModelThatMustNotRun(), [str(tmp_path)], 1)
+
+    assert result["kind"] == "needs_recovery"
+    assert result["error"]["code"] == "needs_review"
+    assert target.read_text(encoding="utf-8") == "hello!"
+    assert json.loads(session_file.read_text(encoding="utf-8")) == messages
