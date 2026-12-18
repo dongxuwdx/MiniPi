@@ -5,15 +5,15 @@ See [PROGRESS.md](../PROGRESS.md) for learning conclusions and next steps. This 
 
 ## This commit · M6 · Session recovery (current stage)
 
-2026-12-17T16:10:57-08:00 · previous handoff retained; review the changes
+2026-12-17T16:11:56-08:00 · previous handoff retained; review the changes
 
 A added · M modified · D deleted · this file excluded
 
-<pre>M	main.py
-M	tests/test_session_recovery.py</pre>
+<pre>M	tests/test_session_recovery.py</pre>
 
 ## Previous 10 commits
 
+- <code>698ddf3 2026-12-17 Add logic to resume_session for completed sessions and corresponding test</code>
 - <code>8f9efaf 2026-12-15 Add test to ensure resumed session does not repeat already applied edits</code>
 - <code>440cf75 2026-12-15 Enhance recover_edit_file logic to prevent editing with unchanged content and add test for resuming interrupted edits</code>
 - <code>767103e 2026-12-15 Refactor session recovery to handle multiple tool calls and improve error handling for read_file and edit_file operations</code>
@@ -23,4 +23,3 @@ M	tests/test_session_recovery.py</pre>
 - <code>7cc71a4 2026-12-15 Implement load_messages function and corresponding test for message retrieval</code>
 - <code>42ee307 2026-12-15 Add save_messages function and corresponding test for session history management</code>
 - <code>861e3d5 2026-12-15 Update documentation for M6 session recovery stage and adjust roadmap and architecture visuals</code>
-- <code>2c70241 2026-12-15 Enhance test for real test failure handling and add rejection check for unauthorized edits</code>
