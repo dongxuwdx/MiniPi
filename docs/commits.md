@@ -5,17 +5,16 @@ See [PROGRESS.md](../PROGRESS.md) for learning conclusions and next steps. This 
 
 ## This commit · M8 · Independent evaluation (current stage)
 
-2026-12-17T18:25:15-08:00 · handoff included
+2026-12-17T18:35:13-08:00 · previous handoff retained; review the changes
 
 A added · M modified · D deleted · this file excluded
 
-<pre>M	PROGRESS.md
-M	README.md
-M	docs/architecture.svg
+<pre>M	docs/architecture.svg
 M	docs/roadmap.svg</pre>
 
 ## Previous 10 commits
 
+- <code>94bddf6 2026-12-17 Document M7 progress and begin M8</code>
 - <code>6db5888 2026-12-17 Enhance message selection in select_context to truncate tool call results exceeding max_file_chars</code>
 - <code>8b7c266 2026-12-17 Add test for run_agent to limit context length and save full history</code>
 - <code>fd7ec06 2026-12-17 Enhance context management by adding max_messages parameter and refining message selection logic</code>
@@ -25,4 +24,3 @@ M	docs/roadmap.svg</pre>
 - <code>db924bd 2026-12-17 Add test to verify session resumes correctly after saved tool results</code>
 - <code>698ddf3 2026-12-17 Add logic to resume_session for completed sessions and corresponding test</code>
 - <code>8f9efaf 2026-12-15 Add test to ensure resumed session does not repeat already applied edits</code>
-- <code>440cf75 2026-12-15 Enhance recover_edit_file logic to prevent editing with unchanged content and add test for resuming interrupted edits</code>
