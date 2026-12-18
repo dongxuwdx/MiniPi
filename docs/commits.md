@@ -5,15 +5,15 @@ See [PROGRESS.md](../PROGRESS.md) for learning conclusions and next steps. This 
 
 ## This commit · M7 · Context management (current stage)
 
-2026-12-17T17:55:18-08:00 · previous handoff retained; review the changes
+2026-12-17T18:15:17-08:00 · previous handoff retained; review the changes
 
 A added · M modified · D deleted · this file excluded
 
-<pre>M	main.py
-M	tests/test_context_management.py</pre>
+<pre>M	main.py</pre>
 
 ## Previous 10 commits
 
+- <code>b48fb2b 2026-12-17 Add group_messages function and corresponding test to manage tool call grouping</code>
 - <code>1453c55 2026-12-17 Add select_context function and corresponding test to manage message selection</code>
 - <code>69d1c36 2026-12-17 Document M6 progress and begin M7</code>
 - <code>db924bd 2026-12-17 Add test to verify session resumes correctly after saved tool results</code>
@@ -23,4 +23,3 @@ M	tests/test_context_management.py</pre>
 - <code>767103e 2026-12-15 Refactor session recovery to handle multiple tool calls and improve error handling for read_file and edit_file operations</code>
 - <code>4344f2f 2026-12-15 Implement recovery for edit_file tool calls and add corresponding tests</code>
 - <code>3f5904d 2026-12-15 Add session recovery functionality and corresponding tests</code>
-- <code>8f39065 2026-12-15 Add session path handling and message saving in run_agent function</code>

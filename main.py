@@ -627,13 +627,28 @@ def run_agent(
     project_root=None,
     config=None,
     session_path=None,
+    max_messages=None,
 ):
     """
     run_agent takes a model, a list of messages, a list of authorized roots, and a maximum number of turns.
     It returns the final response from the model after executing any tool calls.
     """
-    for turn in range(max_turns):
-        raw_response = model.complete(messages)
+
+    if max_messages is None:
+        max_messages = 10
+
+    for _ in range(max_turns):
+
+        context_result = select_context(messages, max_messages=max_messages)
+        if not context_result["ok"]:
+            return {
+                "kind": "error",
+                "error": context_result["error"],
+            }
+
+        context_messages = context_result["messages"]
+
+        raw_response = model.complete(context_messages)
         result = parse_response(raw_response)
 
         if result["kind"] == "text":
@@ -999,21 +1014,30 @@ def select_context(messages, max_messages):
     """Select a simple message window without modifying the original history."""
 
     # 1. Find system messages and the first user message.
-    protected_indices = []
+    group_result = group_messages(messages)
+
+    if not group_result["ok"]:
+        return group_result
+
+    groups = group_result["groups"]
+
+    protected_group_indices = set()
     first_user_found = False
 
-    for index, message in enumerate(messages):
-        role = message.get("role")
+    for group_index, group in enumerate(groups):
+        for message in group:
+            role = message.get("role")
 
-        if role == "system":
-            protected_indices.append(index)
+            if role == "system":
+                protected_group_indices.add(group_index)
 
-        elif role == "user" and not first_user_found:
-            protected_indices.append(index)
-            first_user_found = True
+            elif role == "user" and not first_user_found:
+                protected_group_indices.add(group_index)
+                first_user_found = True
 
+    protected_count = sum(len(groups[index]) for index in protected_group_indices)
     # 2. Check whether the protected messages fit.
-    if len(protected_indices) > max_messages:
+    if protected_count > max_messages:
         return {
             "ok": False,
             "error": {
@@ -1023,16 +1047,24 @@ def select_context(messages, max_messages):
         }
 
     # 3. Fill the remaining slots from newest to oldest.
-    selected_indices = set(protected_indices)
+    selected_group_indices = set(protected_group_indices)
+    selected_count = protected_count
 
-    for index in range(len(messages) - 1, -1, -1):
-        if len(selected_indices) >= max_messages:
-            break
+    for index in range(len(groups) - 1, -1, -1):
+        if index in selected_group_indices:
+            continue
 
-        selected_indices.add(index)
+        group_size = len(groups[index])
+
+        if selected_count + group_size <= max_messages:
+            selected_group_indices.add(index)
+            selected_count += group_size
 
     # 4. Put selected messages back in their original order.
-    selected_messages = [messages[index] for index in sorted(selected_indices)]
+    selected_messages = []
+
+    for index in sorted(selected_group_indices):
+        selected_messages.extend(groups[index])
 
     return {
         "ok": True,
@@ -1054,7 +1086,7 @@ def group_messages(messages):
             call_ids = {call["id"] for call in tool_calls}
             match_ids = set()
 
-            index+=1
+            index += 1
 
             while index < len(messages):
                 tool_message = messages[index]
@@ -1069,7 +1101,7 @@ def group_messages(messages):
 
                 group.append(tool_message)
                 match_ids.add(call_id)
-                index+=1
+                index += 1
 
             if match_ids != call_ids:
                 return {
