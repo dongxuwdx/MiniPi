@@ -9,9 +9,9 @@
 <rect x="358.0" y="64.0" width="244" height="82" rx="12" fill="#fff" stroke="#bccfdb" stroke-width="1.6"/>
 <text x="480" y="100" font-size="19" fill="#18364a" font-weight="700" text-anchor="middle">User task</text>
 <text x="480" y="128" font-size="16" fill="#466278" font-weight="400" text-anchor="middle">Goal, workspace and limits</text>
-<rect x="688.0" y="64.0" width="244" height="82" rx="12" fill="#104f5c" stroke="#104f5c" stroke-width="1.6"/>
-<text x="810" y="100" font-size="19" fill="#fff" font-weight="700" text-anchor="middle">M6 · Session</text>
-<text x="810" y="128" font-size="16" fill="#d0f6ef" font-weight="400" text-anchor="middle">Current · Plan recovery</text>
+<rect x="688.0" y="64.0" width="244" height="82" rx="12" fill="#fff2d5" stroke="#d99124" stroke-width="1.6"/>
+<text x="810" y="100" font-size="19" fill="#854600" font-weight="700" text-anchor="middle">M6 · Session</text>
+<text x="810" y="128" font-size="16" fill="#874b0b" font-weight="400" text-anchor="middle">Complete · Offline recovery</text>
 <rect x="28.0" y="237.0" width="244" height="82" rx="12" fill="#fff" stroke="#bccfdb" stroke-width="1.6"/>
 <text x="150" y="273" font-size="19" fill="#18364a" font-weight="700" text-anchor="middle">M2 · Model interface</text>
 <text x="150" y="301" font-size="16" fill="#466278" font-weight="400" text-anchor="middle">FakeModel and parser</text>
@@ -21,9 +21,9 @@
 <rect x="688.0" y="237.0" width="244" height="82" rx="12" fill="#fff2d5" stroke="#d99124" stroke-width="1.6"/>
 <text x="810" y="273" font-size="19" fill="#854600" font-weight="700" text-anchor="middle">M3 · Tool dispatch</text>
 <text x="810" y="301" font-size="16" fill="#874b0b" font-weight="400" text-anchor="middle">Complete · Five file tools</text>
-<rect x="28.0" y="414.0" width="244" height="82" rx="12" fill="#fff" stroke="#bccfdb" stroke-width="1.6"/>
-<text x="150" y="450" font-size="19" fill="#18364a" font-weight="700" text-anchor="middle">M7 · Context budget</text>
-<text x="150" y="478" font-size="16" fill="#466278" font-weight="400" text-anchor="middle">Select the next input</text>
+<rect x="28.0" y="414.0" width="244" height="82" rx="12" fill="#104f5c" stroke="#104f5c" stroke-width="1.6"/>
+<text x="150" y="450" font-size="19" fill="#fff" font-weight="700" text-anchor="middle">M7 · Context budget</text>
+<text x="150" y="478" font-size="16" fill="#d0f6ef" font-weight="400" text-anchor="middle">Current · Select context</text>
 <rect x="358.0" y="414.0" width="244" height="82" rx="12" fill="#fff" stroke="#bccfdb" stroke-width="1.6"/>
 <text x="480" y="450" font-size="19" fill="#18364a" font-weight="700" text-anchor="middle">Run result</text>
 <text x="480" y="478" font-size="16" fill="#466278" font-weight="400" text-anchor="middle">Answer or stop reason</text>
