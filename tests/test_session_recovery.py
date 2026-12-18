@@ -153,3 +153,42 @@ def test_resume_completed_session_does_not_call_model(tmp_path):
 
     assert result["kind"] == "completed"
     assert result["messages"] == messages
+
+
+def test_resume_continues_after_saved_tool_result(tmp_path):
+    session_file = tmp_path / "session.json"
+    messages = [
+        {"role": "user", "content": "Read the file."},
+        {
+            "role": "assistant",
+            "content": None,
+            "tool_calls": [{"id": "read-1", "function": {"name": "read_file"}}],
+        },
+        {
+            "role": "tool",
+            "tool_call_id": "read-1",
+            "content": json.dumps({"ok": True, "content": "Hello"}),
+        },
+    ]
+    session_file.write_text(json.dumps(messages), encoding="utf-8")
+
+    class RecordingModel:
+        def __init__(self):
+            self.received = None
+
+        def complete(self, history):
+            self.received = list(history)
+            return {
+                "choices": [{
+                    "message": {"role": "assistant", "content": "The file says hello."},
+                    "finish_reason": "stop",
+                }]
+            }
+
+    model = RecordingModel()
+    result = resume_session(session_file, model, [str(tmp_path)], 1)
+
+    assert model.received == messages
+    assert result["kind"] == "text"
+    saved_messages = json.loads(session_file.read_text(encoding="utf-8"))
+    assert saved_messages[-1]["content"] == "The file says hello."
