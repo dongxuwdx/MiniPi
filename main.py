@@ -1082,7 +1082,10 @@ def select_context(messages, max_messages):
             ):
                 tool_result = json.loads(message["content"])
 
-                if tool_result.get("ok") and len(tool_result["content"]) > max_file_chars:
+                if (
+                    tool_result.get("ok")
+                    and len(tool_result["content"]) > max_file_chars
+                ):
                     # Change a copy for the model; keep the original history intact.
                     tool_result["content"] = tool_result["content"][:max_file_chars]
                     tool_result["truncated"] = True
@@ -1158,4 +1161,41 @@ def group_messages(messages):
     return {
         "ok": True,
         "groups": groups,
+    }
+
+
+def evaluate_add(add_function, cases):
+    results = []
+    passed = True
+    for case in cases:
+        a = case["a"]
+        b = case["b"]
+        expected = case["expected"]
+        error = None
+
+        try:
+            actual = add_function(a, b)
+        except Exception as e:
+            error = str(e)
+            passed = False
+            actual = None
+
+        case_passed = error is None and actual == expected
+
+        if not case_passed:
+            passed = False
+
+        results.append(
+            {
+                "input": [a, b],
+                "expected": expected,
+                "actual": actual,
+                "passed": case_passed,
+                "error": error,
+            }
+        )
+
+    return {
+        "passed": passed,
+        "results": results,
     }
