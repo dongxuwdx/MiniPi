@@ -26,14 +26,14 @@
 <rect x="358.0" y="338.0" width="244" height="82" rx="12" fill="#fff2d5" stroke="#d99124" stroke-width="1.6"/>
 <text x="480" y="374" font-size="19" fill="#854600" font-weight="700" text-anchor="middle">M6 · Session recovery</text>
 <text x="480" y="402" font-size="16" fill="#874b0b" font-weight="400" text-anchor="middle">Complete · Offline checks</text>
-<rect x="678.0" y="338.0" width="244" height="82" rx="12" fill="#104f5c" stroke="#104f5c" stroke-width="1.6"/>
-<text x="800" y="374" font-size="19" fill="#fff" font-weight="700" text-anchor="middle">M7 · Context budget</text>
-<text x="800" y="402" font-size="16" fill="#d0f6ef" font-weight="400" text-anchor="middle">Current · Select context</text>
+<rect x="678.0" y="338.0" width="244" height="82" rx="12" fill="#fff2d5" stroke="#d99124" stroke-width="1.6"/>
+<text x="800" y="374" font-size="19" fill="#854600" font-weight="700" text-anchor="middle">M7 · Context budget</text>
+<text x="800" y="402" font-size="16" fill="#874b0b" font-weight="400" text-anchor="middle">Complete · Offline checks</text>
 <text x="32" y="496" font-size="19" fill="#11675e" font-weight="700" text-anchor="start">03    Measure and verify results</text>
 <path d="M800 421V457H16V570H36" fill="none" stroke="#547489" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
-<rect x="38.0" y="529.0" width="244" height="82" rx="12" fill="#fff" stroke="#bccfdb" stroke-width="1.6"/>
-<text x="160" y="565" font-size="19" fill="#18364a" font-weight="700" text-anchor="middle">M8 · Evaluation</text>
-<text x="160" y="593" font-size="16" fill="#466278" font-weight="400" text-anchor="middle">Grade each patch</text>
+<rect x="38.0" y="529.0" width="244" height="82" rx="12" fill="#104f5c" stroke="#104f5c" stroke-width="1.6"/>
+<text x="160" y="565" font-size="19" fill="#fff" font-weight="700" text-anchor="middle">M8 · Evaluation</text>
+<text x="160" y="593" font-size="16" fill="#d0f6ef" font-weight="400" text-anchor="middle">Current · Plan evaluation</text>
 <rect x="358.0" y="529.0" width="244" height="82" rx="12" fill="#fff" stroke="#bccfdb" stroke-width="1.6"/>
 <text x="480" y="565" font-size="19" fill="#18364a" font-weight="700" text-anchor="middle">M9 · Experiments</text>
 <text x="480" y="593" font-size="16" fill="#466278" font-weight="400" text-anchor="middle">Compare success and cost</text>
