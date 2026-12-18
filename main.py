@@ -1038,3 +1038,64 @@ def select_context(messages, max_messages):
         "ok": True,
         "messages": selected_messages,
     }
+
+
+def group_messages(messages):
+
+    groups = []
+    index = 0
+
+    while index < len(messages):
+        message = messages[index]
+        tool_calls = message.get("tool_calls") or []
+
+        if message.get("role") == "assistant" and tool_calls:
+            group = [message]
+            call_ids = {call["id"] for call in tool_calls}
+            match_ids = set()
+
+            index+=1
+
+            while index < len(messages):
+                tool_message = messages[index]
+
+                if tool_message.get("role") != "tool":
+                    break
+
+                call_id = tool_message.get("tool_call_id")
+
+                if call_id not in call_ids or call_id in match_ids:
+                    break
+
+                group.append(tool_message)
+                match_ids.add(call_id)
+                index+=1
+
+            if match_ids != call_ids:
+                return {
+                    "ok": False,
+                    "error": {
+                        "code": "incomplete_tool_group",
+                        "message": "A tool call is missing a matching result.",
+                    },
+                }
+
+            groups.append(group)
+
+        else:
+            if message.get("role") == "tool":
+                return {
+                    "ok": False,
+                    "error": {
+                        "code": "unexpected_tool_result",
+                        "message": "A tool result has no matching request.",
+                    },
+                }
+
+            groups.append([message])
+            index += 1
+
+    return {
+        "ok": True,
+        "groups": groups,
+    }
