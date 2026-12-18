@@ -1062,9 +1062,37 @@ def select_context(messages, max_messages):
 
     # 4. Put selected messages back in their original order.
     selected_messages = []
+    max_file_chars = 1000
 
     for index in sorted(selected_group_indices):
-        selected_messages.extend(groups[index])
+        group = groups[index]
+        first_message = group[0]
+
+        # Find the IDs of read_file calls in this group.
+        read_call_ids = set()
+
+        for call in first_message.get("tool_calls") or []:
+            if call.get("function", {}).get("name") == "read_file":
+                read_call_ids.add(call["id"])
+
+        for message in group:
+            if (
+                message.get("role") == "tool"
+                and message.get("tool_call_id") in read_call_ids
+            ):
+                tool_result = json.loads(message["content"])
+
+                if tool_result.get("ok") and len(tool_result["content"]) > max_file_chars:
+                    # Change a copy for the model; keep the original history intact.
+                    tool_result["content"] = tool_result["content"][:max_file_chars]
+                    tool_result["truncated"] = True
+
+                    message = {
+                        **message,
+                        "content": json.dumps(tool_result),
+                    }
+
+            selected_messages.append(message)
 
     return {
         "ok": True,
