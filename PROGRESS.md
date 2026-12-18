@@ -1,16 +1,16 @@
 # MiniPi Learning Handoff
 
-## M6 · Session recovery (current stage)
+## M7 · Context management (current stage)
 
-**Next** Design the smallest offline session record and recovery flow with Luke. Decide which events to keep, how to identify a safe stopping point, and what to do after an interrupted edit before implementing the stage.
+**Next** Design a minimal offline context-selection approach with Luke. Decide what to preserve from the user's goal, recent work, and tool results; keep each tool call paired with its result. Do not implement M7 before discussing the design.
 
-**Verified** M1 sent a constrained real request and compared HTTP with the SDK. M2–M4 added response parsing, a scripted model, file tools, and a bounded agent loop, verified offline. M5 runs configured pytest files in a fresh Python process and returns results to the model. Offline tests demonstrate a scripted failure, edit, and passing rerun, plus rejection of an edit outside the authorized directory. On 2026-12-15, 24 project tests passed. The repair was scripted; no real model independently chose the repair during M5 verification.
+**Verified** M1 sent a constrained real request and compared HTTP with the SDK. M2–M4 added an offline model interface, file tools, and a bounded agent loop. M5 offline checks demonstrate a scripted test failure, edit, passing rerun, and unauthorized edit rejection. M6 saves and loads message histories, identifies calls without matching results, retries read_file and conditionally recovers edit_file, and continues or returns needs_recovery. Tests cover normal continuation, completed sessions, and simulated interrupted edits. On 2026-12-17, 32 project tests passed offline in an isolated working directory. A separate temporary-file check simulated failure to save an edit result and verified conservative recovery.
 
-**Open** M6 event contents, persistence, safe recovery points, and interrupted-edit behavior have not been designed or verified. M4's roadmap still lists a bounded real trace as planned evidence; the offline tests do not establish that it happened. The old HTTP and SDK examples remain comments and are not executed.
+**Open** M6 does not automatically recover every tool; ambiguous edits stop for review. Process termination and model-driven repair were not verified with a real model. Session messages can contain private data and the default messages.json is not ignored by Git; keep real traces out of commits. M4's planned bounded real trace remains unverified. M7 behavior and evaluation are not yet designed.
 
 ## Decisions
 
-- Keep the original [roadmap](docs/roadmap.svg) and [architecture](docs/architecture.svg) layouts. Shorten English labels to fit the existing boxes. M5 offline learning checks are complete. M6 is the current exercise.
+- Keep the original [roadmap](docs/roadmap.svg) and [architecture](docs/architecture.svg) layouts. Shorten English labels to fit the existing boxes. M6 offline learning checks are complete. M7 is the current exercise.
 
 - 2026-12-12: Start MiniPi from one small request, then add the model interface and read-only tools only when the learning path reaches them.
 - 2026-12-12: Luke decides behavior, failure handling, stopping conditions, and evaluation expectations. The agent may prepare supporting infrastructure when requested.
