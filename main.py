@@ -993,3 +993,48 @@ def recover_edit_file(tool_call, authorized_roots):
                 "message": "Cannot safely determine whether to retry the edit.",
             },
         }
+
+
+def select_context(messages, max_messages):
+    """Select a simple message window without modifying the original history."""
+
+    # 1. Find system messages and the first user message.
+    protected_indices = []
+    first_user_found = False
+
+    for index, message in enumerate(messages):
+        role = message.get("role")
+
+        if role == "system":
+            protected_indices.append(index)
+
+        elif role == "user" and not first_user_found:
+            protected_indices.append(index)
+            first_user_found = True
+
+    # 2. Check whether the protected messages fit.
+    if len(protected_indices) > max_messages:
+        return {
+            "ok": False,
+            "error": {
+                "code": "budget_exceeded",
+                "message": "Protected messages exceed the message budget.",
+            },
+        }
+
+    # 3. Fill the remaining slots from newest to oldest.
+    selected_indices = set(protected_indices)
+
+    for index in range(len(messages) - 1, -1, -1):
+        if len(selected_indices) >= max_messages:
+            break
+
+        selected_indices.add(index)
+
+    # 4. Put selected messages back in their original order.
+    selected_messages = [messages[index] for index in sorted(selected_indices)]
+
+    return {
+        "ok": True,
+        "messages": selected_messages,
+    }
