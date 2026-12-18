@@ -922,6 +922,19 @@ def resume_session(
                 "pending_tool_calls": find_pending_tool_calls(messages),
             }
 
+    if messages:
+        last_message = messages[-1]
+
+        if (
+            last_message.get("role") == "assistant"
+            and isinstance(last_message.get("content"), str)
+            and not last_message.get("tool_calls")
+        ):
+            return {
+                "kind": "completed",
+                "messages": messages,
+            }
+
     return run_agent(
         model=model,
         messages=messages,

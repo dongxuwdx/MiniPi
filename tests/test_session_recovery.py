@@ -135,3 +135,21 @@ def test_resume_does_not_repeat_an_already_applied_edit(tmp_path):
     assert result["error"]["code"] == "needs_review"
     assert target.read_text(encoding="utf-8") == "hello!"
     assert json.loads(session_file.read_text(encoding="utf-8")) == messages
+
+
+def test_resume_completed_session_does_not_call_model(tmp_path):
+    session_file = tmp_path / "session.json"
+    messages = [
+        {"role": "user", "content": "Hello"},
+        {"role": "assistant", "content": "Hello!"},
+    ]
+    session_file.write_text(json.dumps(messages), encoding="utf-8")
+
+    class ModelThatMustNotRun:
+        def complete(self, messages):
+            raise AssertionError("A completed session must not call the model")
+
+    result = resume_session(session_file, ModelThatMustNotRun(), [str(tmp_path)], 1)
+
+    assert result["kind"] == "completed"
+    assert result["messages"] == messages
