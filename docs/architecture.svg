@@ -3,33 +3,33 @@
 <defs><marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#547489"/></marker></defs>
 <rect width="960" height="810" rx="16" fill="#f4f7fa"/>
 <text x="32" y="37" font-size="19" fill="#11675e" font-weight="700" text-anchor="start">How a task runs</text>
-<rect x="20.0" y="64.0" width="260" height="82" rx="12" fill="#fff" stroke="#bccfdb" stroke-width="1.6"/>
-<text x="150" y="100" font-size="19" fill="#18364a" font-weight="700" text-anchor="middle">M1 · First API call</text>
-<text x="150" y="128" font-size="16" fill="#466278" font-weight="400" text-anchor="middle">HTTP and SDK examples</text>
+<rect x="20.0" y="64.0" width="260" height="82" rx="12" fill="#fff2d5" stroke="#d99124" stroke-width="1.6"/>
+<text x="150" y="100" font-size="19" fill="#854600" font-weight="700" text-anchor="middle">M1 · First API call</text>
+<text x="150" y="128" font-size="16" fill="#874b0b" font-weight="400" text-anchor="middle">Complete · HTTP and SDK</text>
 <rect x="358.0" y="64.0" width="244" height="82" rx="12" fill="#fff" stroke="#bccfdb" stroke-width="1.6"/>
 <text x="480" y="100" font-size="19" fill="#18364a" font-weight="700" text-anchor="middle">User task</text>
 <text x="480" y="128" font-size="16" fill="#466278" font-weight="400" text-anchor="middle">Goal, workspace and limits</text>
 <rect x="688.0" y="64.0" width="244" height="82" rx="12" fill="#fff2d5" stroke="#d99124" stroke-width="1.6"/>
 <text x="810" y="100" font-size="19" fill="#854600" font-weight="700" text-anchor="middle">M6 · Session</text>
 <text x="810" y="128" font-size="16" fill="#874b0b" font-weight="400" text-anchor="middle">Complete · Offline recovery</text>
-<rect x="28.0" y="237.0" width="244" height="82" rx="12" fill="#fff" stroke="#bccfdb" stroke-width="1.6"/>
-<text x="150" y="273" font-size="19" fill="#18364a" font-weight="700" text-anchor="middle">M2 · Model interface</text>
-<text x="150" y="301" font-size="16" fill="#466278" font-weight="400" text-anchor="middle">FakeModel and parser</text>
-<rect x="334.0" y="224.0" width="292" height="108" rx="12" fill="#104f5c" stroke="#104f5c" stroke-width="1.6"/>
-<text x="480" y="273" font-size="19" fill="#fff" font-weight="700" text-anchor="middle">M4 · Agent loop</text>
-<text x="480" y="301" font-size="16" fill="#d0f6ef" font-weight="400" text-anchor="middle">Offline · History and limits</text>
+<rect x="28.0" y="237.0" width="244" height="82" rx="12" fill="#fff2d5" stroke="#d99124" stroke-width="1.6"/>
+<text x="150" y="273" font-size="19" fill="#854600" font-weight="700" text-anchor="middle">M2 · Model interface</text>
+<text x="150" y="301" font-size="16" fill="#874b0b" font-weight="400" text-anchor="middle">Complete · FakeModel</text>
+<rect x="334.0" y="224.0" width="292" height="108" rx="12" fill="#fff2d5" stroke="#d99124" stroke-width="1.6"/>
+<text x="480" y="273" font-size="19" fill="#854600" font-weight="700" text-anchor="middle">M4 · Agent loop</text>
+<text x="480" y="301" font-size="16" fill="#874b0b" font-weight="400" text-anchor="middle">Complete · Offline loop</text>
 <rect x="688.0" y="237.0" width="244" height="82" rx="12" fill="#fff2d5" stroke="#d99124" stroke-width="1.6"/>
-<text x="810" y="273" font-size="19" fill="#854600" font-weight="700" text-anchor="middle">M3 · Tool dispatch</text>
-<text x="810" y="301" font-size="16" fill="#874b0b" font-weight="400" text-anchor="middle">Complete · Five file tools</text>
+<text x="810" y="273" font-size="19" fill="#854600" font-weight="700" text-anchor="middle">M3 / M5 · Dispatch</text>
+<text x="810" y="301" font-size="16" fill="#874b0b" font-weight="400" text-anchor="middle">Complete · Route tools</text>
 <rect x="28.0" y="414.0" width="244" height="82" rx="12" fill="#fff2d5" stroke="#d99124" stroke-width="1.6"/>
 <text x="150" y="450" font-size="19" fill="#854600" font-weight="700" text-anchor="middle">M7 · Context budget</text>
 <text x="150" y="478" font-size="16" fill="#874b0b" font-weight="400" text-anchor="middle">Complete · Offline checks</text>
 <rect x="358.0" y="414.0" width="244" height="82" rx="12" fill="#fff" stroke="#bccfdb" stroke-width="1.6"/>
 <text x="480" y="450" font-size="19" fill="#18364a" font-weight="700" text-anchor="middle">Run result</text>
 <text x="480" y="478" font-size="16" fill="#466278" font-weight="400" text-anchor="middle">Answer or stop reason</text>
-<rect x="688.0" y="414.0" width="244" height="82" rx="12" fill="#fff" stroke="#bccfdb" stroke-width="1.6"/>
-<text x="810" y="450" font-size="19" fill="#18364a" font-weight="700" text-anchor="middle">M3 · Files / M5 · Tests</text>
-<text x="810" y="478" font-size="16" fill="#466278" font-weight="400" text-anchor="middle">File access and test runs</text>
+<rect x="688.0" y="414.0" width="244" height="82" rx="12" fill="#fff2d5" stroke="#d99124" stroke-width="1.6"/>
+<text x="810" y="450" font-size="19" fill="#854600" font-weight="700" text-anchor="middle">M3 · Files / M5 · Tests</text>
+<text x="810" y="478" font-size="16" fill="#874b0b" font-weight="400" text-anchor="middle">Complete · Offline tools</text>
 <path d="M480 147V222" fill="none" stroke="#547489" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
 <path d="M150 147V235" fill="none" stroke="#547489" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
 <text x="213" y="197" font-size="16" fill="#203950" font-weight="400" text-anchor="middle">Wrap API</text>
