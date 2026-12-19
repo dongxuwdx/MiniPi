@@ -5,14 +5,15 @@ See [PROGRESS.md](../PROGRESS.md) for learning conclusions and next steps. This 
 
 ## This commit · M9 · Controlled experiments (current stage)
 
-2026-12-18T19:22:46-08:00 · handoff included
+2026-12-18T19:23:12-08:00 · previous handoff retained; review the changes
 
 A added · M modified · D deleted · this file excluded
 
-<pre>M	PROGRESS.md</pre>
+<pre>D	messages.json</pre>
 
 ## Previous 10 commits
 
+- <code>864501f 2026-12-18 Document M8 completion and begin M9</code>
 - <code>57d5c63 2026-12-18 Add evaluate_suite function and corresponding tests for task separation and validation</code>
 - <code>559bbc8 2026-12-18 Add evaluate_tasks function and corresponding test for task evaluation summary</code>
 - <code>0620020 2026-12-18 Add session path to evaluate_task and enhance test for agent failure handling</code>
@@ -22,4 +23,3 @@ A added · M modified · D deleted · this file excluded
 - <code>ab3d456 2026-12-17 Add evaluate_add function and corresponding test for exception handling</code>
 - <code>6fd72f7 2026-12-17 Refine architecture and roadmap diagrams for clarity and consistency</code>
 - <code>94bddf6 2026-12-17 Document M7 progress and begin M8</code>
-- <code>6db5888 2026-12-17 Enhance message selection in select_context to truncate tool call results exceeding max_file_chars</code>
