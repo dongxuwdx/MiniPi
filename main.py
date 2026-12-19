@@ -64,8 +64,10 @@
 
 # Raw response: {"id":"8e9c48ab-e6bf-4d76-b685-5e1c96334756","object":"chat.completion","created":1797131522,"model":"deepseek-flash","choices":[{"index":0,"message":{"role":"assistant","content":"MiniPi","reasoning_content":"We need answer only \"MiniPi\". Need comply."},"logprobs":null,"finish_reason":"stop"}],"usage":{"prompt_tokens":42,"completion_tokens":14,"total_tokens":56,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":11},"prompt_cache_hit_tokens":0,"prompt_cache_miss_tokens":42},"system_fingerprint":"bc19ba97cbe016479903222bb1578db6"}
 
+from dataclasses import dataclass
 import json
 import os
+import shutil
 import tempfile
 
 
@@ -741,11 +743,7 @@ def run_agent(
             return result
 
     return {
-        "kind": "error",
-        "error": {
-            "code": "max_turns_exceeded",
-            "message": f"Maximum number of turns ({max_turns}) exceeded.",
-        },
+        "kind": "budget_exhausted",
         "response": raw_response,
     }
 
@@ -1199,3 +1197,21 @@ def evaluate_add(add_function, cases):
         "passed": passed,
         "results": results,
     }
+
+
+@dataclass
+class EvaluationResult:
+    task_id: str
+    success: bool
+    duration_seconds: float
+    steps: int
+    total_tokens: int
+    cost_usd: float
+
+
+def is_successful(agent_result: dict, tests_passed: bool):
+    return agent_result["kind"] != "error" and tests_passed
+
+
+def prepare_workspace(fixture_path: str, workspace_path: str):
+    shutil.copytree(fixture_path, workspace_path)

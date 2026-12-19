@@ -217,8 +217,7 @@ def test_max_turns_preserves_last_response(
     )
 
     assert len(model.calls) == 2
-    assert result["kind"] == "error"
-    assert result["error"]["code"] == "max_turns_exceeded"
+    assert result["kind"] == "budget_exhausted"
     assert result["response"]["id"] == "repeat-tool"
 
 

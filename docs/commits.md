@@ -5,15 +5,18 @@ See [PROGRESS.md](../PROGRESS.md) for learning conclusions and next steps. This 
 
 ## This commit · M8 · Independent evaluation (current stage)
 
-2026-12-17T18:49:58-08:00 · previous handoff retained; review the changes
+2026-12-18T18:34:41-08:00 · previous handoff retained; review the changes
 
 A added · M modified · D deleted · this file excluded
 
 <pre>M	main.py
-A	tests/test_evaluation.py</pre>
+A	messages.json
+M	tests/test_agent_loop.py
+M	tests/test_evaluation.py</pre>
 
 ## Previous 10 commits
 
+- <code>ab3d456 2026-12-17 Add evaluate_add function and corresponding test for exception handling</code>
 - <code>6fd72f7 2026-12-17 Refine architecture and roadmap diagrams for clarity and consistency</code>
 - <code>94bddf6 2026-12-17 Document M7 progress and begin M8</code>
 - <code>6db5888 2026-12-17 Enhance message selection in select_context to truncate tool call results exceeding max_file_chars</code>
@@ -23,4 +26,3 @@ A	tests/test_evaluation.py</pre>
 - <code>1453c55 2026-12-17 Add select_context function and corresponding test to manage message selection</code>
 - <code>69d1c36 2026-12-17 Document M6 progress and begin M7</code>
 - <code>db924bd 2026-12-17 Add test to verify session resumes correctly after saved tool results</code>
-- <code>698ddf3 2026-12-17 Add logic to resume_session for completed sessions and corresponding test</code>
