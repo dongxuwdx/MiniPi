@@ -4,10 +4,13 @@ from main import (
     EvaluationTask,
     EvaluationResult,
     EvaluationSuite,
+    ExperimentCondition,
+    ExperimentResult,
     evaluate_add,
     evaluate_task,
     evaluate_tasks,
     evaluate_suite,
+    run_experiment,
     is_successful,
     prepare_workspace,
     summarize_evaluations,
@@ -193,3 +196,22 @@ def test_evaluate_suite_rejects_empty_holdout_tasks():
 
     with pytest.raises(ValueError, match="Holdout task set cannot be empty"):
         evaluate_suite(suite, "model")
+
+
+def test_run_experiment_uses_condition_max_turns(monkeypatch):
+    condition = ExperimentCondition("five_turns", 5)
+    suite = object()
+    development = object()
+    holdout = object()
+    calls = []
+
+    def fake_evaluate_suite(suite_arg, model, cost_per_token, max_turns):
+        calls.append((suite_arg, model, cost_per_token, max_turns))
+        return {"development": development, "holdout": holdout}
+
+    monkeypatch.setattr("main.evaluate_suite", fake_evaluate_suite)
+
+    result = run_experiment(condition, suite, "model", cost_per_token=0.2)
+
+    assert result == ExperimentResult(condition, development, holdout)
+    assert calls == [(suite, "model", 0.2, 5)]

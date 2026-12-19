@@ -1386,3 +1386,37 @@ def evaluate_suite(
         "development": development_summary,
         "holdout": holdout_summary,
     }
+
+
+@dataclass
+class ExperimentCondition:
+    name: str
+    max_turns: int
+
+
+@dataclass
+class ExperimentResult:
+    condition: ExperimentCondition
+    development: EvaluationSummary
+    holdout: EvaluationSummary
+
+
+def run_experiment(
+    condition: ExperimentCondition,
+    suite: EvaluationSuite,
+    model,
+    cost_per_token: float = 0.0,
+) -> ExperimentResult:
+
+    summaries = evaluate_suite(
+        suite,
+        model,
+        cost_per_token=cost_per_token,
+        max_turns=condition.max_turns,
+    )
+
+    return ExperimentResult(
+        condition=condition,
+        development=summaries["development"],
+        holdout=summaries["holdout"],
+    )
