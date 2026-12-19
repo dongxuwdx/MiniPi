@@ -31,15 +31,15 @@
 <text x="800" y="402" font-size="16" fill="#874b0b" font-weight="400" text-anchor="middle">Complete · Offline checks</text>
 <text x="32" y="496" font-size="19" fill="#11675e" font-weight="700" text-anchor="start">03    Measure and verify results</text>
 <path d="M800 421V457H16V570H36" fill="none" stroke="#547489" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
-<rect x="38.0" y="529.0" width="244" height="82" rx="12" fill="#104f5c" stroke="#104f5c" stroke-width="1.6"/>
-<text x="160" y="565" font-size="19" fill="#fff" font-weight="700" text-anchor="middle">M8 · Evaluation</text>
-<text x="160" y="593" font-size="16" fill="#d0f6ef" font-weight="400" text-anchor="middle">Current · Plan evaluation</text>
+<rect x="38.0" y="529.0" width="244" height="82" rx="12" fill="#fff" stroke="#bccfdb" stroke-width="1.6"/>
+<text x="160" y="565" font-size="19" fill="#18364a" font-weight="700" text-anchor="middle">M8 · Evaluation</text>
+<text x="160" y="593" font-size="16" fill="#466278" font-weight="400" text-anchor="middle">Complete · Independent checks</text>
 <rect x="358.0" y="529.0" width="244" height="82" rx="12" fill="#fff" stroke="#bccfdb" stroke-width="1.6"/>
 <text x="480" y="565" font-size="19" fill="#18364a" font-weight="700" text-anchor="middle">M9 · Experiments</text>
-<text x="480" y="593" font-size="16" fill="#466278" font-weight="400" text-anchor="middle">Compare success and cost</text>
-<rect x="678.0" y="529.0" width="244" height="82" rx="12" fill="#fff" stroke="#bccfdb" stroke-width="1.6"/>
-<text x="800" y="565" font-size="19" fill="#18364a" font-weight="700" text-anchor="middle">M10 · Reproduction</text>
-<text x="800" y="593" font-size="16" fill="#466278" font-weight="400" text-anchor="middle">Repeat the run from scratch</text>
+<text x="480" y="593" font-size="16" fill="#466278" font-weight="400" text-anchor="middle">Complete · Controlled comparison</text>
+<rect x="678.0" y="529.0" width="244" height="82" rx="12" fill="#104f5c" stroke="#104f5c" stroke-width="1.6"/>
+<text x="800" y="565" font-size="19" fill="#fff" font-weight="700" text-anchor="middle">M10 · Reproduction</text>
+<text x="800" y="593" font-size="16" fill="#d0f6ef" font-weight="400" text-anchor="middle">Current · Rebuild and verify</text>
 <path d="M283 379h73" fill="none" stroke="#547489" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
 <path d="M603 379h73" fill="none" stroke="#547489" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
 <path d="M283 570h73" fill="none" stroke="#547489" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
