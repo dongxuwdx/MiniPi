@@ -16,6 +16,7 @@ from main import (
     compare_experiments,
     run_experiment,
     run_experiments,
+    save_experiments,
     is_successful,
     prepare_workspace,
     summarize_evaluations,
@@ -290,6 +291,23 @@ def test_compare_experiments_returns_holdout_metrics_in_order():
             "total_cost_usd": 0.02,
         }
     ]
+
+
+def test_save_experiments_writes_comparable_json(tmp_path):
+    development = EvaluationSummary([], 0.5, 2.0, 3.0, 400.0, 0.04)
+    holdout = EvaluationSummary([], 0.75, 1.5, 2.0, 250.0, 0.02)
+    experiment = ExperimentResult(
+        ExperimentCondition("five_turns", 5),
+        development,
+        holdout,
+    )
+    output_path = tmp_path / "experiment.json"
+
+    save_experiments([experiment], str(output_path))
+
+    saved = json.loads(output_path.read_text())
+    assert saved[0]["condition"] == "five_turns"
+    assert saved[0]["holdout_success_rate"] == 0.75
 
 
 def test_turn_budget_experiment_distinguishes_five_and_ten_turns(tmp_path):
