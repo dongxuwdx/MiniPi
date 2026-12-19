@@ -1,4 +1,10 @@
-from main import evaluate_add, is_successful, prepare_workspace
+from main import (
+    EvaluationResult,
+    evaluate_add,
+    is_successful,
+    prepare_workspace,
+    summarize_evaluations,
+)
 
 
 def test_evaluate_add_reports_exception_and_checks_remaining_cases():
@@ -38,3 +44,19 @@ def test_prepare_workspace_copies_fixture_without_mutating_it(tmp_path):
 
     assert (workspace_path / "task.py").read_text() == "return 2"
     assert original_file.read_text() == "return 1"
+
+
+def test_summarize_evaluations_calculates_metrics_and_keeps_results():
+    results = [
+        EvaluationResult("add", True, 2.0, 2, 100, 0.01),
+        EvaluationResult("divide", False, 4.0, 6, 300, 0.03),
+    ]
+
+    summary = summarize_evaluations(results)
+
+    assert summary.results is results
+    assert summary.success_rate == 0.5
+    assert summary.average_duration_seconds == 3.0
+    assert summary.average_steps == 4.0
+    assert summary.average_tokens == 200.0
+    assert summary.total_cost_usd == 0.04

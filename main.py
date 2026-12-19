@@ -1209,9 +1209,51 @@ class EvaluationResult:
     cost_usd: float
 
 
+@dataclass
+class EvaluationSummary:
+    results: list[EvaluationResult]
+    success_rate: float
+    average_duration_seconds: float
+    average_steps: float
+    average_tokens: float
+    total_cost_usd: float
+
+
 def is_successful(agent_result: dict, tests_passed: bool):
     return agent_result["kind"] != "error" and tests_passed
 
 
 def prepare_workspace(fixture_path: str, workspace_path: str):
     shutil.copytree(fixture_path, workspace_path)
+
+
+def summarize_evaluations(
+    results: list[EvaluationResult],
+):
+    if not results:
+        raise ValueError("At least one evaluation result is required")
+
+    successful_count = 0
+    total_duration = 0.0
+    total_steps = 0
+    total_tokens = 0
+    total_cost = 0.0
+
+    for result in results:
+        if result.success:
+            successful_count += 1
+        total_duration += result.duration_seconds
+        total_steps += result.steps
+        total_tokens += result.total_tokens
+        total_cost += result.cost_usd
+
+    count = len(results)
+
+    return EvaluationSummary(
+        results=results,
+        success_rate=successful_count / count,
+        average_duration_seconds=total_duration / count,
+        average_steps=total_steps / count,
+        average_tokens=total_tokens / count,
+        total_cost_usd=total_cost,
+    )
