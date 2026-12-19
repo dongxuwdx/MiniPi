@@ -1282,6 +1282,7 @@ class EvaluationTask:
     fixture_path: str
     test_file: str
     initial_messages: list[dict]
+    target_file: str
 
 
 def evaluate_task(
@@ -1299,9 +1300,18 @@ def evaluate_task(
         prepare_workspace(task.fixture_path, workspace_path)
 
         started_at = time.perf_counter()
+        agent_messages = list(task.initial_messages)
+        agent_messages.append(
+            {
+                "role": "user",
+                "content": (
+                    f"Target file: {os.path.join(workspace_path, task.target_file)}"
+                ),
+            }
+        )
         agent_result = run_agent(
             model=model,
-            messages=task.initial_messages,
+            messages=agent_messages,
             authorized_roots=[workspace_path],
             max_turns=max_turns,
             project_root=workspace_path,

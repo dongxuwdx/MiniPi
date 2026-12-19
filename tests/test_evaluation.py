@@ -1,3 +1,5 @@
+import json
+
 import pytest
 
 from main import (
@@ -93,7 +95,8 @@ def test_evaluate_task_runs_agent_and_independent_tests(tmp_path):
             }
 
     task = EvaluationTask("task", str(fixture_path), "test_task.py",
-                          [{"role": "user", "content": "Check the task."}])
+                          [{"role": "user", "content": "Check the task."}],
+                          "task.py")
     result = evaluate_task(task, TextModel())
 
     assert result.task_id == "task"
@@ -127,6 +130,7 @@ def test_evaluate_task_records_agent_failure_when_independent_tests_fail(tmp_pat
         str(fixture_path),
         "test_task.py",
         [{"role": "user", "content": "Check the task."}],
+        "task.py",
     )
 
     result = evaluate_task(task, TextModel(), cost_per_token=0.01)
@@ -161,6 +165,7 @@ def test_evaluate_tasks_returns_summary_for_each_task(tmp_path):
                 str(fixture_path),
                 "test_task.py",
                 [{"role": "user", "content": "Check the task."}],
+                    "task.py",
             )
         )
 
@@ -279,3 +284,93 @@ def test_compare_experiments_returns_holdout_metrics_in_order():
             "total_cost_usd": 0.02,
         }
     ]
+
+
+def test_turn_budget_experiment_distinguishes_five_and_ten_turns(tmp_path):
+    fixture_path = tmp_path / "fixture"
+    fixture_path.mkdir()
+    (fixture_path / "task.py").write_text("value = 1\n")
+    (fixture_path / "test_task.py").write_text(
+        "from task import value\n\n"
+        "def test_value_is_fixed():\n"
+        "    assert value == 2\n"
+    )
+
+    class DelayedFixModel:
+        def __init__(self):
+            self.calls = 0
+
+        def complete(self, messages):
+            self.calls += 1
+            if self.calls < 6:
+                return {
+                    "id": f"tool-{self.calls}",
+                    "choices": [{
+                        "message": {
+                            "role": "assistant",
+                            "content": None,
+                            "tool_calls": [{
+                                "id": f"call-{self.calls}",
+                                "type": "function",
+                                "function": {
+                                    "name": "run_tests",
+                                    "arguments": "{}",
+                                },
+                            }],
+                        }
+                    }],
+                }
+
+            if self.calls == 6:
+                target_path = next(
+                    message["content"].split("Target file: ", 1)[1]
+                    for message in messages
+                    if message.get("content", "").startswith("Target file: ")
+                )
+                return {
+                    "id": "write",
+                    "choices": [{
+                        "message": {
+                            "role": "assistant",
+                            "content": None,
+                            "tool_calls": [{
+                                "id": "call-write",
+                                "type": "function",
+                                "function": {
+                                    "name": "write_file",
+                                    "arguments": json.dumps({
+                                        "path": target_path,
+                                        "content": "value = 2\n",
+                                        "overwrite": True,
+                                    }),
+                                },
+                            }],
+                        }
+                    }],
+                }
+
+            return {
+                "id": "done",
+                "choices": [{
+                    "message": {
+                        "role": "assistant",
+                        "content": "Fixed.",
+                    }
+                }],
+            }
+
+    task = EvaluationTask(
+        "delayed-fix",
+        str(fixture_path),
+        "test_task.py",
+        [{"role": "user", "content": "Fix the task."}],
+        "task.py",
+    )
+
+    short_result = evaluate_task(task, DelayedFixModel(), max_turns=5)
+    long_result = evaluate_task(task, DelayedFixModel(), max_turns=10)
+
+    assert short_result.success is False
+    assert long_result.success is True
+    assert short_result.steps == 5
+    assert long_result.steps == 7
