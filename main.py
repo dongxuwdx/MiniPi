@@ -1482,3 +1482,13 @@ def compare_experiments(
         )
 
     return rows
+
+def save_experiments(
+    results: list[ExperimentResult],
+    path: str,
+) -> None:
+
+    rows = compare_experiments(results)
+
+    with open(path, "w", encoding="utf-8") as file:
+        json.dump(rows, file, indent=2)
