@@ -1435,7 +1435,7 @@ def run_experiment(
 def run_experiments(
     conditions: list[ExperimentCondition],
     suite: EvaluationSuite,
-    model,
+    model_factory,
     cost_per_token: float = 0.0,
 ) -> list[ExperimentResult]:
     names = set()
@@ -1449,6 +1449,7 @@ def run_experiments(
     results = []
 
     for condition in conditions:
+        model = model_factory()
         result = run_experiment(
             condition,
             suite,
