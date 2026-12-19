@@ -1,47 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640" font-family="Arial, PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">
-<title>MiniPi · Learning roadmap</title>
-<defs><marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#547489"/></marker></defs>
-<rect width="960" height="640" rx="16" fill="#f4f7fa"/>
-<text x="32" y="38" font-size="19" fill="#11675e" font-weight="700" text-anchor="start">01    From a single request to an agent loop</text>
-<rect x="38.0" y="67.0" width="244" height="82" rx="12" fill="#fff2d5" stroke="#d99124" stroke-width="1.6"/>
-<text x="160" y="103" font-size="19" fill="#854600" font-weight="700" text-anchor="middle">M1 · First API call</text>
-<text x="160" y="131" font-size="16" fill="#874b0b" font-weight="400" text-anchor="middle">Complete · HTTP and SDK</text>
-<rect x="358.0" y="67.0" width="244" height="82" rx="12" fill="#fff2d5" stroke="#d99124" stroke-width="1.6"/>
-<text x="480" y="103" font-size="19" fill="#854600" font-weight="700" text-anchor="middle">M2 · Model interface</text>
-<text x="480" y="131" font-size="16" fill="#874b0b" font-weight="400" text-anchor="middle">Complete · Model interface</text>
-<rect x="358.0" y="175.0" width="244" height="82" rx="12" fill="#fff2d5" stroke="#d99124" stroke-width="1.6"/>
-<text x="480" y="211" font-size="19" fill="#854600" font-weight="700" text-anchor="middle">M3 · File tools</text>
-<text x="480" y="239" font-size="16" fill="#874b0b" font-weight="400" text-anchor="middle">Complete · Five file tools</text>
-<rect x="678.0" y="121.0" width="244" height="82" rx="12" fill="#fff2d5" stroke="#d99124" stroke-width="1.6"/>
-<text x="800" y="157" font-size="19" fill="#854600" font-weight="700" text-anchor="middle">M4 · Agent loop</text>
-<text x="800" y="185" font-size="16" fill="#874b0b" font-weight="400" text-anchor="middle">Complete · Offline loop</text>
-<path d="M283 108H356" fill="none" stroke="#547489" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
-<path d="M603 108H640V142H676" fill="none" stroke="#547489" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
-<path d="M603 216H640V182H676" fill="none" stroke="#547489" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
-<text x="32" y="307" font-size="19" fill="#11675e" font-weight="700" text-anchor="start">02    Fix code and handle longer tasks</text>
-<path d="M800 204V274H16V379H36" fill="none" stroke="#547489" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
-<rect x="38.0" y="338.0" width="244" height="82" rx="12" fill="#fff2d5" stroke="#d99124" stroke-width="1.6"/>
-<text x="160" y="374" font-size="19" fill="#854600" font-weight="700" text-anchor="middle">M5 · Test feedback</text>
-<text x="160" y="402" font-size="16" fill="#874b0b" font-weight="400" text-anchor="middle">Complete · Offline checks</text>
-<rect x="358.0" y="338.0" width="244" height="82" rx="12" fill="#fff2d5" stroke="#d99124" stroke-width="1.6"/>
-<text x="480" y="374" font-size="19" fill="#854600" font-weight="700" text-anchor="middle">M6 · Session recovery</text>
-<text x="480" y="402" font-size="16" fill="#874b0b" font-weight="400" text-anchor="middle">Complete · Offline checks</text>
-<rect x="678.0" y="338.0" width="244" height="82" rx="12" fill="#fff2d5" stroke="#d99124" stroke-width="1.6"/>
-<text x="800" y="374" font-size="19" fill="#854600" font-weight="700" text-anchor="middle">M7 · Context budget</text>
-<text x="800" y="402" font-size="16" fill="#874b0b" font-weight="400" text-anchor="middle">Complete · Offline checks</text>
-<text x="32" y="496" font-size="19" fill="#11675e" font-weight="700" text-anchor="start">03    Measure and verify results</text>
-<path d="M800 421V457H16V570H36" fill="none" stroke="#547489" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
-<rect x="38.0" y="529.0" width="244" height="82" rx="12" fill="#fff" stroke="#bccfdb" stroke-width="1.6"/>
-<text x="160" y="565" font-size="19" fill="#18364a" font-weight="700" text-anchor="middle">M8 · Evaluation</text>
-<text x="160" y="593" font-size="16" fill="#466278" font-weight="400" text-anchor="middle">Complete · Independent checks</text>
-<rect x="358.0" y="529.0" width="244" height="82" rx="12" fill="#fff" stroke="#bccfdb" stroke-width="1.6"/>
-<text x="480" y="565" font-size="19" fill="#18364a" font-weight="700" text-anchor="middle">M9 · Experiments</text>
-<text x="480" y="593" font-size="16" fill="#466278" font-weight="400" text-anchor="middle">Complete · Controlled comparison</text>
-<rect x="678.0" y="529.0" width="244" height="82" rx="12" fill="#104f5c" stroke="#104f5c" stroke-width="1.6"/>
-<text x="800" y="565" font-size="19" fill="#fff" font-weight="700" text-anchor="middle">M10 · Reproduction</text>
-<text x="800" y="593" font-size="16" fill="#d0f6ef" font-weight="400" text-anchor="middle">Current · Rebuild and verify</text>
-<path d="M283 379h73" fill="none" stroke="#547489" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
-<path d="M603 379h73" fill="none" stroke="#547489" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
-<path d="M283 570h73" fill="none" stroke="#547489" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
-<path d="M603 570h73" fill="none" stroke="#547489" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="726" viewBox="0 0 1080 726" font-family="Arial, sans-serif">
+<title>MiniPi · MiniPi learning roadmap</title>
+<defs><marker id="a" orient="auto" markerWidth="6" markerHeight="6" refX="5" refY="3"><path d="M0 0L6 3L0 6Z" fill="#526f82"/></marker></defs>
+<rect x="1" y="1" width="1078" height="724" rx="12" fill="#f4f7fa" stroke="#f4f7fa" stroke-width="1.5"/>
+<text x="40" y="47" font-size="30" fill="#16384b" font-weight="700" text-anchor="start">MiniPi learning roadmap</text>
+<text x="40" y="78" font-size="17" fill="#456173" font-weight="400" text-anchor="start">Nine stages complete. The final exercise is to reproduce the agent loop from a clean checkout.</text>
+<text x="40" y="132" font-size="19" fill="#12675f" font-weight="700" text-anchor="start">01   Build the agent loop</text>
+<text x="40" y="336" font-size="19" fill="#12675f" font-weight="700" text-anchor="start">02   Use feedback and preserve context</text>
+<text x="40" y="540" font-size="19" fill="#12675f" font-weight="700" text-anchor="start">03   Evaluate, compare and reproduce</text>
+<rect x="40" y="160" width="222" height="92" rx="12" fill="#fff2d5" stroke="#d99124" stroke-width="1.5"/>
+<text x="151" y="201" font-size="19" fill="#794307" font-weight="700" text-anchor="middle">M1 · Model request</text>
+<text x="151" y="229" font-size="16" fill="#794307" font-weight="400" text-anchor="middle">Compare HTTP and SDK</text>
+<path d="M263 206h33" fill="none" stroke="#526f82" stroke-width="2" marker-end="url(#a)"/>
+<rect x="299" y="160" width="222" height="92" rx="12" fill="#fff2d5" stroke="#d99124" stroke-width="1.5"/>
+<text x="410" y="201" font-size="19" fill="#794307" font-weight="700" text-anchor="middle">M2 · Model interface</text>
+<text x="410" y="229" font-size="16" fill="#794307" font-weight="400" text-anchor="middle">Parse scripted replies</text>
+<path d="M522 206h33" fill="none" stroke="#526f82" stroke-width="2" marker-end="url(#a)"/>
+<rect x="559" y="160" width="222" height="92" rx="12" fill="#fff2d5" stroke="#d99124" stroke-width="1.5"/>
+<text x="670" y="201" font-size="19" fill="#794307" font-weight="700" text-anchor="middle">M3 · File tools</text>
+<text x="670" y="229" font-size="16" fill="#794307" font-weight="400" text-anchor="middle">Limit file access</text>
+<path d="M782 206h33" fill="none" stroke="#526f82" stroke-width="2" marker-end="url(#a)"/>
+<rect x="818" y="160" width="222" height="92" rx="12" fill="#fff2d5" stroke="#d99124" stroke-width="1.5"/>
+<text x="929" y="201" font-size="19" fill="#794307" font-weight="700" text-anchor="middle">M4 · Agent loop</text>
+<text x="929" y="229" font-size="16" fill="#794307" font-weight="400" text-anchor="middle">Bound model calls</text>
+<path d="M1040 206H1060v79H19V410H37" fill="none" stroke="#526f82" stroke-width="2" marker-end="url(#a)"/>
+<rect x="40" y="364" width="296" height="92" rx="12" fill="#fff2d5" stroke="#d99124" stroke-width="1.5"/>
+<text x="188" y="405" font-size="19" fill="#794307" font-weight="700" text-anchor="middle">M5 · Test feedback</text>
+<text x="188" y="433" font-size="16" fill="#794307" font-weight="400" text-anchor="middle">Use test failures to retry</text>
+<path d="M337 410h52" fill="none" stroke="#526f82" stroke-width="2" marker-end="url(#a)"/>
+<rect x="392" y="364" width="296" height="92" rx="12" fill="#fff2d5" stroke="#d99124" stroke-width="1.5"/>
+<text x="540" y="405" font-size="19" fill="#794307" font-weight="700" text-anchor="middle">M6 · Session recovery</text>
+<text x="540" y="433" font-size="16" fill="#794307" font-weight="400" text-anchor="middle">Resume interrupted calls</text>
+<path d="M689 410h52" fill="none" stroke="#526f82" stroke-width="2" marker-end="url(#a)"/>
+<rect x="744" y="364" width="296" height="92" rx="12" fill="#fff2d5" stroke="#d99124" stroke-width="1.5"/>
+<text x="892" y="405" font-size="19" fill="#794307" font-weight="700" text-anchor="middle">M7 · Context management</text>
+<text x="892" y="433" font-size="16" fill="#794307" font-weight="400" text-anchor="middle">Keep tool calls with results</text>
+<path d="M1040 410H1060v79H19V614H37" fill="none" stroke="#526f82" stroke-width="2" marker-end="url(#a)"/>
+<rect x="40" y="568" width="296" height="92" rx="12" fill="#fff2d5" stroke="#d99124" stroke-width="1.5"/>
+<text x="188" y="609" font-size="19" fill="#794307" font-weight="700" text-anchor="middle">M8 · Evaluation</text>
+<text x="188" y="637" font-size="16" fill="#794307" font-weight="400" text-anchor="middle">Score tasks in fresh workspaces</text>
+<path d="M337 614h52" fill="none" stroke="#526f82" stroke-width="2" marker-end="url(#a)"/>
+<rect x="392" y="568" width="296" height="92" rx="12" fill="#fff2d5" stroke="#d99124" stroke-width="1.5"/>
+<text x="540" y="609" font-size="19" fill="#794307" font-weight="700" text-anchor="middle">M9 · Experiments</text>
+<text x="540" y="637" font-size="16" fill="#794307" font-weight="400" text-anchor="middle">Compare 5 and 10 turns offline</text>
+<path d="M689 614h52" fill="none" stroke="#526f82" stroke-width="2" marker-end="url(#a)"/>
+<rect x="744" y="568" width="296" height="92" rx="12" fill="#104f5c" stroke="#104f5c" stroke-width="1.5"/>
+<text x="892" y="609" font-size="19" fill="#fff" font-weight="700" text-anchor="middle">M10 · Reproduction</text>
+<text x="892" y="637" font-size="16" fill="#fff" font-weight="400" text-anchor="middle">Current · Rebuild and verify</text>
+<text x="540" y="699" font-size="16" fill="#19394d" font-weight="400" text-anchor="middle">M1–M9 complete   /   51 offline tests passed   /   M10 reproduction pending</text>
 </svg>

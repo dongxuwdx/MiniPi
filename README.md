@@ -23,28 +23,28 @@ Each test gets a fresh message history and a temporary directory. The scripted m
 
 ## Architecture
 
-[![MiniPi target architecture. M8 independent evaluation is the current exercise.](docs/architecture.svg)](docs/architecture.svg)
+[![MiniPi agent loop, evaluation, and experiment reports.](docs/architecture.svg)](docs/architecture.svg)
 
-The arrows show the target flow. The offline loop can dispatch file tools and run tests. M6 can recover selected interrupted tool calls offline. M7 selects context offline; M8 independent evaluation is not yet implemented.
+M5 feeds test results back into the loop. M8 runs each task in a fresh workspace and reruns the configured tests after the agent stops. M9 compares experimental conditions and saves summary metrics as JSON.
 
 ## Learning roadmap
 
-[![MiniPi learning roadmap. M7 offline checks are complete and M8 is the current stage.](docs/roadmap.svg)](docs/roadmap.svg)
+[![MiniPi learning roadmap. M1 through M9 are complete. M10 reproduction is underway.](docs/roadmap.svg)](docs/roadmap.svg)
 
 | Stage | Main decision | Evidence |
 | --- | --- | --- |
 | M1 Model request | Build the HTTP request, extract the answer, and compare the SDK | One redacted real request and an offline runnable checkout |
 | M2 Model interface | Preserve text and tool-call information; add a scripted fake model | Offline checks for both response types |
 | M3 File tools | Define safe read, search, edit, list, and write boundaries | Offline checks for normal, invalid, and out-of-scope paths |
-| M4 Agent loop | Update history, execute tools, stop, and recover from errors | A bounded real trace plus offline failure simulations |
+| M4 Agent loop | Update history, execute tools, stop, and recover from errors | Offline tool calls, failures, and turn limits |
 | M5 Test feedback | Run a constrained test executor and return failures to the model | One isolated repair demonstration and an independent rejection test |
 | M6 Session recovery | Record events and choose safe recovery points | Normal recovery and interrupted-edit simulation |
 | M7 Context management | Measure history and decide what to retain | Long-history checks with paired calls and results |
 | M8 Independent evaluation | Design tasks, scoring, and metrics | Clean runs with a fixed development and holdout split |
 | M9 Controlled experiments | Change one design at a time and compare results | Success, token, time, and cost measurements |
-| M10 Reproduction | Rebuild the minimal loop and document evidence | A clean reproduction and a failure analysis |
+| M10 Reproduction | Rebuild the minimal loop and document evidence | Pending clean reproduction and failure analysis |
 
-The formal evaluation plan is intentionally reserved for M8. It is a plan, not evidence that those API calls have been run or authorized.
+In the offline M9 exercise, a scripted model wrote the fix on turn six. It failed with a five-turn budget and finished in seven calls with a ten-turn budget. Real-model repair remains unverified.
 
 ## Working agreement
 
