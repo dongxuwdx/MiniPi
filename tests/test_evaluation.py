@@ -1,6 +1,8 @@
 from main import (
+    EvaluationTask,
     EvaluationResult,
     evaluate_add,
+    evaluate_task,
     is_successful,
     prepare_workspace,
     summarize_evaluations,
@@ -60,3 +62,32 @@ def test_summarize_evaluations_calculates_metrics_and_keeps_results():
     assert summary.average_steps == 4.0
     assert summary.average_tokens == 200.0
     assert summary.total_cost_usd == 0.04
+
+
+def test_evaluate_task_runs_agent_and_independent_tests(tmp_path):
+    fixture_path = tmp_path / "fixture"
+    fixture_path.mkdir()
+    (fixture_path / "task.py").write_text("value = 1\n")
+    (fixture_path / "test_task.py").write_text(
+        "from task import value\n\n"
+        "def test_value_is_correct():\n"
+        "    assert value == 1\n"
+    )
+
+    class TextModel:
+        def complete(self, messages):
+            return {
+                "id": "evaluation-response",
+                "choices": [{"message": {"role": "assistant", "content": "Task complete"}}],
+            }
+
+    task = EvaluationTask("task", str(fixture_path), "test_task.py",
+                          [{"role": "user", "content": "Check the task."}])
+    result = evaluate_task(task, TextModel())
+
+    assert result.task_id == "task"
+    assert result.success is True
+    assert result.steps == 1
+    assert result.total_tokens == 0
+    assert result.cost_usd == 0.0
+    assert result.duration_seconds >= 0

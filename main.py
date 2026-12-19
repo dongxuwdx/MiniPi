@@ -69,6 +69,7 @@ import json
 import os
 import shutil
 import tempfile
+import time
 
 
 def parse_response(response):
@@ -639,6 +640,9 @@ def run_agent(
     if max_messages is None:
         max_messages = 10
 
+    steps = 0
+    total_tokens = 0
+
     for _ in range(max_turns):
 
         context_result = select_context(messages, max_messages=max_messages)
@@ -651,7 +655,13 @@ def run_agent(
         context_messages = context_result["messages"]
 
         raw_response = model.complete(context_messages)
+
+        steps += 1
+        total_tokens += raw_response.get("usage", {}).get("total_tokens", 0)
+
         result = parse_response(raw_response)
+        result["steps"] = steps
+        result["total_tokens"] = total_tokens
 
         if result["kind"] == "text":
             messages.append({"role": "assistant", "content": result["content"]})
@@ -664,12 +674,13 @@ def run_agent(
                         "message": f"Failed to save messages: {save_result.get('error', {}).get('message', 'Unknown error')}",
                     },
                     "response": raw_response,
+                    "steps": steps,
+                    "total_tokens": total_tokens,
                 }
             return result
 
         elif result["kind"] == "tool_calls":
             tool_calls = result.get("tool_calls", [])
-
             assistant_message = raw_response["choices"][0]["message"]
             messages.append(assistant_message)
             save_result = save_messages(session_path, messages)
@@ -681,6 +692,8 @@ def run_agent(
                         "message": f"Failed to save messages: {save_result.get('error', {}).get('message', 'Unknown error')}",
                     },
                     "response": raw_response,
+                    "steps": steps,
+                    "total_tokens": total_tokens,
                 }
 
             if project_root is None:
@@ -737,6 +750,8 @@ def run_agent(
                             "message": f"Failed to save messages: {save_result.get('error', {}).get('message', 'Unknown error')}",
                         },
                         "response": raw_response,
+                        "steps": steps,
+                        "total_tokens": total_tokens,
                     }
 
         elif result["kind"] == "error":
@@ -745,6 +760,8 @@ def run_agent(
     return {
         "kind": "budget_exhausted",
         "response": raw_response,
+        "steps": steps,
+        "total_tokens": total_tokens,
     }
 
 
@@ -1256,4 +1273,55 @@ def summarize_evaluations(
         average_steps=total_steps / count,
         average_tokens=total_tokens / count,
         total_cost_usd=total_cost,
+    )
+
+
+@dataclass
+class EvaluationTask:
+    task_id: str
+    fixture_path: str
+    test_file: str
+    initial_messages: list[dict]
+
+
+def evaluate_task(
+    task: EvaluationTask,
+    model,
+    cost_per_token: float = 0.0,
+    max_turns: int = 10,
+) -> EvaluationResult:
+
+    if not os.path.isdir(task.fixture_path):
+        raise FileNotFoundError(task.fixture_path)
+
+    with tempfile.TemporaryDirectory() as temporary_root:
+        workspace_path = os.path.join(temporary_root, "workspace")
+        prepare_workspace(task.fixture_path, workspace_path)
+
+        started_at = time.perf_counter()
+        agent_result = run_agent(
+            model=model,
+            messages=task.initial_messages,
+            authorized_roots=[workspace_path],
+            max_turns=max_turns,
+            project_root=workspace_path,
+            config={"test_file": task.test_file},
+        )
+
+        test_result = run_configured_tests(
+            workspace_path, {"test_file": task.test_file}
+        )
+
+        duration_seconds = time.perf_counter() - started_at
+
+    tests_passed = test_result["exit_code"] == 0
+    success = is_successful(agent_result, tests_passed)
+
+    return EvaluationResult(
+        task_id=task.task_id,
+        success=success,
+        duration_seconds=duration_seconds,
+        steps=agent_result.get("steps", 0),
+        total_tokens=agent_result.get("total_tokens", 0),
+        cost_usd=agent_result.get("total_tokens", 0) * cost_per_token,
     )
