@@ -5,15 +5,18 @@ See [PROGRESS.md](../PROGRESS.md) for learning conclusions and next steps. This 
 
 ## This commit · M10 · Reproduction (current stage)
 
-2026-12-18T19:48:33-08:00 · previous handoff retained; review the changes
+2026-12-18T19:55:13-08:00 · handoff included
 
 A added · M modified · D deleted · this file excluded
 
-<pre>M	docs/architecture.svg
+<pre>M	PROGRESS.md
+M	README.md
+M	docs/architecture.svg
 M	docs/roadmap.svg</pre>
 
 ## Previous 10 commits
 
+- <code>02786e3 2026-12-18 Sync roadmap and architecture for M10</code>
 - <code>4bc4098 2026-12-18 Document M9 completion and begin M10</code>
 - <code>3c9422f 2026-12-18 Add save_experiments function and corresponding test for JSON output</code>
 - <code>7239afe 2026-12-18 Refactor run_experiments to accept a model factory function instead of a model instance</code>
@@ -23,4 +26,3 @@ M	docs/roadmap.svg</pre>
 - <code>1655891 2026-12-18 Remove local session trace</code>
 - <code>864501f 2026-12-18 Document M8 completion and begin M9</code>
 - <code>57d5c63 2026-12-18 Add evaluate_suite function and corresponding tests for task separation and validation</code>
-- <code>559bbc8 2026-12-18 Add evaluate_tasks function and corresponding test for task evaluation summary</code>

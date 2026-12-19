@@ -10,7 +10,7 @@
 
 ## Decisions
 
-- Keep the original [roadmap](docs/roadmap.svg) and [architecture](docs/architecture.svg) layouts. Shorten English labels to fit the existing boxes. M9 offline learning checks are complete. M10 is the current exercise.
+- 2026-12-18: Luke reviewed the rendered [roadmap](docs/roadmap.svg) and [architecture](docs/architecture.svg). Both show M10 as the current stage alongside M8 and M9. The architecture shows the JSON report as an output of M9.
 
 - 2026-12-12: Start MiniPi from one small request, then add the model interface and read-only tools only when the learning path reaches them.
 - 2026-12-12: Luke decides behavior, failure handling, stopping conditions, and evaluation expectations. The agent may prepare supporting infrastructure when requested.
