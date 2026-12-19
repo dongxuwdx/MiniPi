@@ -3,6 +3,7 @@ from main import (
     EvaluationResult,
     evaluate_add,
     evaluate_task,
+    evaluate_tasks,
     is_successful,
     prepare_workspace,
     summarize_evaluations,
@@ -124,3 +125,36 @@ def test_evaluate_task_records_agent_failure_when_independent_tests_fail(tmp_pat
     assert result.steps == 1
     assert result.total_tokens == 17
     assert result.cost_usd == 0.17
+
+
+def test_evaluate_tasks_returns_summary_for_each_task(tmp_path):
+    class TextModel:
+        def complete(self, messages):
+            return {
+                "id": "batch-response",
+                "choices": [{"message": {"role": "assistant", "content": "Done"}}],
+            }
+
+    tasks = []
+    for task_id in ("first", "second"):
+        fixture_path = tmp_path / task_id
+        fixture_path.mkdir()
+        (fixture_path / "task.py").write_text("value = 1\n")
+        (fixture_path / "test_task.py").write_text(
+            "from task import value\n\n"
+            "def test_value():\n"
+            "    assert value == 1\n"
+        )
+        tasks.append(
+            EvaluationTask(
+                task_id,
+                str(fixture_path),
+                "test_task.py",
+                [{"role": "user", "content": "Check the task."}],
+            )
+        )
+
+    summary = evaluate_tasks(tasks, TextModel())
+
+    assert [result.task_id for result in summary.results] == ["first", "second"]
+    assert summary.success_rate == 1.0

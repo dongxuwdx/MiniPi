@@ -69,6 +69,11 @@ def authorized_roots(tmp_path):
     return [str(tmp_path)]
 
 
+@pytest.fixture(autouse=True)
+def isolate_session_files(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+
+
 def test_text_response_stops_immediately(initial_messages, authorized_roots):
     model = RecordingModel([text_response("text-1", "Done.")])
 

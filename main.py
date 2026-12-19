@@ -1326,3 +1326,24 @@ def evaluate_task(
         total_tokens=agent_result.get("total_tokens", 0),
         cost_usd=agent_result.get("total_tokens", 0) * cost_per_token,
     )
+
+
+def evaluate_tasks(
+    tasks: list[EvaluationTask],
+    model,
+    cost_per_token: float = 0.0,
+    max_turns: int = 10,
+) -> EvaluationSummary:
+
+    results = []
+
+    for task in tasks:
+        result = evaluate_task(
+            task,
+            model,
+            cost_per_token=cost_per_token,
+            max_turns=max_turns,
+        )
+        results.append(result)
+
+    return summarize_evaluations(results)
