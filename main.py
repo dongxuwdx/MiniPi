@@ -1306,6 +1306,7 @@ def evaluate_task(
             max_turns=max_turns,
             project_root=workspace_path,
             config={"test_file": task.test_file},
+            session_path=os.path.join(workspace_path, "messages.json"),
         )
 
         test_result = run_configured_tests(
