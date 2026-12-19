@@ -5,7 +5,7 @@ See [PROGRESS.md](../PROGRESS.md) for learning conclusions and next steps. This 
 
 ## This commit · M9 · Controlled experiments (current stage)
 
-2026-12-18T19:28:56-08:00 · previous handoff retained; review the changes
+2026-12-18T19:34:03-08:00 · previous handoff retained; review the changes
 
 A added · M modified · D deleted · this file excluded
 
@@ -14,6 +14,7 @@ M	tests/test_evaluation.py</pre>
 
 ## Previous 10 commits
 
+- <code>1aab003 2026-12-18 Add experiment condition and result data classes; implement run_experiment function with tests</code>
 - <code>1655891 2026-12-18 Remove local session trace</code>
 - <code>864501f 2026-12-18 Document M8 completion and begin M9</code>
 - <code>57d5c63 2026-12-18 Add evaluate_suite function and corresponding tests for task separation and validation</code>
@@ -23,4 +24,3 @@ M	tests/test_evaluation.py</pre>
 - <code>c872e93 2026-12-18 Add evaluation summary class and summarize_evaluations function with tests</code>
 - <code>314f746 2026-12-18 Add evaluation utilities and update error handling in run_agent</code>
 - <code>ab3d456 2026-12-17 Add evaluate_add function and corresponding test for exception handling</code>
-- <code>6fd72f7 2026-12-17 Refine architecture and roadmap diagrams for clarity and consistency</code>

@@ -3,6 +3,7 @@ import pytest
 from main import (
     EvaluationTask,
     EvaluationResult,
+    EvaluationSummary,
     EvaluationSuite,
     ExperimentCondition,
     ExperimentResult,
@@ -10,7 +11,9 @@ from main import (
     evaluate_task,
     evaluate_tasks,
     evaluate_suite,
+    compare_experiments,
     run_experiment,
+    run_experiments,
     is_successful,
     prepare_workspace,
     summarize_evaluations,
@@ -215,3 +218,64 @@ def test_run_experiment_uses_condition_max_turns(monkeypatch):
 
     assert result == ExperimentResult(condition, development, holdout)
     assert calls == [(suite, "model", 0.2, 5)]
+
+
+def test_run_experiments_preserves_condition_order(monkeypatch):
+    first = ExperimentCondition("five_turns", 5)
+    second = ExperimentCondition("ten_turns", 10)
+    calls = []
+
+    def fake_run_experiment(condition, suite, model, cost_per_token):
+        calls.append((condition, suite, model, cost_per_token))
+        return condition
+
+    monkeypatch.setattr("main.run_experiment", fake_run_experiment)
+
+    results = run_experiments([first, second], "suite", "model", 0.2)
+
+    assert results == [first, second]
+    assert calls == [
+        (first, "suite", "model", 0.2),
+        (second, "suite", "model", 0.2),
+    ]
+
+
+def test_run_experiments_rejects_nonpositive_turn_budget():
+    with pytest.raises(ValueError, match="max_turns"):
+        run_experiments([ExperimentCondition("invalid", 0)], "suite", "model")
+
+
+def test_run_experiments_rejects_duplicate_condition_names():
+    conditions = [
+        ExperimentCondition("same", 5),
+        ExperimentCondition("same", 10),
+    ]
+
+    with pytest.raises(ValueError, match="names"):
+        run_experiments(conditions, "suite", "model")
+
+
+def test_compare_experiments_returns_holdout_metrics_in_order():
+    empty_results = []
+    development = EvaluationSummary(empty_results, 0.5, 2.0, 3.0, 400.0, 0.04)
+    holdout = EvaluationSummary(empty_results, 0.75, 1.5, 2.0, 250.0, 0.02)
+    experiment = ExperimentResult(
+        ExperimentCondition("five_turns", 5),
+        development,
+        holdout,
+    )
+
+    rows = compare_experiments([experiment])
+
+    assert rows == [
+        {
+            "condition": "five_turns",
+            "max_turns": 5,
+            "development_success_rate": 0.5,
+            "holdout_success_rate": 0.75,
+            "average_steps": 2.0,
+            "average_tokens": 250.0,
+            "average_duration_seconds": 1.5,
+            "total_cost_usd": 0.02,
+        }
+    ]
