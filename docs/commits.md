@@ -5,15 +5,16 @@ See [PROGRESS.md](../PROGRESS.md) for learning conclusions and next steps. This 
 
 ## This commit · M10 · Reproduction (current stage)
 
-2026-12-18T19:45:19-08:00 · handoff included
+2026-12-18T19:48:33-08:00 · previous handoff retained; review the changes
 
 A added · M modified · D deleted · this file excluded
 
-<pre>M	PROGRESS.md
-M	README.md</pre>
+<pre>M	docs/architecture.svg
+M	docs/roadmap.svg</pre>
 
 ## Previous 10 commits
 
+- <code>4bc4098 2026-12-18 Document M9 completion and begin M10</code>
 - <code>3c9422f 2026-12-18 Add save_experiments function and corresponding test for JSON output</code>
 - <code>7239afe 2026-12-18 Refactor run_experiments to accept a model factory function instead of a model instance</code>
 - <code>53bf5ec 2026-12-18 Add target_file attribute to EvaluationTask and update evaluate_task to include target file in agent messages</code>
@@ -23,4 +24,3 @@ M	README.md</pre>
 - <code>864501f 2026-12-18 Document M8 completion and begin M9</code>
 - <code>57d5c63 2026-12-18 Add evaluate_suite function and corresponding tests for task separation and validation</code>
 - <code>559bbc8 2026-12-18 Add evaluate_tasks function and corresponding test for task evaluation summary</code>
-- <code>0620020 2026-12-18 Add session path to evaluate_task and enhance test for agent failure handling</code>
