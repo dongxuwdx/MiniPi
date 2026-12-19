@@ -1420,3 +1420,54 @@ def run_experiment(
         development=summaries["development"],
         holdout=summaries["holdout"],
     )
+
+
+def run_experiments(
+    conditions: list[ExperimentCondition],
+    suite: EvaluationSuite,
+    model,
+    cost_per_token: float = 0.0,
+) -> list[ExperimentResult]:
+    names = set()
+    for condition in conditions:
+        if condition.max_turns <= 0:
+            raise ValueError("Experiment max_turns must be greater than zero")
+        if condition.name in names:
+            raise ValueError("Experiment condition names must be unique")
+        names.add(condition.name)
+
+    results = []
+
+    for condition in conditions:
+        result = run_experiment(
+            condition,
+            suite,
+            model,
+            cost_per_token=cost_per_token,
+        )
+        results.append(result)
+
+    return results
+
+
+def compare_experiments(
+    results: list[ExperimentResult],
+) -> list[dict]:
+
+    rows = []
+
+    for result in results:
+        rows.append(
+            {
+                "condition": result.condition.name,
+                "max_turns": result.condition.max_turns,
+                "development_success_rate": result.development.success_rate,
+                "holdout_success_rate": result.holdout.success_rate,
+                "average_steps": result.holdout.average_steps,
+                "average_tokens": result.holdout.average_tokens,
+                "average_duration_seconds": result.holdout.average_duration_seconds,
+                "total_cost_usd": result.holdout.total_cost_usd,
+            }
+        )
+
+    return rows
