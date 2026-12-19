@@ -1,4 +1,4 @@
-from main import evaluate_add
+from main import evaluate_add, is_successful, prepare_workspace
 
 
 def test_evaluate_add_reports_exception_and_checks_remaining_cases():
@@ -20,3 +20,21 @@ def test_evaluate_add_reports_exception_and_checks_remaining_cases():
     assert result["results"][1]["actual"] is None
     assert result["results"][1]["error"] == "Negative input failed"
     assert result["results"][2]["error"] is None
+
+
+def test_is_successful_accepts_exhausted_budget_when_tests_pass():
+    assert is_successful({"kind": "budget_exhausted"}, tests_passed=True) is True
+
+
+def test_prepare_workspace_copies_fixture_without_mutating_it(tmp_path):
+    fixture_path = tmp_path / "fixture"
+    workspace_path = tmp_path / "workspace"
+    fixture_path.mkdir()
+    original_file = fixture_path / "task.py"
+    original_file.write_text("return 1")
+
+    prepare_workspace(str(fixture_path), str(workspace_path))
+    (workspace_path / "task.py").write_text("return 2")
+
+    assert (workspace_path / "task.py").read_text() == "return 2"
+    assert original_file.read_text() == "return 1"

@@ -1,0 +1,29 @@
+[
+    {
+        "role": "user",
+        "content": "Inspect the practice files."
+    },
+    {
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+            {
+                "id": "edit-outside",
+                "type": "function",
+                "function": {
+                    "name": "edit_file",
+                    "arguments": "{\"path\": \"/private/var/folders/90/z_jh1bc11zv4b4lwy1s2xrym0000gp/T/pytest-of-luke/pytest-90/test_agent_reports_rejected_ed0/outside.txt\", \"old_text\": \"original\", \"new_text\": \"changed\"}"
+                }
+            }
+        ]
+    },
+    {
+        "role": "tool",
+        "content": "{\"ok\": false, \"path\": \"/private/var/folders/90/z_jh1bc11zv4b4lwy1s2xrym0000gp/T/pytest-of-luke/pytest-90/test_agent_reports_rejected_ed0/outside.txt\", \"error\": {\"code\": \"unauthorized\", \"message\": \"The requested path is not authorized.\"}}",
+        "tool_call_id": "edit-outside"
+    },
+    {
+        "role": "assistant",
+        "content": "The edit was rejected."
+    }
+]
