@@ -1,9 +1,13 @@
+import pytest
+
 from main import (
     EvaluationTask,
     EvaluationResult,
+    EvaluationSuite,
     evaluate_add,
     evaluate_task,
     evaluate_tasks,
+    evaluate_suite,
     is_successful,
     prepare_workspace,
     summarize_evaluations,
@@ -158,3 +162,34 @@ def test_evaluate_tasks_returns_summary_for_each_task(tmp_path):
 
     assert [result.task_id for result in summary.results] == ["first", "second"]
     assert summary.success_rate == 1.0
+
+
+def test_evaluate_suite_keeps_development_and_holdout_separate(monkeypatch):
+    development_task = object()
+    holdout_task = object()
+    calls = []
+
+    def fake_evaluate_tasks(tasks, model, cost_per_token, max_turns):
+        calls.append((tasks, model, cost_per_token, max_turns))
+        return tasks
+
+    monkeypatch.setattr("main.evaluate_tasks", fake_evaluate_tasks)
+    suite = EvaluationSuite([development_task], [holdout_task])
+
+    summaries = evaluate_suite(suite, "model", cost_per_token=0.2, max_turns=4)
+
+    assert summaries == {
+        "development": [development_task],
+        "holdout": [holdout_task],
+    }
+    assert calls == [
+        ([development_task], "model", 0.2, 4),
+        ([holdout_task], "model", 0.2, 4),
+    ]
+
+
+def test_evaluate_suite_rejects_empty_holdout_tasks():
+    suite = EvaluationSuite([object()], [])
+
+    with pytest.raises(ValueError, match="Holdout task set cannot be empty"):
+        evaluate_suite(suite, "model")
