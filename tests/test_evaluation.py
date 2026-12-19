@@ -91,3 +91,36 @@ def test_evaluate_task_runs_agent_and_independent_tests(tmp_path):
     assert result.total_tokens == 0
     assert result.cost_usd == 0.0
     assert result.duration_seconds >= 0
+
+
+def test_evaluate_task_records_agent_failure_when_independent_tests_fail(tmp_path):
+    fixture_path = tmp_path / "fixture"
+    fixture_path.mkdir()
+    (fixture_path / "task.py").write_text("value = 1\n")
+    (fixture_path / "test_task.py").write_text(
+        "from task import value\n\n"
+        "def test_value_is_wrong():\n"
+        "    assert value == 2\n"
+    )
+
+    class TextModel:
+        def complete(self, messages):
+            return {
+                "id": "failure-response",
+                "choices": [{"message": {"role": "assistant", "content": "Done"}}],
+                "usage": {"total_tokens": 17},
+            }
+
+    task = EvaluationTask(
+        "failing-task",
+        str(fixture_path),
+        "test_task.py",
+        [{"role": "user", "content": "Check the task."}],
+    )
+
+    result = evaluate_task(task, TextModel(), cost_per_token=0.01)
+
+    assert result.success is False
+    assert result.steps == 1
+    assert result.total_tokens == 17
+    assert result.cost_usd == 0.17
