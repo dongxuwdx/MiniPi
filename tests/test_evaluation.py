@@ -229,25 +229,31 @@ def test_run_experiments_preserves_condition_order(monkeypatch):
     first = ExperimentCondition("five_turns", 5)
     second = ExperimentCondition("ten_turns", 10)
     calls = []
+    created_models = []
 
     def fake_run_experiment(condition, suite, model, cost_per_token):
         calls.append((condition, suite, model, cost_per_token))
         return condition
 
+    def model_factory():
+        model = object()
+        created_models.append(model)
+        return model
+
     monkeypatch.setattr("main.run_experiment", fake_run_experiment)
 
-    results = run_experiments([first, second], "suite", "model", 0.2)
+    results = run_experiments([first, second], "suite", model_factory, 0.2)
 
     assert results == [first, second]
-    assert calls == [
-        (first, "suite", "model", 0.2),
-        (second, "suite", "model", 0.2),
-    ]
+    assert len(created_models) == 2
+    assert [call[0] for call in calls] == [first, second]
+    assert [call[2] for call in calls] == created_models
+    assert [call[3] for call in calls] == [0.2, 0.2]
 
 
 def test_run_experiments_rejects_nonpositive_turn_budget():
     with pytest.raises(ValueError, match="max_turns"):
-        run_experiments([ExperimentCondition("invalid", 0)], "suite", "model")
+        run_experiments([ExperimentCondition("invalid", 0)], "suite", lambda: "model")
 
 
 def test_run_experiments_rejects_duplicate_condition_names():
@@ -257,7 +263,7 @@ def test_run_experiments_rejects_duplicate_condition_names():
     ]
 
     with pytest.raises(ValueError, match="names"):
-        run_experiments(conditions, "suite", "model")
+        run_experiments(conditions, "suite", lambda: "model")
 
 
 def test_compare_experiments_returns_holdout_metrics_in_order():
