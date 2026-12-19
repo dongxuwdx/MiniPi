@@ -1347,3 +1347,42 @@ def evaluate_tasks(
         results.append(result)
 
     return summarize_evaluations(results)
+
+
+@dataclass
+class EvaluationSuite:
+    development_tasks: list[EvaluationTask]
+    holdout_tasks: list[EvaluationTask]
+
+
+def evaluate_suite(
+    suite: EvaluationSuite,
+    model,
+    cost_per_token: float = 0.0,
+    max_turns: int = 10,
+) -> dict[str, EvaluationSummary]:
+
+    if not suite.development_tasks:
+        raise ValueError("Development task set cannot be empty")
+
+    if not suite.holdout_tasks:
+        raise ValueError("Holdout task set cannot be empty")
+
+    development_summary = evaluate_tasks(
+        suite.development_tasks,
+        model,
+        cost_per_token=cost_per_token,
+        max_turns=max_turns,
+    )
+
+    holdout_summary = evaluate_tasks(
+        suite.holdout_tasks,
+        model,
+        cost_per_token=cost_per_token,
+        max_turns=max_turns,
+    )
+
+    return {
+        "development": development_summary,
+        "holdout": holdout_summary,
+    }
