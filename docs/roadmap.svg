@@ -3,7 +3,7 @@
 <defs><marker id="a" orient="auto" markerWidth="6" markerHeight="6" refX="5" refY="3"><path d="M0 0L6 3L0 6Z" fill="#526f82"/></marker></defs>
 <rect x="1" y="1" width="1078" height="724" rx="12" fill="#f4f7fa" stroke="#f4f7fa" stroke-width="1.5"/>
 <text x="40" y="47" font-size="30" fill="#16384b" font-weight="700" text-anchor="start">MiniPi learning roadmap</text>
-<text x="40" y="78" font-size="17" fill="#456173" font-weight="400" text-anchor="start">Nine stages complete. The final exercise is to reproduce the agent loop from a clean checkout.</text>
+<text x="40" y="78" font-size="17" fill="#456173" font-weight="400" text-anchor="start">All ten stages are complete. The final exercise reproduced the agent loop offline.</text>
 <text x="40" y="132" font-size="19" fill="#12675f" font-weight="700" text-anchor="start">01   Build the agent loop</text>
 <text x="40" y="336" font-size="19" fill="#12675f" font-weight="700" text-anchor="start">02   Use feedback and preserve context</text>
 <text x="40" y="540" font-size="19" fill="#12675f" font-weight="700" text-anchor="start">03   Evaluate, compare and reproduce</text>
@@ -43,8 +43,8 @@
 <text x="540" y="609" font-size="19" fill="#794307" font-weight="700" text-anchor="middle">M9 · Experiments</text>
 <text x="540" y="637" font-size="16" fill="#794307" font-weight="400" text-anchor="middle">Compare 5 and 10 turns offline</text>
 <path d="M689 614h52" fill="none" stroke="#526f82" stroke-width="2" marker-end="url(#a)"/>
-<rect x="744" y="568" width="296" height="92" rx="12" fill="#104f5c" stroke="#104f5c" stroke-width="1.5"/>
-<text x="892" y="609" font-size="19" fill="#fff" font-weight="700" text-anchor="middle">M10 · Reproduction</text>
-<text x="892" y="637" font-size="16" fill="#fff" font-weight="400" text-anchor="middle">Current · Rebuild and verify</text>
-<text x="540" y="699" font-size="16" fill="#19394d" font-weight="400" text-anchor="middle">M1–M9 complete   /   51 offline tests passed   /   M10 reproduction pending</text>
+<rect x="744" y="568" width="296" height="92" rx="12" fill="#fff2d5" stroke="#d99124" stroke-width="1.5"/>
+<text x="892" y="609" font-size="19" fill="#794307" font-weight="700" text-anchor="middle">M10 · Reproduction</text>
+<text x="892" y="637" font-size="16" fill="#794307" font-weight="400" text-anchor="middle">Complete · Two-turn file read</text>
+<text x="540" y="699" font-size="16" fill="#19394d" font-weight="400" text-anchor="middle">M1–M10 complete   /   54 offline tests passed</text>
 </svg>

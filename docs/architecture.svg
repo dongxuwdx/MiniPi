@@ -65,9 +65,9 @@
 <rect x="402" y="718" width="276" height="92" rx="12" fill="#fff2d5" stroke="#d99124" stroke-width="1.5"/>
 <text x="540" y="759" font-size="19" fill="#794307" font-weight="700" text-anchor="middle">M9 · Experiments</text>
 <text x="540" y="787" font-size="16" fill="#794307" font-weight="400" text-anchor="middle">Compare turn budgets</text>
-<rect x="764" y="718" width="276" height="92" rx="12" fill="#104f5c"/>
-<text x="902" y="759" font-size="19" fill="#fff" font-weight="700" text-anchor="middle">M10 · Reproduction</text>
-<text x="902" y="787" font-size="16" fill="#d0f6ef" text-anchor="middle">Current · Rebuild and verify</text>
+<rect x="764" y="718" width="276" height="92" rx="12" fill="#fff2d5" stroke="#d99124"/>
+<text x="902" y="759" font-size="19" fill="#794307" font-weight="700" text-anchor="middle">M10 · Reproduction</text>
+<text x="902" y="787" font-size="16" fill="#794307" text-anchor="middle">Complete · Two-turn file read</text>
 <path d="M317 764H399" fill="none" stroke="#526f82" stroke-width="2" marker-end="url(#a)"/>
 <path d="M679 764H761" fill="none" stroke="#526f82" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a)"/>
 <text x="360" y="752" font-size="15" fill="#19394d" text-anchor="middle">Scores</text>
